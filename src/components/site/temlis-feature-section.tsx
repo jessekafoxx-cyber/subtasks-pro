@@ -339,17 +339,10 @@ export function TemlisFeatureSection() {
                 </div>
               </div>
 
-              {/* AI tools logos row */}
-              <div className="flex items-center justify-center gap-3 pt-1">
-                <ClaudeIcon className="size-4.5 text-amber-600 opacity-80 transition-opacity hover:opacity-100" />
-                <ChatGptIcon className="size-4 text-emerald-700 opacity-80 transition-opacity hover:opacity-100" />
-                <CursorIcon className="size-4 opacity-80 transition-opacity hover:opacity-100" />
-                <img
-                  src={ASSETS.aiLovable}
-                  alt="Lovable"
-                  className="size-4 rounded-full opacity-80 transition-opacity hover:opacity-100"
-                />
-                <BoltIcon className="opacity-80 transition-opacity hover:opacity-100" />
+              {/* AI tools logos row — Claude + ChatGPT only, centered */}
+              <div className="flex items-center justify-center gap-4 pt-1">
+                <ClaudeIcon className="size-5 text-amber-600 opacity-90 transition-opacity hover:opacity-100" />
+                <ChatGptIcon className="size-5 text-emerald-700 opacity-90 transition-opacity hover:opacity-100" />
               </div>
             </div>
 
