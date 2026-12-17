@@ -227,7 +227,7 @@
 }
 
 @utility marquee-vertical {
-  animation: marquee-y 42s linear infinite;
+  animation: marquee-y 96s linear infinite;
   will-change: transform;
   &:hover {
     animation-play-state: paused;
