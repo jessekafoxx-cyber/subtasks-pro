@@ -1,16 +1,6 @@
 import { useState } from "react";
 
-import {
-  ArrowRight,
-  Check,
-  Eye,
-  Globe,
-  PhoneCall,
-  Search,
-  Smartphone,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { ArrowRight, Check, Globe, Search, Smartphone, Star } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -21,14 +11,19 @@ interface TemplateItem {
   id: string;
   name: string;
   brand: string;
+  domain: string;
+  city: string;
+  phone: string;
   category: string;
   categoryTag: string;
   description: string;
   exclusive?: boolean;
   photo: string;
   photoAlt: string;
-  features: string[];
   highlight: string;
+  services: { name: string; price: string }[];
+  testimonial: { quote: string; author: string };
+  ctaBand: string;
   mockup: {
     heroTitle: string;
     heroSubtitle: string;
@@ -42,6 +37,9 @@ const TEMPLATES: TemplateItem[] = [
     id: "medical",
     name: "Aura Health & Specialty Clinic",
     brand: "Aura Health",
+    domain: "aurahealth.com",
+    city: "Austin, TX",
+    phone: "(512) 555-0148",
     category: "Medical & Health",
     categoryTag: "Clinics · Wellness · Dental",
     description:
@@ -50,12 +48,17 @@ const TEMPLATES: TemplateItem[] = [
     photo:
       "https://vibe.filesafe.space/1797476885073986380/assets/d49762e6-5513-46ff-84e4-aa1755ee6ffc.png",
     photoAlt: "Doctor speaking with a patient in a bright modern clinic reception",
-    features: [
-      "Click-to-call emergency bar",
-      "Specialty services breakdown",
-      "Direct calendar booking",
-    ],
     highlight: "Booking",
+    services: [
+      { name: "New patient consult", price: "$0" },
+      { name: "Annual wellness exam", price: "$149" },
+      { name: "Specialist referral", price: "Included" },
+    ],
+    testimonial: {
+      quote: "Booked a same-week appointment in under a minute. The whole team felt warm.",
+      author: "Dana R., patient",
+    },
+    ctaBand: "Accepting new patients this month",
     mockup: {
       heroTitle: "Compassionate Care for Your Family's Lifelong Health",
       heroSubtitle:
@@ -68,6 +71,9 @@ const TEMPLATES: TemplateItem[] = [
     id: "luxury-trade",
     name: "Apex Studio & Auto Detailing",
     brand: "Apex Studio",
+    domain: "apexstudio.com",
+    city: "Scottsdale, AZ",
+    phone: "(480) 555-0119",
     category: "Auto & High-End Trade",
     categoryTag: "Detailing · Wraps · Custom",
     description:
@@ -76,12 +82,17 @@ const TEMPLATES: TemplateItem[] = [
     photo:
       "https://vibe.filesafe.space/1797476885073986380/assets/b52cc8d8-df69-4b77-b636-c64eefee4dcb.png",
     photoAlt: "Detailer polishing the hood of a luxury car in a dark studio",
-    features: [
-      "Package tier comparison",
-      "Before/after project gallery",
-      "Instant quote request form",
-    ],
     highlight: "Quote form",
+    services: [
+      { name: "Ceramic coating", price: "$1,200" },
+      { name: "Paint correction", price: "$650" },
+      { name: "Full interior detail", price: "$320" },
+    ],
+    testimonial: {
+      quote: "The quote came back in minutes and the finish is better than the showroom.",
+      author: "Marcus T., client",
+    },
+    ctaBand: "Two build slots left this month",
     mockup: {
       heroTitle: "Bespoke Ceramic Coating & Luxury Paint Protection",
       heroSubtitle: "Master technicians preserving showroom finish, warranted for years.",
@@ -93,6 +104,9 @@ const TEMPLATES: TemplateItem[] = [
     id: "contractor",
     name: "Homedi Architectural Construction",
     brand: "Homedi",
+    domain: "homedibuild.com",
+    city: "Denver, CO",
+    phone: "(303) 555-0172",
     category: "Contractor & Real Estate",
     categoryTag: "Builders · Remodel · Roofing",
     description:
@@ -101,12 +115,17 @@ const TEMPLATES: TemplateItem[] = [
     photo:
       "https://vibe.filesafe.space/1797476885073986380/assets/469ea418-9999-4272-8032-33b6114d26dd.png",
     photoAlt: "Modern custom-built home exterior at golden hour",
-    features: [
-      "Recent project showcase gallery",
-      "Permit & insurance badge strip",
-      "On-site consultation booking",
-    ],
     highlight: "Estimates",
+    services: [
+      { name: "Custom home build", price: "From $420k" },
+      { name: "Full remodel", price: "From $85k" },
+      { name: "Roof replacement", price: "From $14k" },
+    ],
+    testimonial: {
+      quote: "Fixed price, fixed date, and they walked us through every stage on site.",
+      author: "The Alvarez family",
+    },
+    ctaBand: "Free on-site estimate this week",
     mockup: {
       heroTitle: "Architectural Custom Homes Built for Generations",
       heroSubtitle:
@@ -119,6 +138,9 @@ const TEMPLATES: TemplateItem[] = [
     id: "medspa",
     name: "Elysian Medspa & Aesthetics",
     brand: "Elysian",
+    domain: "elysianmedspa.com",
+    city: "Nashville, TN",
+    phone: "(615) 555-0164",
     category: "Salons & Wellness",
     categoryTag: "Aesthetics · Medspa · Salon",
     description:
@@ -127,12 +149,17 @@ const TEMPLATES: TemplateItem[] = [
     photo:
       "https://vibe.filesafe.space/1797476885073986380/assets/45364149-4383-4bdf-8ad8-2d4e3d5ede58.png",
     photoAlt: "Serene minimalist medspa treatment room in blush and cream tones",
-    features: [
-      "Treatment menu with upfront pricing",
-      "Provider credential profiles",
-      "New client offer booking flow",
-    ],
     highlight: "Booking",
+    services: [
+      { name: "Signature facial", price: "$185" },
+      { name: "Botox & fillers", price: "From $240" },
+      { name: "Laser resurfacing", price: "From $420" },
+    ],
+    testimonial: {
+      quote: "Subtle, natural results — and the booking flow took me ten seconds.",
+      author: "Priya S., client",
+    },
+    ctaBand: "New client offer: 20% off your first visit",
     mockup: {
       heroTitle: "Natural Rejuvenation Crafted by Medical Aesthetic Practitioners",
       heroSubtitle: "Subtle, radiant enhancements with clinical-grade skincare.",
@@ -144,6 +171,9 @@ const TEMPLATES: TemplateItem[] = [
     id: "plumbing",
     name: "ProFlow Plumbing & Climate Care",
     brand: "ProFlow",
+    domain: "proflowplumbing.com",
+    city: "Phoenix, AZ",
+    phone: "(602) 555-0193",
     category: "Home Services & Trades",
     categoryTag: "HVAC · Plumbing · Electric",
     description:
@@ -152,16 +182,21 @@ const TEMPLATES: TemplateItem[] = [
     photo:
       "https://vibe.filesafe.space/1797476885073986380/assets/67ec1331-b9e6-48e9-88c4-dae6189a8a2d.png",
     photoAlt: "Plumber working under a kitchen sink in a bright home",
-    features: [
-      "Floating click-to-call mobile footer",
-      "Upfront flat-rate pricing breakdown",
-      "Service area & response time map",
-    ],
     highlight: "Click-to-call",
+    services: [
+      { name: "Drain cleaning", price: "$189 flat" },
+      { name: "Water heater swap", price: "$1,450" },
+      { name: "Emergency callout", price: "$0 fee" },
+    ],
+    testimonial: {
+      quote: "Called at 9pm, fixed by 10. Price was exactly what the site said.",
+      author: "Jordan M., homeowner",
+    },
+    ctaBand: "Same-day dispatch · No overtime charges",
     mockup: {
       heroTitle: "Emergency 24/7 Local Plumbing & Drain Cleaning",
       heroSubtitle: "No overtime charges on weekends. Licensed master plumbers at your door.",
-      ctaText: "Call (555) 482-1920",
+      ctaText: "Call (602) 555-0193",
       badges: ["Same-Day Service", "No Dispatch Fee", "Upfront Pricing"],
     },
   },
@@ -169,6 +204,9 @@ const TEMPLATES: TemplateItem[] = [
     id: "dining",
     name: "The Heritage Table & Private Dining",
     brand: "Heritage",
+    domain: "heritagetable.com",
+    city: "Charleston, SC",
+    phone: "(843) 555-0127",
     category: "Restaurants & Hospitality",
     categoryTag: "Dining · Bistro · Catering",
     description:
@@ -177,12 +215,17 @@ const TEMPLATES: TemplateItem[] = [
     photo:
       "https://vibe.filesafe.space/1797476885073986380/assets/7a3e5901-e0a4-478a-b8a5-94a77d545302.png",
     photoAlt: "Warm candlelit bistro interior with a plated dish in the foreground",
-    features: [
-      "Live digital seasonal menu",
-      "Private room event planner",
-      "One-click table reservations",
-    ],
     highlight: "Reservations",
+    services: [
+      { name: "Chef's tasting menu", price: "$95" },
+      { name: "Sunday supper", price: "$58" },
+      { name: "Private dining", price: "Enquire" },
+    ],
+    testimonial: {
+      quote: "Booked the private room for twelve in one go. Zero back and forth.",
+      author: "Elena K., guest",
+    },
+    ctaBand: "Tables open for this weekend",
     mockup: {
       heroTitle: "Farm-to-Table Gastronomy & Curated Sommelier Cellar",
       heroSubtitle: "Locally sourced ingredients over hardwood fires. Reservations recommended.",
@@ -223,10 +266,139 @@ const BADGES = [
   },
 ];
 
+/** A full local-business page rendered small — the actual site visual, no pop-up. */
+function SiteMockup({ item }: { item: TemplateItem }) {
+  return (
+    <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-2">
+      {/* browser chrome */}
+      <div className="absolute inset-x-0 top-0 z-20 flex items-center gap-1.5 border-b border-border/60 bg-card/95 px-2.5 py-1.5 backdrop-blur">
+        <span className="size-1.5 rounded-full bg-ink/15" />
+        <span className="size-1.5 rounded-full bg-ink/15" />
+        <span className="size-1.5 rounded-full bg-ink/15" />
+        <span className="ml-1 truncate rounded-full bg-surface-2 px-2 py-[2px] font-mono text-[6.5px] text-muted-foreground">
+          {item.domain}
+        </span>
+      </div>
+
+      {/* the page itself — the whole site visible at a glance */}
+      <div className="absolute inset-x-0 bottom-0 top-[23px] overflow-hidden">
+        <div>
+          {/* site nav */}
+          <div className="flex items-center justify-between px-3 py-2">
+            <span className="font-display text-[8.5px] font-extrabold tracking-tight text-ink">
+              {item.brand}
+            </span>
+            <div className="flex items-center gap-2 text-[6px] font-medium text-ink/45">
+              <span>Services</span>
+              <span>About</span>
+              <span>Reviews</span>
+            </div>
+            <span className="rounded-full bg-ink px-2 py-[3px] text-[6px] font-bold text-ink-foreground">
+              {item.mockup.ctaText}
+            </span>
+          </div>
+
+          {/* hero */}
+          <div className="relative mx-2 overflow-hidden rounded-md">
+            <img
+              src={item.photo}
+              alt={item.photoAlt}
+              loading="lazy"
+              className="h-[128px] w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/45 to-black/5" />
+            <div className="absolute inset-x-0 bottom-0 p-2.5">
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-1.5 py-[2px] text-[5.5px] font-semibold uppercase tracking-[0.12em] text-white/90 backdrop-blur-sm">
+                {item.city}
+              </span>
+              <p className="mt-1 line-clamp-2 text-[9.5px] font-extrabold leading-[1.15] tracking-tight text-white">
+                {item.mockup.heroTitle}
+              </p>
+              <p className="mt-0.5 line-clamp-1 text-[6px] leading-snug text-white/70">
+                {item.mockup.heroSubtitle}
+              </p>
+              <div className="mt-1.5 flex items-center gap-1.5">
+                <span className="rounded-full bg-white px-2 py-[3px] text-[6px] font-bold text-black">
+                  {item.mockup.ctaText}
+                </span>
+                <span className="rounded-full border border-white/35 px-2 py-[3px] text-[6px] font-semibold text-white/85">
+                  See pricing
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* trust strip */}
+          <div className="grid grid-cols-3 gap-1 px-2 py-1.5">
+            {item.mockup.badges.map((badge) => (
+              <div
+                key={badge}
+                className="truncate rounded border border-border/70 bg-surface-2 px-1 py-[3px] text-center text-[5.5px] font-semibold text-ink/60"
+              >
+                {badge}
+              </div>
+            ))}
+          </div>
+
+          {/* services */}
+          <div className="px-2.5 pb-2">
+            <p className="text-[5.5px] font-extrabold uppercase tracking-[0.16em] text-primary">
+              Services
+            </p>
+            <div className="mt-1 space-y-1">
+              {item.services.map((service) => (
+                <div
+                  key={service.name}
+                  className="flex items-center justify-between rounded border border-border/60 px-1.5 py-1"
+                >
+                  <span className="truncate text-[6.5px] font-semibold text-ink">
+                    {service.name}
+                  </span>
+                  <span className="shrink-0 text-[6px] font-bold text-signal">{service.price}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* proof */}
+          <div className="mx-2 mb-1.5 rounded-md bg-surface-2 p-1.5">
+            <div className="flex items-center gap-0.5">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star key={i} className="size-[5px] fill-signal text-signal" />
+              ))}
+            </div>
+            <p className="mt-1 text-[6px] leading-snug text-ink/75">“{item.testimonial.quote}”</p>
+            <p className="mt-1 text-[5.5px] font-semibold text-ink/45">
+              — {item.testimonial.author}
+            </p>
+          </div>
+
+          {/* cta band */}
+          <div className="bg-ink px-2.5 py-1.5 text-center">
+            <p className="text-[7px] font-extrabold tracking-tight text-ink-foreground">
+              {item.ctaBand}
+            </p>
+            <span className="mt-1 inline-block rounded-full bg-primary px-2.5 py-[3px] text-[6px] font-bold text-primary-foreground">
+              {item.mockup.ctaText}
+            </span>
+          </div>
+
+          {/* footer */}
+          <div className="flex items-center justify-between bg-card px-2.5 py-1.5">
+            <span className="text-[6px] font-extrabold text-ink/70">{item.brand}</span>
+            <span className="text-[5.5px] text-ink/40">
+              {item.phone} · {item.city}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function PreviewSitesGallery() {
   const { open } = useBuildForm();
   const [activeCategory, setActiveCategory] = useState("All Templates");
-  const [previewModalItem, setPreviewModalItem] = useState<TemplateItem | null>(null);
 
   const filteredTemplates =
     activeCategory === "All Templates"
@@ -324,93 +496,10 @@ export function PreviewSitesGallery() {
               key={item.id}
               className="group relative flex flex-col overflow-hidden rounded-[22px] border border-border bg-card soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.12)]"
             >
-              {/* Website mockup */}
-              <div className="relative aspect-[16/11] w-full overflow-hidden bg-surface-2">
-                <div className="absolute inset-0 flex flex-col">
-                  {/* site nav */}
-                  <div className="flex items-center justify-between px-3.5 pb-2 pt-3">
-                    <span className="font-display text-[10.5px] font-extrabold tracking-tight text-ink">
-                      {item.brand}
-                    </span>
-                    <div className="hidden items-center gap-2.5 text-[8px] font-medium text-ink/50 sm:flex">
-                      <span>Services</span>
-                      <span>About</span>
-                      <span>Contact</span>
-                    </div>
-                    <span className="rounded-full bg-ink px-2 py-1 text-[7.5px] font-bold text-ink-foreground">
-                      {item.mockup.ctaText}
-                    </span>
-                  </div>
-
-                  {/* hero photo */}
-                  <div className="relative mx-2.5 flex-1 overflow-hidden rounded-lg">
-                    <img
-                      src={item.photo}
-                      alt={item.photoAlt}
-                      loading="lazy"
-                      className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/5" />
-                    <div className="absolute left-2.5 top-2.5 z-10">
-                      <span
-                        className={cn(
-                          "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wider shadow-sm",
-                          item.exclusive
-                            ? "bg-black/85 text-white backdrop-blur-sm"
-                            : "bg-white/90 text-black backdrop-blur-sm",
-                        )}
-                      >
-                        {item.exclusive ? (
-                          <>
-                            <Sparkles className="size-2.5 text-amber-300" />
-                            Exclusive
-                          </>
-                        ) : (
-                          "Free Build"
-                        )}
-                      </span>
-                    </div>
-                    <div className="relative flex h-full flex-col justify-end p-3">
-                      <p className="line-clamp-2 text-[11.5px] font-extrabold leading-tight tracking-tight text-white">
-                        {item.mockup.heroTitle}
-                      </p>
-                      <p className="mt-1 line-clamp-1 text-[8.5px] leading-snug text-white/75">
-                        {item.mockup.heroSubtitle}
-                      </p>
-                      <span className="mt-2 inline-flex w-fit items-center rounded-full bg-white px-2.5 py-1 text-[8px] font-bold text-black shadow-sm">
-                        {item.mockup.ctaText}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* mini service strip */}
-                  <div className="grid grid-cols-3 gap-1.5 px-2.5 py-2">
-                    {item.mockup.badges.map((badge) => (
-                      <div
-                        key={badge}
-                        className="truncate rounded-md border border-border/70 bg-card px-1.5 py-1 text-[7px] font-semibold text-ink/65"
-                      >
-                        {badge}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* hover overlay */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewModalItem(item)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-black shadow-lg transition-transform duration-200 hover:scale-105"
-                  >
-                    <Eye className="size-3.5" />
-                    <span>Preview</span>
-                  </button>
-                </div>
-              </div>
+              <SiteMockup item={item} />
 
               {/* Card content */}
-              <div className="flex flex-1 flex-col p-5">
+              <div className="flex flex-1 flex-col p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="mono-label truncate text-[9px] text-primary">
                     {item.categoryTag}
@@ -421,33 +510,17 @@ export function PreviewSitesGallery() {
                   </span>
                 </div>
 
-                <h3 className="mt-2 font-display text-[16.5px] font-bold text-ink">{item.name}</h3>
+                <h3 className="mt-2 font-display text-[16px] font-bold text-ink">{item.name}</h3>
 
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
+                <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
 
-                <ul className="mt-4 space-y-1.5 border-t border-border/70 pt-3 text-[11.5px] text-ink/85">
-                  {item.features.map((feat) => (
-                    <li key={feat} className="flex items-center gap-2">
-                      <Check className="size-3 shrink-0 text-signal" strokeWidth={3} />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto flex items-center gap-2 pt-5">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewModalItem(item)}
-                    className="flex-1 cursor-pointer rounded-full border border-border bg-surface-2/80 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-surface-2"
-                  >
-                    Preview
-                  </button>
+                <div className="mt-auto pt-4">
                   <button
                     type="button"
                     onClick={open}
-                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-primary py-2 text-xs font-bold text-primary-foreground shadow-xs transition-transform hover:-translate-y-0.5"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-xs font-bold text-primary-foreground shadow-xs transition-transform hover:-translate-y-0.5"
                   >
                     <span>Use this page</span>
                     <ArrowRight className="size-3" />
@@ -490,131 +563,6 @@ export function PreviewSitesGallery() {
           </div>
         </div>
       </div>
-
-      {/* Preview modal */}
-      {previewModalItem ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in duration-200"
-        >
-          <div className="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-[24px] border border-border bg-card shadow-2xl">
-            <div className="flex items-center justify-between border-b border-border bg-surface-2 px-4 py-3">
-              <div className="flex items-center gap-2">
-                <span className="size-2.5 rounded-full bg-rose-400" />
-                <span className="size-2.5 rounded-full bg-amber-400" />
-                <span className="size-2.5 rounded-full bg-emerald-400" />
-                <span className="ml-2 rounded-md bg-card px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                  https://preview.freelocal.com/{previewModalItem.id}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewModalItem(null)}
-                className="grid size-7 place-items-center rounded-full bg-surface-2 text-muted-foreground hover:bg-border hover:text-ink"
-                aria-label="Close preview"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-
-            <div className="max-h-[calc(90vh-120px)] overflow-y-auto p-6 sm:p-8">
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <span className="mono-label text-[10px] text-primary">
-                    {previewModalItem.category}
-                  </span>
-                  <h3 className="mt-1 font-display text-2xl font-extrabold text-ink">
-                    {previewModalItem.name}
-                  </h3>
-                </div>
-                <span className="rounded-full bg-signal-soft px-3 py-1 text-xs font-bold text-signal">
-                  {previewModalItem.highlight}
-                </span>
-              </div>
-
-              {/* Simulated hero */}
-              <div className="relative mt-6 overflow-hidden rounded-2xl border border-border/80">
-                <img
-                  src={previewModalItem.photo}
-                  alt={previewModalItem.photoAlt}
-                  className="h-56 w-full object-cover sm:h-64"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-                    <Sparkles className="size-3" />
-                    Set up to show up in local search
-                  </span>
-                  <h4 className="mt-3 max-w-xl font-display text-xl font-extrabold leading-snug text-white sm:text-2xl">
-                    {previewModalItem.mockup.heroTitle}
-                  </h4>
-                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/75">
-                    {previewModalItem.mockup.heroSubtitle}
-                  </p>
-                  <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPreviewModalItem(null);
-                        open();
-                      }}
-                      className="rounded-full bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground shadow-sm hover:opacity-90"
-                    >
-                      {previewModalItem.mockup.ctaText}
-                    </button>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80">
-                      <PhoneCall className="size-3.5 text-signal" />
-                      Click-to-call ready
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Included features */}
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                {previewModalItem.features.map((f) => (
-                  <div key={f} className="rounded-xl border border-border bg-card p-3.5">
-                    <div className="flex items-center gap-2 text-xs font-bold text-ink">
-                      <Check className="size-3.5 text-signal" />
-                      <span>{f}</span>
-                    </div>
-                    <p className="mt-1 text-[11px] text-muted-foreground">
-                      Pre-coded and wired to your phone and email on launch.
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between border-t border-border bg-surface-2 px-6 py-4">
-              <span className="text-xs text-muted-foreground">
-                Want this exact site customized for your business for $0?
-              </span>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setPreviewModalItem(null)}
-                  className="rounded-full px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-ink"
-                >
-                  Close
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPreviewModalItem(null);
-                    open();
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-xs font-bold text-ink-foreground hover:opacity-90"
-                >
-                  <span>Use this page</span>
-                  <ArrowRight className="size-3" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
     </section>
   );
 }
