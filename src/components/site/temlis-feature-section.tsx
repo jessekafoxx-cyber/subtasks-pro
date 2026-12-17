@@ -125,6 +125,7 @@ export const LOCAL_MOBILE = {
 export const LOCAL_DESKTOP = {
   homeCare:
     "https://files.leadconnectorhq.com/file/6b23d3cd08b5b4cd19f5cba7/22-home-care-kindred-care.png",
+  boba: "https://files.leadconnectorhq.com/file/6b23d3ca924ea573a049f49d/09-boba-tea-pearl-pop.png",
 };
 
 export const STEP1_CARDS = [
@@ -275,8 +276,8 @@ export function TemlisFeatureSection() {
               {/* Page Body Preview */}
               <div className="relative h-[calc(100%-30px)] w-full overflow-hidden bg-white">
                 <img
-                  src={ASSETS.skinisoPage}
-                  alt="Page Preview"
+                  src={LOCAL_DESKTOP.boba}
+                  alt="Pearl Pop — boba tea shop website preview"
                   className="h-full w-full object-cover object-top opacity-90 transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -284,11 +285,11 @@ export function TemlisFeatureSection() {
                 {/* Floating sticky bar mockup */}
                 <div className="absolute inset-x-2.5 bottom-2 flex items-center justify-between rounded-full border border-ink/10 bg-card/95 px-3 py-1.5 shadow-lg backdrop-blur-md">
                   <span className="truncate text-[10.5px] font-medium text-ink">
-                    5 Reasons This Neck Cream is a Hit
+                    Buy 1 Get 1 Free — this week only
                   </span>
                   <div className="relative flex shrink-0 items-center pl-1.5">
                     <span className="rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold text-primary-foreground shadow-xs">
-                      Claim 50% Off
+                      Use code BOBA
                     </span>
                     {/* Sticky CTA pointer chip */}
                     <span className="absolute -top-6 right-0 flex items-center gap-1 whitespace-nowrap rounded bg-blue-600 px-1.5 py-0.5 font-mono text-[8px] font-semibold text-white shadow-md animate-bounce">
