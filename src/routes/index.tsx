@@ -1,24 +1,66 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { BuildFormProvider } from "@/components/site/build-form";
+import { Comparison } from "@/components/site/comparison";
+import { Faq } from "@/components/site/faq";
+import { Footer } from "@/components/site/footer";
+import { Hero } from "@/components/site/hero";
+import { HowItWorks } from "@/components/site/how-it-works";
+import { LastChance } from "@/components/site/last-chance";
+import { LogoGrid } from "@/components/site/logo-grid";
+import { Nav } from "@/components/site/nav";
+import { Outcomes } from "@/components/site/outcomes";
+import { PageLibrary } from "@/components/site/page-library";
+import { PerfectFor } from "@/components/site/perfect-for";
+import { Pricing } from "@/components/site/pricing";
+import { RiskReversal } from "@/components/site/risk-reversal";
+import { SavingsCalculator } from "@/components/site/savings-calculator";
+import { ShowcaseStrip } from "@/components/site/showcase-strip";
+import { TopBar } from "@/components/site/top-bar";
+import { ValueSection } from "@/components/site/value-section";
+
+const TITLE = "Subtasks — Free custom website, then unlimited pages for $50/mo";
+const DESCRIPTION =
+  "We design and build your conversion-ready website free. Then launch unlimited pages, funnels and sites for $50/mo — just describe what you need.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-vibe-blank-page-placeholder="REMOVE_THIS"
-        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIHJ4PSIyNCIgZmlsbD0iI2YxZWZlNyIvPjxwYXRoIGQ9Ik0xMDAgNjR2NzJNNjQgMTAwaDcyIiBzdHJva2U9IiNjOWM0YjUiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
-        alt="Your app will live here!"
-      />
-    </div>
+    <BuildFormProvider>
+      <div className="min-h-screen bg-background">
+        <TopBar />
+        <Nav />
+        <main>
+          <Hero />
+          <ShowcaseStrip />
+          <LogoGrid />
+          <PageLibrary />
+          <ValueSection />
+          <HowItWorks />
+          <SavingsCalculator />
+          <Comparison />
+          <Outcomes />
+          <RiskReversal />
+          <Pricing />
+          <PerfectFor />
+          <Faq />
+          <LastChance />
+        </main>
+        <Footer />
+      </div>
+    </BuildFormProvider>
   );
 }

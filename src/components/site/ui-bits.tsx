@@ -1,0 +1,232 @@
+import { Fragment, type ReactNode } from "react";
+import { ArrowRight, ChevronsRight } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+
+/* ---------------- primary pill CTA ---------------- */
+
+export function PrimaryCta({
+  main,
+  sub,
+  onClick,
+  className,
+  size = "md",
+  type = "button",
+}: {
+  main: string;
+  sub?: string;
+  onClick?: () => void;
+  className?: string;
+  size?: "md" | "lg";
+  type?: "button" | "submit";
+}) {
+  return (
+    <button
+      type={type}
+      onClick={onClick}
+      className={cn(
+        "group inline-flex cursor-pointer items-center gap-4 rounded-full bg-primary text-left text-primary-foreground cta-glow transition-all duration-300 hover:-translate-y-0.5 hover:cta-glow-hover active:translate-y-0",
+        size === "lg" ? "py-2.5 pl-7 pr-2.5" : "py-2 pl-6 pr-2",
+        className,
+      )}
+    >
+      <span className="flex flex-col">
+        <span
+          className={cn(
+            "font-display font-bold tracking-tight",
+            size === "lg" ? "text-base sm:text-[17px]" : "text-sm",
+          )}
+        >
+          {main}
+        </span>
+        {sub ? (
+          <span className="mt-0.5 text-[11px] leading-tight text-primary-foreground/70">{sub}</span>
+        ) : null}
+      </span>
+      <span
+        className={cn(
+          "grid shrink-0 place-items-center rounded-full bg-card text-ink transition-transform duration-300 group-hover:translate-x-0.5",
+          size === "lg" ? "size-11" : "size-9",
+        )}
+      >
+        <ArrowRight className={size === "lg" ? "size-4" : "size-3.5"} strokeWidth={2.5} />
+      </span>
+    </button>
+  );
+}
+
+/* ---------------- step pills ---------------- */
+
+const STEPS = [
+  { k: "STEP 1", t: "Short form" },
+  { k: "STEP 2", t: "We build it" },
+  { k: "STEP 3", t: "Go live" },
+];
+
+export function StepPills({ className }: { className?: string }) {
+  return (
+    <div className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
+      {STEPS.map((step, i) => (
+        <Fragment key={step.k}>
+          {i > 0 ? <ChevronsRight className="size-3.5 text-muted-foreground/50" /> : null}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-3 py-1.5 text-[11px] font-medium text-muted-foreground backdrop-blur-sm">
+            <span className="mono-label text-[9px] text-ink/60">{step.k}</span>
+            {step.t}
+          </span>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+/* ---------------- section bits ---------------- */
+
+export function MonoLabel({ children, className }: { children: ReactNode; className?: string }) {
+  return <span className={cn("mono-label text-muted-foreground", className)}>{children}</span>;
+}
+
+export function Eyebrow({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5">
+      <span className="size-1.5 rounded-full bg-primary" />
+      <span className="mono-label text-[10px] text-ink/70">{children}</span>
+    </span>
+  );
+}
+
+export function SectionHeading({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <h2
+      className={cn(
+        "display-tight text-[clamp(2rem,4.4vw,3.4rem)] text-balance text-ink",
+        className,
+      )}
+    >
+      {children}
+    </h2>
+  );
+}
+
+/* ---------------- page preview mockup ---------------- */
+
+export type Tint = "lavender" | "mint" | "sand" | "sky" | "rose" | "slate";
+
+const TINT_BG: Record<Tint, string> = {
+  lavender: "bg-tint-lavender",
+  mint: "bg-tint-mint",
+  sand: "bg-tint-sand",
+  sky: "bg-tint-sky",
+  rose: "bg-tint-rose",
+  slate: "bg-tint-slate",
+};
+
+const TINT_SOFT: Record<Tint, string> = {
+  lavender: "bg-tint-lavender/60",
+  mint: "bg-tint-mint/60",
+  sand: "bg-tint-sand/60",
+  sky: "bg-tint-sky/60",
+  rose: "bg-tint-rose/60",
+  slate: "bg-tint-slate/60",
+};
+
+function Chrome() {
+  return (
+    <div className="flex items-center gap-1.5 border-b border-border/70 bg-surface-2 px-3 py-2">
+      <span className="size-1.5 rounded-full bg-border" />
+      <span className="size-1.5 rounded-full bg-border" />
+      <span className="size-1.5 rounded-full bg-border" />
+      <span className="ml-2 h-2 flex-1 rounded-full bg-border/60" />
+    </div>
+  );
+}
+
+export function PagePreview({
+  tint = "lavender",
+  variant = "site",
+  className,
+}: {
+  tint?: Tint;
+  variant?: "site" | "tall";
+  className?: string;
+}) {
+  if (variant === "tall") {
+    return (
+      <div
+        className={cn(
+          "overflow-hidden rounded-[18px] border border-border bg-card",
+          className,
+        )}
+      >
+        <Chrome />
+        <div className="p-2.5">
+          <div className="flex items-center justify-between">
+            <span className="h-1.5 w-8 rounded-full bg-ink/70" />
+            <span className="h-1.5 w-3 rounded-full bg-border" />
+          </div>
+          <div className={cn("mt-2.5 rounded-xl p-2.5", TINT_BG[tint])}>
+            <span className="block h-2 w-11/12 rounded-full bg-ink/85" />
+            <span className="mt-1 block h-2 w-3/5 rounded-full bg-ink/85" />
+            <span className="mt-2 block h-1 w-4/5 rounded-full bg-ink/25" />
+            <span className="mt-1 block h-1 w-2/3 rounded-full bg-ink/20" />
+            <span className="mt-2.5 block h-3.5 w-16 rounded-full bg-primary" />
+          </div>
+          <div className="mt-2 space-y-1.5">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="flex items-center gap-1.5 rounded-lg border border-border/70 p-1.5">
+                <span className={cn("size-3 rounded-[4px]", TINT_SOFT[tint])} />
+                <span className="h-1 flex-1 rounded-full bg-border" />
+              </div>
+            ))}
+          </div>
+          <div className="mt-2 rounded-lg bg-ink p-2">
+            <span className="block h-1 w-3/4 rounded-full bg-ink-foreground/70" />
+            <span className="mt-1 block h-1 w-1/2 rounded-full bg-ink-foreground/40" />
+            <span className="mt-2 block h-3 w-12 rounded-full bg-primary" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn("overflow-hidden rounded-[18px] border border-border bg-card", className)}>
+      <Chrome />
+      <div className="p-3">
+        <div className="flex items-center justify-between">
+          <span className="h-2 w-10 rounded-full bg-ink/80" />
+          <div className="flex items-center gap-1.5">
+            <span className="h-1.5 w-5 rounded-full bg-border" />
+            <span className="h-1.5 w-5 rounded-full bg-border" />
+            <span className="h-1.5 w-5 rounded-full bg-border" />
+            <span className="h-3 w-9 rounded-full bg-ink" />
+          </div>
+        </div>
+        <div className={cn("mt-3 rounded-xl p-3.5", TINT_BG[tint])}>
+          <span className="block h-2.5 w-4/5 rounded-full bg-ink/85" />
+          <span className="mt-1.5 block h-2.5 w-1/2 rounded-full bg-ink/85" />
+          <span className="mt-2.5 block h-1 w-3/4 rounded-full bg-ink/25" />
+          <span className="mt-1 block h-1 w-3/5 rounded-full bg-ink/20" />
+          <div className="mt-3 flex items-center gap-2">
+            <span className="h-4 w-16 rounded-full bg-primary" />
+            <span className="h-4 w-11 rounded-full border border-ink/10 bg-card" />
+          </div>
+        </div>
+        <div className="mt-2.5 grid grid-cols-3 gap-2">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="rounded-lg border border-border/70 p-2">
+              <span className={cn("block h-5 rounded-[4px]", TINT_SOFT[tint])} />
+              <span className="mt-1.5 block h-1 w-4/5 rounded-full bg-border" />
+              <span className="mt-1 block h-1 w-1/2 rounded-full bg-border/70" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
