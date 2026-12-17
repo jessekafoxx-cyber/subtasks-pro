@@ -71,9 +71,8 @@ function Index() {
           {/* 6. Site Gallery beneath Pricing (like reference image: Preview sites you can have built for free) */}
           <PreviewSitesGallery />
 
-          {/* Perfect for you & FAQ */}
+          {/* Perfect for you */}
           <PerfectFor />
-          <Faq />
 
           {/* 7. New AI Studio VSL Walkthrough Section */}
           <AiStudioVslSection />
@@ -81,7 +80,10 @@ function Index() {
           {/* 8. Still on the fence section below the new VSL section */}
           <Outcomes />
 
-          {/* 9. Final urgency callout */}
+          {/* 9. FAQ beneath still on the fence */}
+          <Faq />
+
+          {/* 10. Final urgency callout */}
           <LastChance />
         </main>
         <Footer />
