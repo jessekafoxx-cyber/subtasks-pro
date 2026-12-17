@@ -284,15 +284,17 @@ export function Hero() {
             <div className="hero-fade-y relative mx-auto h-[540px] w-full max-w-[440px] overflow-hidden sm:h-[620px]">
               <div className="marquee-vertical flex flex-col gap-5">
                 {[...HERO_MOCKUPS, ...HERO_MOCKUPS].map((item, idx) => (
-                  <figure key={`${item.id}-${idx}`} className="group relative">
+                  <figure
+                    key={`${item.id}-${idx}`}
+                    className="soft-card-lg group relative h-[236px] overflow-hidden rounded-[20px] bg-card transition-transform duration-500 hover:-translate-y-1 sm:h-[300px]"
+                  >
                     <img
                       src={item.image}
                       alt={`${item.name} website design`}
-                      width={1280}
-                      height={2800}
                       loading={idx < 3 ? "eager" : "lazy"}
-                      className="soft-card-lg block h-auto w-full rounded-[20px] transition-transform duration-500 group-hover:-translate-y-1"
+                      className="block h-full w-full object-cover object-top"
                     />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-card/95 via-card/40 to-transparent" />
                     <figcaption className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-card/85 px-2.5 py-1 text-[10.5px] font-semibold text-ink backdrop-blur-sm">
                       <span className="size-1.5 rounded-full bg-signal" />
                       {item.name}
