@@ -11,38 +11,8 @@ import {
   ChatGptIcon,
   ClaudeIcon,
   CursorIcon,
+  STEP1_CARDS,
 } from "./temlis-feature-section";
-
-/* Our own local-business site mockups, used inside the step cards */
-const PLUMBING_PREVIEW =
-  "https://files.leadconnectorhq.com/file/6b23d3c8924ea573a049f43a/01-plumbing-brightwell.png";
-
-const LOCAL_PICKS = [
-  {
-    id: "plumbing",
-    title: "Brightwell Plumbing",
-    tag: "Home services",
-    img: PLUMBING_PREVIEW,
-  },
-  {
-    id: "medspa",
-    title: "Maison Glow Med Spa",
-    tag: "Med spa",
-    img: "https://files.leadconnectorhq.com/file/6b23d3c8261c75039a38914d/02-med-spa-maison-glow.png",
-  },
-  {
-    id: "bakery",
-    title: "Corner Crumb Bakery",
-    tag: "Café & bakery",
-    img: "https://files.leadconnectorhq.com/file/6b23d3c808b5b4cd19f5caf3/03-bakery-corner-crumb.png",
-  },
-  {
-    id: "roofing",
-    title: "Summit Roofing",
-    tag: "Roofing",
-    img: "https://files.leadconnectorhq.com/file/6b23d3c86d7ec56cae462b04/06-roofing-summit.png",
-  },
-];
 
 const CARD =
   "group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]";
@@ -57,7 +27,7 @@ export function HowItWorks() {
   const { open } = useBuildForm();
 
   // Step 1 interactive style selection
-  const [selectedStep1, setSelectedStep1] = useState("plumbing");
+  const [selectedStep1, setSelectedStep1] = useState("skiniso");
 
   // Step 3 interactive chart hover
   const [hoveredDay, setHoveredDay] = useState<string | null>("Wed");
@@ -86,17 +56,17 @@ export function HowItWorks() {
                 <span className={STEP_BADGE}>STEP 01</span>
               </div>
 
-              {/* Interactive site picker mockup */}
+              {/* Interactive style picker mockup */}
               <div className="overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3">
                 <div className="mb-2.5 flex items-center justify-between text-[11px]">
-                  <span className={MOCKUP_LABEL}>PICK A LOOK</span>
+                  <span className={MOCKUP_LABEL}>STYLE</span>
                   <span className="rounded-full bg-blue-500/10 px-2 py-0.5 font-mono text-[9px] font-semibold text-blue-600">
                     1 SELECTED
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
-                  {LOCAL_PICKS.map((card) => {
+                <div className="grid grid-cols-4 gap-1.5">
+                  {STEP1_CARDS.map((card) => {
                     const isSelected = selectedStep1 === card.id;
                     return (
                       <button
@@ -104,29 +74,21 @@ export function HowItWorks() {
                         type="button"
                         onClick={() => setSelectedStep1(card.id)}
                         className={cn(
-                          "relative aspect-[4/5] cursor-pointer overflow-hidden rounded-xl border transition-all",
+                          "relative aspect-[9/16] cursor-pointer overflow-hidden rounded-xl border transition-all",
                           isSelected
                             ? "scale-102 border-primary shadow-sm ring-2 ring-primary/40"
-                            : "border-border opacity-75 hover:border-border/80 hover:opacity-100",
+                            : "border-border opacity-70 hover:border-border/80 hover:opacity-100",
                         )}
                       >
                         <img
                           src={card.img}
-                          alt={`${card.title} website design`}
+                          alt={card.title}
                           className="h-full w-full object-cover object-top"
                           loading="lazy"
                         />
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/85 via-ink/35 to-transparent px-2 pb-1.5 pt-5">
-                          <span className="block truncate text-[9.5px] font-semibold text-ink-foreground">
-                            {card.title}
-                          </span>
-                          <span className="block truncate text-[8px] text-ink-foreground/70">
-                            {card.tag}
-                          </span>
-                        </div>
                         {isSelected && (
-                          <div className="absolute right-1.5 top-1.5 rounded-full bg-primary px-1.5 py-0.5 text-[7px] font-bold uppercase tracking-wide text-primary-foreground">
-                            Active
+                          <div className="absolute inset-x-1 bottom-1 rounded bg-ink/80 py-0.5 text-center text-[7px] font-bold text-white backdrop-blur-xs">
+                            ACTIVE
                           </div>
                         )}
                       </button>
@@ -162,17 +124,13 @@ export function HowItWorks() {
 
                 <div className="flex items-center gap-2.5">
                   {/* Mini phone preview */}
-                  <div className="relative h-36 w-24 shrink-0 overflow-hidden rounded-xl border border-ink/40 bg-white shadow-xs">
+                  <div className="relative h-28 w-16 shrink-0 overflow-hidden rounded-xl border border-ink/40 bg-white shadow-xs">
                     <img
-                      src={PLUMBING_PREVIEW}
-                      alt="Brightwell Plumbing website preview"
+                      src={ASSETS.sundayHero}
+                      alt="Site preview"
                       className="h-full w-full object-cover object-top"
                       loading="lazy"
                     />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-linear-to-t from-ink/80 to-transparent" />
-                    <span className="pointer-events-none absolute bottom-1 left-1.5 text-[7px] font-semibold text-ink-foreground">
-                      brightwellplumbing.com
-                    </span>
                   </div>
 
                   {/* AI prompt chat panel */}
