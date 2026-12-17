@@ -2,7 +2,10 @@ import { Sparkles } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
 import { Marquee } from "./marquee";
+import { RotatingWord } from "./rotating-word";
 import { PrimaryCta, StepPills } from "./ui-bits";
+
+const UNLIMITED_WORDS = ["Websites", "Agents", "Apps", "Pages", "Funnels", "AI Agents"];
 
 const TRADES = [
   "Plumbers",
@@ -39,8 +42,12 @@ export function Hero() {
           <span className="serif-accent text-primary underline decoration-primary/30 decoration-2 underline-offset-4">
             For Free.
           </span>
-          <br className="hidden sm:inline" /> Then Get Unlimited Websites For Just{" "}
-          <span className="font-bold text-signal">$50/Month.</span>
+          <br className="hidden sm:inline" /> Then Get Unlimited{" "}
+          <RotatingWord
+            words={UNLIMITED_WORDS}
+            wordClassName="serif-accent text-ink underline decoration-primary/25 decoration-2 underline-offset-4"
+          />{" "}
+          For Just <span className="font-bold text-signal">$50/Month.</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-muted-foreground text-pretty sm:text-[16.5px]">
