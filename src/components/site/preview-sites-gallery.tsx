@@ -10,6 +10,7 @@ import { PrimaryCta } from "./ui-bits";
 interface TemplateItem {
   id: string;
   name: string;
+  domain: string;
   category: string;
   categoryTag: string;
   description: string;
@@ -22,6 +23,7 @@ const TEMPLATES: TemplateItem[] = [
   {
     id: "medical",
     name: "Clinic & Medical Practice",
+    domain: "aurahealth.com",
     category: "Medical & Health",
     categoryTag: "Clinics · Wellness · Dental",
     description:
@@ -35,6 +37,7 @@ const TEMPLATES: TemplateItem[] = [
   {
     id: "luxury-trade",
     name: "Auto Detailing & Ceramic Coating",
+    domain: "apexstudio.com",
     category: "Auto & High-End Trade",
     categoryTag: "Detailing · Wraps · Custom",
     description:
@@ -48,6 +51,7 @@ const TEMPLATES: TemplateItem[] = [
   {
     id: "contractor",
     name: "Custom Home Builder",
+    domain: "homedibuild.com",
     category: "Contractor & Real Estate",
     categoryTag: "Builders · Remodel · Roofing",
     description:
@@ -61,6 +65,7 @@ const TEMPLATES: TemplateItem[] = [
   {
     id: "medspa",
     name: "Medspa & Aesthetics",
+    domain: "elysianmedspa.com",
     category: "Salons & Wellness",
     categoryTag: "Aesthetics · Medspa · Salon",
     description:
@@ -74,6 +79,7 @@ const TEMPLATES: TemplateItem[] = [
   {
     id: "plumbing",
     name: "Emergency Plumbing & HVAC",
+    domain: "proflowplumbing.com",
     category: "Home Services & Trades",
     categoryTag: "HVAC · Plumbing · Electric",
     description:
@@ -87,6 +93,7 @@ const TEMPLATES: TemplateItem[] = [
   {
     id: "dining",
     name: "Restaurant & Private Dining",
+    domain: "heritagetable.com",
     category: "Restaurants & Hospitality",
     categoryTag: "Dining · Bistro · Catering",
     description:
@@ -223,44 +230,53 @@ export function PreviewSitesGallery() {
           })}
         </div>
 
-        {/* Template showcase grid */}
-        <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Template showcase grid — the real site mockups, full page, no pop-up */}
+        <div className="mt-9 grid gap-8 sm:grid-cols-2">
           {filteredTemplates.map((item) => (
             <div
               key={item.id}
               className="group relative flex flex-col overflow-hidden rounded-[22px] border border-border bg-card soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.12)]"
             >
-              {/* the actual site mockup, full page */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-border/70 bg-surface-2">
+              {/* browser chrome */}
+              <div className="flex items-center gap-1.5 border-b border-border/70 bg-surface-2 px-3 py-2">
+                <span className="size-2 rounded-full bg-ink/15" />
+                <span className="size-2 rounded-full bg-ink/15" />
+                <span className="size-2 rounded-full bg-ink/15" />
+                <span className="ml-2 truncate rounded-full bg-card px-2.5 py-[3px] font-mono text-[10px] text-muted-foreground">
+                  {item.domain}
+                </span>
+                <span className="ml-auto hidden shrink-0 items-center gap-1 rounded-full bg-signal-soft px-2 py-[3px] text-[9.5px] font-bold text-signal sm:inline-flex">
+                  <Check className="size-2.5" strokeWidth={3} />
+                  {item.highlight}
+                </span>
+              </div>
+
+              {/* the actual site mockup, whole page visible */}
+              <div className="relative w-full overflow-hidden bg-surface-2">
                 <img
                   src={item.image}
                   alt={item.imageAlt}
+                  width={896}
+                  height={1200}
                   loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
-                <span className="mono-label absolute bottom-2.5 left-2.5 rounded-full bg-ink/85 px-2.5 py-1 text-[8.5px] text-ink-foreground backdrop-blur-sm">
+                <span className="mono-label absolute bottom-3 left-3 rounded-full bg-ink/85 px-2.5 py-1 text-[9px] text-ink-foreground backdrop-blur-sm">
                   {item.categoryTag}
                 </span>
                 <span className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center pb-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-card/95 px-3 py-1.5 text-[11px] font-bold text-ink shadow-md backdrop-blur-sm">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-card/95 px-3.5 py-1.5 text-[11.5px] font-bold text-ink shadow-md backdrop-blur-sm">
                     Use this page <ArrowRight className="size-3" />
                   </span>
                 </span>
               </div>
 
               {/* Card content */}
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-display text-[16px] font-bold leading-snug text-ink">
-                    {item.name}
-                  </h3>
-                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-signal-soft px-2 py-0.5 text-[10px] font-bold text-signal">
-                    <Check className="size-2.5" strokeWidth={3} />
-                    {item.highlight}
-                  </span>
-                </div>
-
-                <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-muted-foreground">
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-display text-[17px] font-bold leading-snug text-ink">
+                  {item.name}
+                </h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
 
