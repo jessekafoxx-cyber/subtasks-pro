@@ -203,7 +203,6 @@ export function Pricing() {
 
               <PrimaryCta
                 main="Claim Free Build Spot"
-                sub="You don't pay a thing unless you love it"
                 onClick={open}
                 size="lg"
                 className="w-full justify-between py-3"

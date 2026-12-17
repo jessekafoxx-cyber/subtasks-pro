@@ -25,8 +25,7 @@ export function LastChance() {
         <div className="mt-8 flex flex-col items-center gap-5">
           <PrimaryCta
             size="lg"
-            main="Build My Website Free"
-            sub="You don't pay a thing unless you love it"
+            main="Claim My Free Website"
             onClick={open}
             className="w-full max-w-sm sm:w-auto"
           />

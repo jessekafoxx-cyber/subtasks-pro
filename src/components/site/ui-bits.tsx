@@ -58,7 +58,7 @@ export function PrimaryCta({
 /* ---------------- step pills ---------------- */
 
 const STEPS = [
-  { k: "STEP 1", t: "Short form" },
+  { k: "STEP 1", t: "Claim free site" },
   { k: "STEP 2", t: "We build it" },
   { k: "STEP 3", t: "Go live" },
 ];

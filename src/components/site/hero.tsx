@@ -1,7 +1,6 @@
 import { Sparkles } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
-import { HeroVsl } from "./hero-vsl";
 import { Marquee } from "./marquee";
 import { PrimaryCta, StepPills } from "./ui-bits";
 
@@ -26,30 +25,34 @@ export function Hero() {
   return (
     <section id="top" className="hero-wash relative overflow-hidden">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/20 to-transparent" />
-      <div className="mx-auto max-w-5xl px-5 pb-10 pt-14 text-center sm:px-6 sm:pt-20">
+      <div className="mx-auto max-w-5xl px-5 pb-14 pt-14 text-center sm:px-6 sm:pb-20 sm:pt-20">
         <div className="rise-in inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/80 px-3.5 py-1.5 shadow-[0_8px_24px_-20px_oklch(0.5_0.222_293.5/0.6)] backdrop-blur-sm">
           <Sparkles className="size-3.5 text-primary" strokeWidth={2.4} />
           <span className="text-[11.5px] font-medium tracking-tight text-ink/80 sm:text-[12px]">
-            Free custom website · <span className="font-semibold text-primary">$50/mo</span>{" "}
-            unlimited pages
+            Built Specifically For Local Businesses ·{" "}
+            <span className="font-semibold text-primary">$50/mo</span> unlimited pages
           </span>
         </div>
 
-        <h1 className="display-tight mx-auto mt-7 max-w-4xl text-[clamp(2.2rem,4.3vw,3.5rem)] text-balance text-ink">
-          We'll build your local business a website{" "}
-          <span className="serif-accent text-primary">free.</span> Then $50/mo for everything else.
+        <h1 className="display-tight mx-auto mt-7 max-w-4xl text-[clamp(2.2rem,4.4vw,3.75rem)] text-balance text-ink">
+          We'll Build Your Website{" "}
+          <span className="serif-accent text-primary underline decoration-primary/30 decoration-2 underline-offset-4">
+            For Free.
+          </span>
+          <br className="hidden sm:inline" /> Then Get Unlimited Websites For Just{" "}
+          <span className="font-bold text-signal">$50/Month.</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-muted-foreground text-pretty sm:text-[16.5px]">
-          A custom, conversion-ready site designed by hand for your trade and your town — live in
-          48–72 hours. After that, every page you need is one sentence away.
+          Get your custom, conversion-ready website designed, built, and live in 48–72 hours at $0
+          initial cost. Keep it running, secure, and launch unlimited additional pages or updates
+          whenever you need for just $50/mo.
         </p>
 
         <div className="mt-9 flex flex-col items-center gap-5">
           <PrimaryCta
             size="lg"
-            main="Build My Website Free"
-            sub="You don't pay a thing unless you love it"
+            main="Claim My Free Website"
             onClick={open}
             className="w-full max-w-sm sm:w-auto"
           />
@@ -64,8 +67,6 @@ export function Hero() {
             </span>
           </div>
         </div>
-
-        <HeroVsl />
       </div>
 
       {/* trade marquee — the brand's scrolling signature */}

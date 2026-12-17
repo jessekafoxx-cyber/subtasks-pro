@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { AiStudioVslSection } from "@/components/site/ai-studio-vsl";
 import { BuildFormProvider } from "@/components/site/build-form";
 import { Comparison } from "@/components/site/comparison";
 import { Faq } from "@/components/site/faq";
@@ -57,6 +58,7 @@ function Index() {
           <Pricing />
           <PerfectFor />
           <Faq />
+          <AiStudioVslSection />
           <LastChance />
         </main>
         <Footer />
