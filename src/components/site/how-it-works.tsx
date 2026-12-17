@@ -23,6 +23,10 @@ const STEP_BADGE =
 const MOCKUP_LABEL =
   "font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground";
 
+/* Every step mockup shares one fixed height so the three headings line up */
+const MOCKUP =
+  "flex h-[196px] flex-col overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3";
+
 export function HowItWorks() {
   const { open } = useBuildForm();
 
@@ -57,15 +61,15 @@ export function HowItWorks() {
               </div>
 
               {/* Interactive style picker mockup */}
-              <div className="overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3">
-                <div className="mb-2.5 flex items-center justify-between text-[11px]">
+              <div className={MOCKUP}>
+                <div className="mb-2.5 flex shrink-0 items-center justify-between text-[11px]">
                   <span className={MOCKUP_LABEL}>STYLE</span>
                   <span className="rounded-full bg-blue-500/10 px-2 py-0.5 font-mono text-[9px] font-semibold text-blue-600">
                     1 SELECTED
                   </span>
                 </div>
 
-                <div className="grid grid-cols-4 gap-1.5">
+                <div className="grid min-h-0 flex-1 grid-cols-4 gap-1.5">
                   {STEP1_CARDS.map((card) => {
                     const isSelected = selectedStep1 === card.id;
                     return (
@@ -74,9 +78,9 @@ export function HowItWorks() {
                         type="button"
                         onClick={() => setSelectedStep1(card.id)}
                         className={cn(
-                          "relative aspect-[9/16] cursor-pointer overflow-hidden rounded-xl border transition-all",
+                          "relative h-full cursor-pointer overflow-hidden rounded-xl border transition-all",
                           isSelected
-                            ? "scale-102 border-primary shadow-sm ring-2 ring-primary/40"
+                            ? "border-primary shadow-sm ring-2 ring-primary/40"
                             : "border-border opacity-70 hover:border-border/80 hover:opacity-100",
                         )}
                       >
@@ -116,15 +120,15 @@ export function HowItWorks() {
               </div>
 
               {/* Build mockup */}
-              <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3">
-                <div className="mb-2 flex items-center justify-between text-[11px]">
+              <div className={MOCKUP}>
+                <div className="mb-2 flex shrink-0 items-center justify-between text-[11px]">
                   <span className={MOCKUP_LABEL}>YOUR BUILD</span>
                   <span className="font-mono text-[9px] font-semibold text-emerald-600">DONE</span>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex min-h-0 flex-1 items-center gap-2.5">
                   {/* Mini phone preview */}
-                  <div className="relative h-28 w-16 shrink-0 overflow-hidden rounded-xl border border-ink/40 bg-white shadow-xs">
+                  <div className="relative h-full w-16 shrink-0 overflow-hidden rounded-xl border border-ink/40 bg-white shadow-xs">
                     <img
                       src={ASSETS.sundayHero}
                       alt="Site preview"
@@ -134,7 +138,7 @@ export function HowItWorks() {
                   </div>
 
                   {/* AI prompt chat panel */}
-                  <div className="flex min-w-0 flex-1 flex-col gap-2">
+                  <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
                     <div className="rounded-xl border border-border bg-card p-2 shadow-2xs">
                       <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-ink">
                         <Sparkles className="size-3 shrink-0 text-amber-500" />
@@ -180,8 +184,8 @@ export function HowItWorks() {
               </div>
 
               {/* Interactive results chart mockup */}
-              <div className="overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3">
-                <div className="mb-2 flex items-center justify-between text-[11px]">
+              <div className={MOCKUP}>
+                <div className="mb-2 flex shrink-0 items-center justify-between text-[11px]">
                   <span className={MOCKUP_LABEL}>YOURPAGE.COM</span>
                   <span className="flex items-center gap-1 font-mono text-[9px] font-semibold text-emerald-600">
                     <span className="size-1.5 animate-ping rounded-full bg-emerald-500" />
@@ -189,7 +193,7 @@ export function HowItWorks() {
                   </span>
                 </div>
 
-                <div className="flex items-baseline justify-between pt-1">
+                <div className="flex shrink-0 items-baseline justify-between pt-1">
                   <div>
                     <span className="text-[10px] font-medium text-muted-foreground">Enquiries</span>
                     <div className="text-xl font-bold tracking-tight text-ink">41</div>
@@ -199,7 +203,7 @@ export function HowItWorks() {
                   </span>
                 </div>
 
-                <div className="relative mt-2 h-20 w-full">
+                <div className="relative mt-2 min-h-0 w-full flex-1">
                   {hoveredDay && hoveredValue ? (
                     <div className="absolute -top-1 left-1/2 -translate-x-1/2 rounded bg-blue-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-md">
                       {hoveredValue}
@@ -229,7 +233,7 @@ export function HowItWorks() {
                   </svg>
                 </div>
 
-                <div className="mt-1 flex items-center justify-between font-mono text-[8.5px] text-muted-foreground">
+                <div className="mt-1 flex shrink-0 items-center justify-between font-mono text-[8.5px] text-muted-foreground">
                   {CHART_DAYS.map((d) => (
                     <button
                       key={d.day}
