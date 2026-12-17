@@ -88,10 +88,10 @@
 
   --ink: oklch(0.19 0.005 285);
   --ink-foreground: oklch(0.98 0.002 106);
-  --lavender: oklch(0.931 0.033 293);
-  --lavender-fade: oklch(0.931 0.033 293 / 0);
-  --blush: oklch(0.945 0.036 340);
-  --blush-fade: oklch(0.945 0.036 340 / 0);
+  --lavender: oklch(0.912 0.052 293);
+  --lavender-fade: oklch(0.912 0.052 293 / 0);
+  --blush: oklch(0.93 0.055 340);
+  --blush-fade: oklch(0.93 0.055 340 / 0);
   --hero-base: oklch(0.968 0.012 295);
   --signal: oklch(0.723 0.192 149.6);
   --signal-soft: oklch(0.955 0.045 155);

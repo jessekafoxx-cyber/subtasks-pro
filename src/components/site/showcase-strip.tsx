@@ -24,12 +24,12 @@ export function ShowcaseStrip() {
       <div className="fade-x overflow-hidden py-8">
         <div
           ref={scroller}
-          className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-8 pb-6 [transform:rotate(-2deg)_scale(1.03)]"
+          className="no-scrollbar flex gap-5 overflow-x-auto px-10 pb-6 [transform:rotate(-2deg)]"
         >
           {PREVIEWS.map((preview) => (
             <figure
               key={preview.name}
-              className="w-[268px] shrink-0 snap-start sm:w-[320px]"
+              className="w-[268px] shrink-0 sm:w-[320px]"
             >
               <div className="soft-card-lg rounded-[20px] bg-card p-1.5">
                 <PagePreview tint={preview.tint} />

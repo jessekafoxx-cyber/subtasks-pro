@@ -18,7 +18,7 @@ export function Hero() {
           </span>
         </div>
 
-        <h1 className="display-tight mx-auto mt-7 max-w-4xl text-[clamp(2.5rem,7.2vw,5rem)] text-balance text-ink">
+        <h1 className="display-tight mx-auto mt-7 max-w-5xl text-[clamp(2.35rem,5.4vw,4rem)] text-balance text-ink">
           We'll build your website free.
           <br className="hidden sm:block" /> Then launch unlimited pages for{" "}
           <span className="text-primary">$50/mo.</span>

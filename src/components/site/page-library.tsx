@@ -94,9 +94,7 @@ function GalleryRow({ row }: { row: (typeof ROWS)[number] }) {
               className={`group relative shrink-0 snap-start ${tall ? "w-[186px] sm:w-[204px]" : "w-[286px] sm:w-[336px]"}`}
             >
               <div className="soft-card relative overflow-hidden rounded-[20px] bg-card p-1.5 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-ink/10">
-                <div className={tall ? "h-[330px] overflow-hidden rounded-[14px]" : ""}>
-                  <PagePreview tint={page.tint} variant={row.variant} />
-                </div>
+                <PagePreview tint={page.tint} variant={row.variant} />
 
                 <div className="pointer-events-none absolute inset-1.5 flex flex-col justify-between rounded-[14px] bg-ink/0 p-3 opacity-0 transition-all duration-300 group-hover:bg-ink/45 group-hover:opacity-100">
                   <span className="mono-label self-end rounded-full bg-card px-2 py-1 text-[8px] text-ink">

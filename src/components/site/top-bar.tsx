@@ -11,7 +11,7 @@ export function TopBar() {
 
   return (
     <div className="relative z-50 bg-ink text-ink-foreground">
-      <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-4 py-2.5 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 py-2.5 pl-4 pr-10 sm:px-6">
         <p className="text-center text-[12px] leading-snug sm:text-[13px]">
           <span className="font-semibold">Only 15 free website builds left this month.</span>{" "}
           <button
