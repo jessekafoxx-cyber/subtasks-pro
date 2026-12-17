@@ -14,7 +14,6 @@ import { Outcomes } from "@/components/site/outcomes";
 import { PerfectFor } from "@/components/site/perfect-for";
 import { PreviewSitesGallery } from "@/components/site/preview-sites-gallery";
 import { Pricing } from "@/components/site/pricing";
-import { RiskReversal } from "@/components/site/risk-reversal";
 import { SavingsCalculator } from "@/components/site/savings-calculator";
 import { TemlisFeatureSection } from "@/components/site/temlis-feature-section";
 import { TopBar } from "@/components/site/top-bar";
@@ -60,10 +59,9 @@ function Index() {
           {/* Client proof */}
           <LogoGrid />
 
-          {/* Savings calculator, comparison & guarantee */}
+          {/* Savings calculator & comparison */}
           <SavingsCalculator />
           <Comparison />
-          <RiskReversal />
 
           {/* 5. Pricing Table (2 boxes: $0 custom build + $50/mo unlimited) */}
           <Pricing />
