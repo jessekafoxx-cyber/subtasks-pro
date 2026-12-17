@@ -16,7 +16,6 @@ import { PreviewSitesGallery } from "@/components/site/preview-sites-gallery";
 import { Pricing } from "@/components/site/pricing";
 import { RiskReversal } from "@/components/site/risk-reversal";
 import { SavingsCalculator } from "@/components/site/savings-calculator";
-import { StartHere } from "@/components/site/start-here";
 import { TemlisFeatureSection } from "@/components/site/temlis-feature-section";
 import { TopBar } from "@/components/site/top-bar";
 import { ValueSection } from "@/components/site/value-section";
@@ -58,9 +57,8 @@ function Index() {
           {/* 4. Built to bring in local customers section after that */}
           <ValueSection />
 
-          {/* Client proof & getting started */}
+          {/* Client proof */}
           <LogoGrid />
-          <StartHere />
 
           {/* Savings calculator, comparison & guarantee */}
           <SavingsCalculator />

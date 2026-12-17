@@ -2,7 +2,7 @@ import { Logo } from "./logo";
 
 const LINKS = [
   { label: "How it works", href: "#how-it-works" },
-  { label: "What you need", href: "#start" },
+  { label: "Gallery", href: "#gallery" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
   { label: "Login", href: "/login" },
