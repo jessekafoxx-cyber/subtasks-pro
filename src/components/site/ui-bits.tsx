@@ -157,12 +157,7 @@ export function PagePreview({
 }) {
   if (variant === "tall") {
     return (
-      <div
-        className={cn(
-          "overflow-hidden rounded-[18px] border border-border bg-card",
-          className,
-        )}
-      >
+      <div className={cn("overflow-hidden rounded-[18px] border border-border bg-card", className)}>
         <Chrome />
         <div className="p-2.5">
           <div className="flex items-center justify-between">
@@ -178,7 +173,10 @@ export function PagePreview({
           </div>
           <div className="mt-2 space-y-1.5">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="flex items-center gap-1.5 rounded-lg border border-border/70 p-1.5">
+              <div
+                key={i}
+                className="flex items-center gap-1.5 rounded-lg border border-border/70 p-1.5"
+              >
                 <span className={cn("size-3 rounded-[4px]", TINT_SOFT[tint])} />
                 <span className="h-1 flex-1 rounded-full bg-border" />
               </div>

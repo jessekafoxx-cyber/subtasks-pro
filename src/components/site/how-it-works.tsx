@@ -25,7 +25,9 @@ export function HowItWorks() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="mono-label text-[10px] text-primary">How it works</span>
-            <SectionHeading className="mt-3 max-w-xl">Three steps. No invoices in between.</SectionHeading>
+            <SectionHeading className="mt-3 max-w-xl">
+              Three steps. No invoices in between.
+            </SectionHeading>
           </div>
           <p className="max-w-xs text-[13.5px] leading-relaxed text-muted-foreground">
             Most builds go from brief to live preview in 48–72 hours.
@@ -42,7 +44,9 @@ export function HowItWorks() {
               <h3 className="mt-4 font-display text-[19px] font-bold leading-tight tracking-tight text-ink">
                 {item.title}
               </h3>
-              <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted-foreground">{item.body}</p>
+              <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted-foreground">
+                {item.body}
+              </p>
               <span
                 aria-hidden
                 className="pointer-events-none absolute -bottom-6 -right-2 font-display text-[92px] font-extrabold leading-none tracking-tighter text-ink/[0.045]"

@@ -111,7 +111,8 @@ export function BuildFormProvider({ children }: { children: ReactNode }) {
     event.preventDefault();
     const nextErrors: Record<string, string> = {};
     if (!values.name.trim()) nextErrors["name"] = "Please add your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) nextErrors["email"] = "Add a valid email.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
+      nextErrors["email"] = "Add a valid email.";
     if (values.phone.replace(/\D/g, "").length < 7)
       nextErrors["phone"] = "Add a reachable phone number.";
     if (!values.business.trim()) nextErrors["business"] = "What's the business called?";
@@ -238,7 +239,11 @@ export function BuildFormProvider({ children }: { children: ReactNode }) {
                 </Field>
               </div>
 
-              <Field label="What do you sell?" hint="One sentence is plenty" error={errors["sells"]}>
+              <Field
+                label="What do you sell?"
+                hint="One sentence is plenty"
+                error={errors["sells"]}
+              >
                 <textarea
                   className={cn(inputClass, "min-h-[76px] resize-y")}
                   value={values.sells}
@@ -264,7 +269,9 @@ export function BuildFormProvider({ children }: { children: ReactNode }) {
                             : "border-border bg-surface-2 hover:border-border/80 hover:bg-card",
                         )}
                       >
-                        <span className="block text-[13px] font-semibold text-ink">{goal.label}</span>
+                        <span className="block text-[13px] font-semibold text-ink">
+                          {goal.label}
+                        </span>
                         <span className="mt-0.5 block text-[11px] text-muted-foreground">
                           {goal.hint}
                         </span>

@@ -64,7 +64,9 @@ export function Nav() {
       <div
         className={cn(
           "mx-auto mt-2 max-w-5xl overflow-hidden rounded-3xl border border-border bg-card/95 backdrop-blur-xl transition-all duration-300 lg:hidden",
-          menuOpen ? "max-h-80 opacity-100 shadow-lg" : "pointer-events-none max-h-0 border-transparent opacity-0",
+          menuOpen
+            ? "max-h-80 opacity-100 shadow-lg"
+            : "pointer-events-none max-h-0 border-transparent opacity-0",
         )}
       >
         <div className="flex flex-col p-2">

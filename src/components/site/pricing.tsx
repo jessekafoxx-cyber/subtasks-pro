@@ -45,7 +45,10 @@ export function Pricing() {
 
             <ul className="mt-6 space-y-2.5 border-t border-border pt-6">
               {INCLUDED.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-[13.5px] leading-snug text-ink">
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-[13.5px] leading-snug text-ink"
+                >
                   <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-signal-soft text-signal">
                     <Check className="size-2.5" strokeWidth={3} />
                   </span>

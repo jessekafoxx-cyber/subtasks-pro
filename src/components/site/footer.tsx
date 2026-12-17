@@ -41,7 +41,9 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11.5px] text-muted-foreground">© 2026 Subtasks. All rights reserved.</p>
+          <p className="text-[11.5px] text-muted-foreground">
+            © 2026 Subtasks. All rights reserved.
+          </p>
           <p className="mono-label text-[9px] text-muted-foreground/70">
             Built by hand · Launched in 48–72 hours
           </p>

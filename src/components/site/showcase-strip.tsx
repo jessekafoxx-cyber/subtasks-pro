@@ -27,10 +27,7 @@ export function ShowcaseStrip() {
           className="no-scrollbar flex gap-5 overflow-x-auto px-10 pb-6 [transform:rotate(-2deg)]"
         >
           {PREVIEWS.map((preview) => (
-            <figure
-              key={preview.name}
-              className="w-[268px] shrink-0 sm:w-[320px]"
-            >
+            <figure key={preview.name} className="w-[268px] shrink-0 sm:w-[320px]">
               <div className="soft-card-lg rounded-[20px] bg-card p-1.5">
                 <PagePreview tint={preview.tint} />
               </div>
@@ -44,9 +41,7 @@ export function ShowcaseStrip() {
       </div>
 
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-8">
-        <p className="mono-label text-[10px] text-muted-foreground">
-          Built this month · 6 of 148
-        </p>
+        <p className="mono-label text-[10px] text-muted-foreground">Built this month · 6 of 148</p>
         <div className="flex items-center gap-2">
           <button
             type="button"

@@ -7,7 +7,10 @@ export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
       { title: "Login — Subtasks" },
-      { name: "description", content: "Sign in to your Subtasks account to manage your site and pages." },
+      {
+        name: "description",
+        content: "Sign in to your Subtasks account to manage your site and pages.",
+      },
       { property: "og:title", content: "Login — Subtasks" },
       { property: "og:description", content: "Sign in to manage your Subtasks site and pages." },
       { property: "og:type", content: "website" },
@@ -20,7 +23,10 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   return (
     <div className="hero-wash flex min-h-screen flex-col items-center justify-center px-5 py-16">
-      <Link to="/" className="mb-8 inline-flex items-center gap-2 text-[12.5px] text-muted-foreground transition-colors hover:text-ink">
+      <Link
+        to="/"
+        className="mb-8 inline-flex items-center gap-2 text-[12.5px] text-muted-foreground transition-colors hover:text-ink"
+      >
         <ArrowLeft className="size-3.5" /> Back to site
       </Link>
 

@@ -17,7 +17,8 @@ export const Route = createFileRoute("/upgrade")({
       { property: "og:title", content: "CRM + Email + SMS + Automations — Subtasks" },
       {
         property: "og:description",
-        content: "Follow up with every lead automatically for $97/mo on top of your Unlimited Plan.",
+        content:
+          "Follow up with every lead automatically for $97/mo on top of your Unlimited Plan.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -54,8 +55,8 @@ function UpgradePage() {
               Every lead followed up, automatically.
             </h1>
             <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">
-              Your site brings the leads in. This layer makes sure none of them go cold — CRM, email,
-              SMS and automations, on top of your Unlimited Plan.
+              Your site brings the leads in. This layer makes sure none of them go cold — CRM,
+              email, SMS and automations, on top of your Unlimited Plan.
             </p>
             <UpgradeCta />
           </div>
@@ -82,7 +83,10 @@ function UpgradePage() {
             </div>
             <ul className="mt-6 space-y-2.5 border-t border-border pt-6">
               {INCLUDED.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-[13.5px] leading-snug text-ink">
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-[13.5px] leading-snug text-ink"
+                >
                   <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-signal-soft text-signal">
                     <Check className="size-2.5" strokeWidth={3} />
                   </span>

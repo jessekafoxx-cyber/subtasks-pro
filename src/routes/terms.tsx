@@ -6,9 +6,15 @@ export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
       { title: "Terms — Subtasks" },
-      { name: "description", content: "The terms that cover your free build and the Subtasks Unlimited Plan." },
+      {
+        name: "description",
+        content: "The terms that cover your free build and the Subtasks Unlimited Plan.",
+      },
       { property: "og:title", content: "Terms — Subtasks" },
-      { property: "og:description", content: "Terms covering your free build and the Unlimited Plan." },
+      {
+        property: "og:description",
+        content: "Terms covering your free build and the Unlimited Plan.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

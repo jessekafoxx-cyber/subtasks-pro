@@ -58,7 +58,9 @@ export function Outcomes() {
     <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
       <div className="mb-8 max-w-xl">
         <span className="mono-label text-[10px] text-primary">Decision time</span>
-        <SectionHeading className="mt-3">Still on the fence? Here's how it plays out.</SectionHeading>
+        <SectionHeading className="mt-3">
+          Still on the fence? Here's how it plays out.
+        </SectionHeading>
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">
@@ -78,8 +80,13 @@ export function Outcomes() {
             </h3>
             <ul className="mt-4 space-y-2.5">
               {card.points.map((point) => (
-                <li key={point} className="flex items-start gap-2 text-[13px] leading-relaxed text-muted-foreground">
-                  <span className={`mt-1.5 size-1.5 shrink-0 rounded-full ${TONE[card.tone].dot}`} />
+                <li
+                  key={point}
+                  className="flex items-start gap-2 text-[13px] leading-relaxed text-muted-foreground"
+                >
+                  <span
+                    className={`mt-1.5 size-1.5 shrink-0 rounded-full ${TONE[card.tone].dot}`}
+                  />
                   {point}
                 </li>
               ))}

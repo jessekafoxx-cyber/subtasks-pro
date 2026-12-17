@@ -6,9 +6,15 @@ export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
       { title: "Privacy — Subtasks" },
-      { name: "description", content: "What Subtasks collects from your free build request and how it is used." },
+      {
+        name: "description",
+        content: "What Subtasks collects from your free build request and how it is used.",
+      },
       { property: "og:title", content: "Privacy — Subtasks" },
-      { property: "og:description", content: "What we collect from your free build request and how it is used." },
+      {
+        property: "og:description",
+        content: "What we collect from your free build request and how it is used.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

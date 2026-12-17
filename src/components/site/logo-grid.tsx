@@ -29,7 +29,9 @@ export function LogoGrid() {
             href="#library"
             className="group relative flex h-24 items-center justify-center rounded-2xl border border-border bg-card px-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/15 soft-card"
           >
-            <span className={`text-[15px] text-ink/75 transition-colors group-hover:text-ink ${client.style}`}>
+            <span
+              className={`text-[15px] text-ink/75 transition-colors group-hover:text-ink ${client.style}`}
+            >
               {client.name}
             </span>
             <span className="mono-label absolute bottom-2.5 right-3 flex items-center gap-1 text-[8px] text-muted-foreground/70 transition-colors group-hover:text-primary">

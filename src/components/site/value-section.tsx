@@ -1,4 +1,12 @@
-import { Infinity as InfinityIcon, Inbox, Search, ShieldCheck, Smartphone, Star, Target } from "lucide-react";
+import {
+  Infinity as InfinityIcon,
+  Inbox,
+  Search,
+  ShieldCheck,
+  Smartphone,
+  Star,
+  Target,
+} from "lucide-react";
 
 import { SectionHeading } from "./ui-bits";
 
@@ -84,7 +92,9 @@ export function ValueSection() {
             <h3 className="mt-4 font-display text-[15.5px] font-bold tracking-tight text-ink">
               {feature.title}
             </h3>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{feature.body}</p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+              {feature.body}
+            </p>
           </div>
         ))}
       </div>

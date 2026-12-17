@@ -18,7 +18,12 @@ const AGENCY_LIST = [
   "Weeks of waiting",
 ];
 
-const BRAND_LIST = ["$0 upfront build", "Unlimited pages", "Unlimited edits", "Live in 48–72 hours"];
+const BRAND_LIST = [
+  "$0 upfront build",
+  "Unlimited pages",
+  "Unlimited edits",
+  "Live in 48–72 hours",
+];
 
 export function SavingsCalculator() {
   const [pages, setPages] = useState(4);
@@ -69,7 +74,9 @@ export function SavingsCalculator() {
                   <label htmlFor="price" className="text-[13px] font-medium text-ink">
                     What would a designer charge per page?
                   </label>
-                  <span className="font-display text-[15px] font-bold text-ink">{money(price)}</span>
+                  <span className="font-display text-[15px] font-bold text-ink">
+                    {money(price)}
+                  </span>
                 </div>
                 <Slider
                   id="price"
@@ -101,7 +108,9 @@ export function SavingsCalculator() {
             <div className="rounded-[20px] border border-border bg-card p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="mono-label text-[8.5px] text-muted-foreground">Typical agency</span>
+                  <span className="mono-label text-[8.5px] text-muted-foreground">
+                    Typical agency
+                  </span>
                   <p className="mt-1.5 font-display text-[28px] font-extrabold leading-none tracking-tight text-ink">
                     {money(agencyTotal)}
                   </p>
@@ -113,7 +122,10 @@ export function SavingsCalculator() {
               </div>
               <ul className="mt-4 space-y-2">
                 {AGENCY_LIST.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
+                  <li
+                    key={item}
+                    className="flex items-center gap-2 text-[12.5px] text-muted-foreground"
+                  >
                     <span className="grid size-4 shrink-0 place-items-center rounded-full bg-alert-soft text-alert">
                       <X className="size-2.5" strokeWidth={3} />
                     </span>
@@ -131,7 +143,9 @@ export function SavingsCalculator() {
                     {money(brandTotal)}
                     <span className="text-[13px] font-semibold text-muted-foreground"> /year</span>
                   </p>
-                  <p className="mt-1 text-[11px] text-muted-foreground">$50/month, nothing upfront</p>
+                  <p className="mt-1 text-[11px] text-muted-foreground">
+                    $50/month, nothing upfront
+                  </p>
                 </div>
                 <span className="rounded-full bg-signal px-2.5 py-1 text-[10px] font-bold text-primary-foreground">
                   $0 build

@@ -5,7 +5,7 @@ import { Comparison } from "@/components/site/comparison";
 import { Faq } from "@/components/site/faq";
 import { Footer } from "@/components/site/footer";
 import { Hero } from "@/components/site/hero";
-import { HowItWorks } from "@/components/site/how-it-works";
+import { TemlisFeatureSection } from "@/components/site/temlis-feature-section";
 import { LastChance } from "@/components/site/last-chance";
 import { LogoGrid } from "@/components/site/logo-grid";
 import { Nav } from "@/components/site/nav";
@@ -49,7 +49,7 @@ function Index() {
           <LogoGrid />
           <PageLibrary />
           <ValueSection />
-          <HowItWorks />
+          <TemlisFeatureSection />
           <SavingsCalculator />
           <Comparison />
           <Outcomes />

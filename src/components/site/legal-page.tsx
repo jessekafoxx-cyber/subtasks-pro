@@ -41,7 +41,10 @@ export function LegalPage({
                 {section.heading}
               </h2>
               {section.body.map((paragraph) => (
-                <p key={paragraph} className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
+                <p
+                  key={paragraph}
+                  className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground"
+                >
                   {paragraph}
                 </p>
               ))}
