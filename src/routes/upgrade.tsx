@@ -8,13 +8,13 @@ import { PrimaryCta } from "@/components/site/ui-bits";
 export const Route = createFileRoute("/upgrade")({
   head: () => ({
     meta: [
-      { title: "CRM + Email + SMS + Automations — Subtasks" },
+      { title: "CRM + Email + SMS + Automations — Free Local Websites" },
       {
         name: "description",
         content:
-          "Add CRM, email, SMS and automations to your Subtasks site for $97/mo so every lead is followed up automatically.",
+          "Add CRM, email, SMS and automations to your Free Local Websites site for $97/mo so every lead is followed up automatically.",
       },
-      { property: "og:title", content: "CRM + Email + SMS + Automations — Subtasks" },
+      { property: "og:title", content: "CRM + Email + SMS + Automations — Free Local Websites" },
       {
         property: "og:description",
         content:

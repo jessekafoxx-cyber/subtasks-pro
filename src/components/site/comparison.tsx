@@ -103,7 +103,7 @@ export function Comparison() {
               </th>
               <th className="bg-primary/6 px-5 py-4">
                 <span className="inline-flex items-center gap-2">
-                  <span className="text-[12.5px] font-bold text-ink">Subtasks</span>
+                  <span className="text-[12.5px] font-bold text-ink">Free Local Websites</span>
                   <span className="rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground">
                     Best
                   </span>

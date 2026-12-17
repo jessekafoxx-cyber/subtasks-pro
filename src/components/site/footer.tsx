@@ -20,10 +20,10 @@ export function Footer() {
               Free custom websites, then unlimited pages for $50/mo. Describe it, and it's built.
             </p>
             <a
-              href="mailto:hello@subtasks.co"
+              href="mailto:hello@freelocalwebsites.com"
               className="mt-4 inline-block text-[13px] font-medium text-ink underline decoration-border underline-offset-4 transition-colors hover:decoration-primary"
             >
-              hello@subtasks.co
+              hello@freelocalwebsites.com
             </a>
           </div>
 
@@ -42,7 +42,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[11.5px] text-muted-foreground">
-            © 2026 Subtasks. All rights reserved.
+            © 2026 Free Local Websites. All rights reserved.
           </p>
           <p className="mono-label text-[9px] text-muted-foreground/70">
             Built by hand · Launched in 48–72 hours

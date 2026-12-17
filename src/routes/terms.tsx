@@ -5,12 +5,12 @@ import { LegalPage } from "@/components/site/legal-page";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms — Subtasks" },
+      { title: "Terms — Free Local Websites" },
       {
         name: "description",
-        content: "The terms that cover your free build and the Subtasks Unlimited Plan.",
+        content: "The terms that cover your free build and the Free Local Websites Unlimited Plan.",
       },
-      { property: "og:title", content: "Terms — Subtasks" },
+      { property: "og:title", content: "Terms — Free Local Websites" },
       {
         property: "og:description",
         content: "Terms covering your free build and the Unlimited Plan.",
@@ -27,7 +27,7 @@ function TermsPage() {
     <LegalPage
       title="Terms of service"
       updated="December 2026"
-      intro="Plain-English terms for your free build and the Subtasks Unlimited Plan. If something here is unclear, email us and we'll explain it."
+      intro="Plain-English terms for your free build and the Free Local Websites Unlimited Plan. If something here is unclear, email us and we'll explain it."
       sections={[
         {
           heading: "1. The free build",

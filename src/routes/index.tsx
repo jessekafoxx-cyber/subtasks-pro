@@ -19,7 +19,7 @@ import { ShowcaseStrip } from "@/components/site/showcase-strip";
 import { TopBar } from "@/components/site/top-bar";
 import { ValueSection } from "@/components/site/value-section";
 
-const TITLE = "Subtasks — Free custom website, then unlimited pages for $50/mo";
+const TITLE = "Free Local Websites — Free custom site, then $50/mo pages";
 const DESCRIPTION =
   "We design and build your conversion-ready website free. Then launch unlimited pages, funnels and sites for $50/mo — just describe what you need.";
 

@@ -5,12 +5,13 @@ import { LegalPage } from "@/components/site/legal-page";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy — Subtasks" },
+      { title: "Privacy — Free Local Websites" },
       {
         name: "description",
-        content: "What Subtasks collects from your free build request and how it is used.",
+        content:
+          "What Free Local Websites collects from your free build request and how it is used.",
       },
-      { property: "og:title", content: "Privacy — Subtasks" },
+      { property: "og:title", content: "Privacy — Free Local Websites" },
       {
         property: "og:description",
         content: "What we collect from your free build request and how it is used.",
@@ -52,7 +53,7 @@ function PrivacyPage() {
         {
           heading: "Your rights",
           body: [
-            "You can ask us for a copy of your data, correct it, or have it deleted at any time by emailing hello@subtasks.co. We respond within 30 days.",
+            "You can ask us for a copy of your data, correct it, or have it deleted at any time by emailing hello@freelocalwebsites.com. We respond within 30 days.",
           ],
         },
       ]}

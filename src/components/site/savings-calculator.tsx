@@ -138,7 +138,7 @@ export function SavingsCalculator() {
             <div className="rounded-[20px] border border-primary/30 bg-card p-5 ring-4 ring-primary/8">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="mono-label text-[8.5px] text-primary">Subtasks</span>
+                  <span className="mono-label text-[8.5px] text-primary">Free Local Websites</span>
                   <p className="mt-1.5 font-display text-[28px] font-extrabold leading-none tracking-tight text-ink">
                     {money(brandTotal)}
                     <span className="text-[13px] font-semibold text-muted-foreground"> /year</span>

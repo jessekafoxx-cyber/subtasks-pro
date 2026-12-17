@@ -79,14 +79,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Subtasks — Free custom website, then unlimited pages for $50/mo" },
+      { title: "Free Local Websites — Free custom site, then $50/mo pages" },
       {
         name: "description",
         content:
-          "Subtasks builds your conversion-ready website free, then lets you launch unlimited pages for $50/mo. Describe a page and it's built.",
+          "Free Local Websites builds your conversion-ready website free, then lets you launch unlimited pages for $50/mo. Describe a page and it's built.",
       },
-      { name: "author", content: "Subtasks" },
-      { property: "og:title", content: "Subtasks — Free custom website, then unlimited pages" },
+      { name: "author", content: "Free Local Websites" },
+      {
+        property: "og:title",
+        content: "Free Local Websites — Free custom site, then $50/mo pages",
+      },
       {
         property: "og:description",
         content:

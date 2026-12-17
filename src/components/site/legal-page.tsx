@@ -54,10 +54,10 @@ export function LegalPage({
         <p className="mt-12 border-t border-border pt-6 text-[11.5px] text-muted-foreground">
           Questions about this page? Email{" "}
           <a
-            href="mailto:hello@subtasks.co"
+            href="mailto:hello@freelocalwebsites.com"
             className="font-medium text-ink underline decoration-border underline-offset-4"
           >
-            hello@subtasks.co
+            hello@freelocalwebsites.com
           </a>
           .
         </p>

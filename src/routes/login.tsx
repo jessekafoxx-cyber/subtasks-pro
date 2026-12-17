@@ -6,13 +6,16 @@ import { Logo } from "@/components/site/logo";
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "Login — Subtasks" },
+      { title: "Login — Free Local Websites" },
       {
         name: "description",
-        content: "Sign in to your Subtasks account to manage your site and pages.",
+        content: "Sign in to your Free Local Websites account to manage your site and pages.",
       },
-      { property: "og:title", content: "Login — Subtasks" },
-      { property: "og:description", content: "Sign in to manage your Subtasks site and pages." },
+      { property: "og:title", content: "Login — Free Local Websites" },
+      {
+        property: "og:description",
+        content: "Sign in to manage your Free Local Websites site and pages.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -19,7 +19,7 @@ export function Nav() {
   return (
     <div className="sticky top-3 z-40 px-4 sm:px-6">
       <nav className="mx-auto flex max-w-5xl items-center gap-3 rounded-full border border-border bg-card/85 px-3 py-2 shadow-[0_10px_30px_-24px_oklch(0.19_0.005_285/0.4)] backdrop-blur-xl">
-        <a href="#top" className="shrink-0 pl-1" aria-label="Subtasks home">
+        <a href="#top" className="shrink-0 pl-1" aria-label="Free Local Websites home">
           <Logo />
         </a>
 
@@ -45,7 +45,7 @@ export function Nav() {
           <button
             type="button"
             onClick={open}
-            className="cursor-pointer rounded-full bg-ink px-4 py-2.5 text-[13px] font-semibold text-ink-foreground transition-all hover:-translate-y-px hover:opacity-90 sm:px-5"
+            className="cursor-pointer whitespace-nowrap rounded-full bg-ink px-3 py-2.5 text-[11.5px] font-semibold text-ink-foreground transition-all hover:-translate-y-px hover:opacity-90 sm:px-5 sm:text-[13px]"
           >
             Claim Free Build
           </button>
