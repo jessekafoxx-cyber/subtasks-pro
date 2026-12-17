@@ -385,22 +385,21 @@ const BADGES = [
   },
 ];
 
-const INITIAL_VISIBLE = 8; // two rows of four
+const PAGE_SIZE = 8; // two rows of four, revealed a batch at a time
 
 export function PreviewSitesGallery() {
   const { open } = useBuildForm();
   const [activeCategory, setActiveCategory] = useState("All Templates");
-  const [showAll, setShowAll] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const filteredTemplates =
     activeCategory === "All Templates"
       ? TEMPLATES
       : TEMPLATES.filter((t) => t.category === activeCategory);
 
-  const visibleTemplates = showAll
-    ? filteredTemplates
-    : filteredTemplates.slice(0, INITIAL_VISIBLE);
-  const hiddenCount = filteredTemplates.length - visibleTemplates.length;
+  const visibleTemplates = filteredTemplates.slice(0, visibleCount);
+  const remaining = filteredTemplates.length - visibleTemplates.length;
+  const canCollapse = filteredTemplates.length > PAGE_SIZE && visibleCount > PAGE_SIZE;
 
   return (
     <section
@@ -474,7 +473,7 @@ export function PreviewSitesGallery() {
                 type="button"
                 onClick={() => {
                   setActiveCategory(cat);
-                  setShowAll(false);
+                  setVisibleCount(PAGE_SIZE);
                 }}
                 className={cn(
                   "cursor-pointer rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold transition-all",
@@ -548,28 +547,33 @@ export function PreviewSitesGallery() {
           ))}
         </div>
 
-        {/* See more / show fewer */}
-        {filteredTemplates.length > INITIAL_VISIBLE && (
+        {/* See more — reveals the next batch of 8, never everything at once */}
+        {filteredTemplates.length > PAGE_SIZE && (
           <div className="mt-8 flex flex-col items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setShowAll((v) => !v)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-[12.5px] font-bold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-            >
-              <span>
-                {showAll ? "Show fewer templates" : `See more templates (${hiddenCount} more)`}
-              </span>
-              <ChevronDown
-                className={cn(
-                  "size-3.5 transition-transform duration-300",
-                  showAll && "rotate-180",
-                )}
-              />
-            </button>
+            {remaining > 0 ? (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-[12.5px] font-bold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              >
+                <span>See more templates</span>
+                <ChevronDown className="size-3.5" />
+              </button>
+            ) : (
+              canCollapse && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(PAGE_SIZE)}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-[12.5px] font-bold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                >
+                  <span>Show fewer templates</span>
+                  <ChevronDown className="size-3.5 rotate-180" />
+                </button>
+              )
+            )}
             <p className="text-[11.5px] text-muted-foreground">
-              {showAll
-                ? `Showing all ${filteredTemplates.length} templates`
-                : `Showing ${visibleTemplates.length} of ${filteredTemplates.length} — every one is free to claim`}
+              Showing {visibleTemplates.length} of {filteredTemplates.length} — every one is free to
+              claim
             </p>
           </div>
         )}
