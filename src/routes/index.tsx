@@ -7,6 +7,7 @@ import { Faq } from "@/components/site/faq";
 import { Footer } from "@/components/site/footer";
 import { Hero } from "@/components/site/hero";
 import { HowItWorks } from "@/components/site/how-it-works";
+import { FayettevilleProof } from "@/components/site/fayetteville-proof";
 import { LastChance } from "@/components/site/last-chance";
 import { Nav } from "@/components/site/nav";
 import { Outcomes } from "@/components/site/outcomes";
@@ -54,6 +55,9 @@ function Index() {
 
           {/* 4. Built to bring in local customers section after that */}
           <ValueSection />
+
+          {/* 4b. Fayetteville local proof bento grid */}
+          <FayettevilleProof />
 
           {/* 5. Pricing Table (2 boxes: $0 custom build + $50/mo unlimited) */}
           <Pricing />
