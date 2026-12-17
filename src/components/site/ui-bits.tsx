@@ -55,28 +55,54 @@ export function PrimaryCta({
   );
 }
 
-/* ---------------- step pills ---------------- */
+/* ---------------- arrow pills (steps / offer facts) ---------------- */
 
-const STEPS = [
+export type PillItem = { k?: string; t: string; icon?: ReactNode };
+
+export function ArrowPills({
+  items,
+  className,
+  align = "start",
+}: {
+  items: PillItem[];
+  className?: string | undefined;
+  align?: "start" | "center" | undefined;
+}) {
+  return (
+    <div
+      className={cn(
+        "flex flex-wrap items-center gap-2",
+        align === "center" ? "justify-center" : "justify-start",
+        className,
+      )}
+    >
+      {items.map((item, i) => (
+        <Fragment key={`${item.k ?? ""}-${item.t}`}>
+          {i > 0 ? (
+            <ChevronsRight
+              className="size-3.5 shrink-0 text-muted-foreground/50"
+              strokeWidth={2.5}
+            />
+          ) : null}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-3 py-1.5 text-[11px] font-medium text-muted-foreground shadow-2xs backdrop-blur-sm">
+            {item.icon}
+            {item.k ? <span className="mono-label text-[9px] text-ink/60">{item.k}</span> : null}
+            {item.t}
+          </span>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+const STEPS: PillItem[] = [
   { k: "STEP 1", t: "Claim free site" },
   { k: "STEP 2", t: "We build it" },
   { k: "STEP 3", t: "Go live" },
 ];
 
 export function StepPills({ className }: { className?: string }) {
-  return (
-    <div className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
-      {STEPS.map((step, i) => (
-        <Fragment key={step.k}>
-          {i > 0 ? <ChevronsRight className="size-3.5 text-muted-foreground/50" /> : null}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-3 py-1.5 text-[11px] font-medium text-muted-foreground backdrop-blur-sm">
-            <span className="mono-label text-[9px] text-ink/60">{step.k}</span>
-            {step.t}
-          </span>
-        </Fragment>
-      ))}
-    </div>
-  );
+  return <ArrowPills items={STEPS} align="center" className={className} />;
 }
 
 /* ---------------- section bits ---------------- */

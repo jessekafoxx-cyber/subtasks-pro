@@ -3,7 +3,7 @@ import { ArrowRight, Check, Sparkles, Star, Users } from "lucide-react";
 import { useBuildForm } from "./build-form";
 import { Marquee } from "./marquee";
 import { RotatingWord } from "./rotating-word";
-import { PrimaryCta } from "./ui-bits";
+import { ArrowPills, PrimaryCta } from "./ui-bits";
 
 const UNLIMITED_WORDS = ["Websites", "Agents", "Apps", "Pages", "Funnels", "AI Agents"];
 
@@ -192,23 +192,24 @@ export function Hero() {
               </a>
             </div>
 
-            {/* Offer facts */}
-            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12.5px] font-medium text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="size-3.5 text-signal" strokeWidth={3} />
-                $0 upfront
-              </span>
-              <span className="hidden text-border sm:inline">·</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="size-3.5 text-signal" strokeWidth={3} />
-                Ready in 48–72 hours
-              </span>
-              <span className="hidden text-border sm:inline">·</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="size-3.5 text-signal" strokeWidth={3} />
-                No contracts
-              </span>
-            </div>
+            {/* Offer facts — bordered pills joined by arrows */}
+            <ArrowPills
+              className="mt-5"
+              items={[
+                {
+                  t: "$0 upfront",
+                  icon: <Check className="size-3 text-signal" strokeWidth={3.5} />,
+                },
+                {
+                  t: "Ready in 48–72 hours",
+                  icon: <Check className="size-3 text-signal" strokeWidth={3.5} />,
+                },
+                {
+                  t: "No contracts",
+                  icon: <Check className="size-3 text-signal" strokeWidth={3.5} />,
+                },
+              ]}
+            />
 
             {/* Reviews / Proof line */}
             <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-border/60 pt-5 text-sm text-muted-foreground">
