@@ -14,7 +14,7 @@ export function LastChance() {
         </span>
 
         <h2 className="display-tight mx-auto mt-6 max-w-2xl text-[clamp(2rem,4.6vw,3.2rem)] text-balance text-ink">
-          Free builds are limited each month.
+          Free builds are <span className="serif-accent text-primary">limited</span> each month.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground text-pretty">
           Every free site is designed and built by hand before it goes live, so we only take on 15 a

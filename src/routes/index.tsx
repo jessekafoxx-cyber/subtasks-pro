@@ -10,18 +10,18 @@ import { LastChance } from "@/components/site/last-chance";
 import { LogoGrid } from "@/components/site/logo-grid";
 import { Nav } from "@/components/site/nav";
 import { Outcomes } from "@/components/site/outcomes";
-import { PageLibrary } from "@/components/site/page-library";
 import { PerfectFor } from "@/components/site/perfect-for";
 import { Pricing } from "@/components/site/pricing";
 import { RiskReversal } from "@/components/site/risk-reversal";
 import { SavingsCalculator } from "@/components/site/savings-calculator";
 import { ShowcaseStrip } from "@/components/site/showcase-strip";
+import { StartHere } from "@/components/site/start-here";
 import { TopBar } from "@/components/site/top-bar";
 import { ValueSection } from "@/components/site/value-section";
 
-const TITLE = "Free Local Websites — Free custom site, then $50/mo pages";
+const TITLE = "Free Local Websites — a free custom site for your business";
 const DESCRIPTION =
-  "We design and build your conversion-ready website free. Then launch unlimited pages, funnels and sites for $50/mo — just describe what you need.";
+  "We design and build local businesses a conversion-ready website free, live in 48–72 hours. Then unlimited pages for $50/mo — just describe what you need.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,7 +47,7 @@ function Index() {
           <Hero />
           <ShowcaseStrip />
           <LogoGrid />
-          <PageLibrary />
+          <StartHere />
           <ValueSection />
           <TemlisFeatureSection />
           <SavingsCalculator />

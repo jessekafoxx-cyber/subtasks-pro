@@ -28,8 +28,12 @@ const FAQS = [
     a: "None. You describe what you want in plain English — 'add a pricing section', 'make the hero warmer', 'build a page for the spring promo' — and it's done.",
   },
   {
-    q: "What can I build?",
-    a: "Websites, landing pages, sales pages and VSL pages, booking and quote pages, waitlists, event pages, funnels and full multi-page sites. If it's a page, you can describe it.",
+    q: "What do I need to get started?",
+    a: "Six answers: your business name, what you sell, the town or area you serve, your main goal (leads, bookings or sales), the style you like, and your logo if you have one. Photos help but nothing is required — if you have a Google Business Profile, we can pull most of it ourselves.",
+  },
+  {
+    q: "What can you build for my business?",
+    a: "A full site for your trade and your town, plus service pages, promo and seasonal pages, booking and quote pages, event and waitlist pages, and funnels. If it's a page a local customer would land on, we can build it.",
   },
   {
     q: 'What does "unlimited" mean?',

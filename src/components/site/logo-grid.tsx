@@ -26,7 +26,7 @@ export function LogoGrid() {
         {CLIENTS.map((client) => (
           <a
             key={client.name}
-            href="#library"
+            href="#start"
             className="group relative flex h-24 items-center justify-center rounded-2xl border border-border bg-card px-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/15 soft-card"
           >
             <span

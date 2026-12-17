@@ -174,13 +174,13 @@ export function TemlisFeatureSection() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 text-center">
           <SectionHeading className="max-w-2xl mx-auto text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-ink">
-            Conversion-Focused Landing Pages.
+            A site built to <span className="serif-accent text-primary">convert.</span>
             <br />
-            Without Starting From Scratch.
+            Without the agency invoice.
           </SectionHeading>
           <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-            Meet your new landing page library. Everything you need to get a head start on your next
-            campaign.
+            Every section is written and designed to turn local visitors into enquiries — clear
+            offer, proof, objections handled, one obvious next step.
           </p>
         </div>
 
@@ -467,7 +467,7 @@ export function TemlisFeatureSection() {
         {/* 3 Step Cards Grid */}
         <div className="grid gap-6 md:grid-cols-3">
           {/* ==================== STEP 01 ==================== */}
-          <div className="group relative flex flex-col justify-between rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]">
+          <div className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]">
             <div>
               {/* Step indicator badge */}
               <div className="mb-4">
@@ -523,17 +523,17 @@ export function TemlisFeatureSection() {
               {/* Step Title & Description */}
               <div className="mt-5">
                 <h3 className="font-display text-lg font-bold tracking-tight text-ink">
-                  Choose Your Page
+                  Tell us about your business
                 </h3>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
-                  Browse the library and find a layout that fits your campaign.
+                  Six questions about your trade, your town and your goal. Two minutes, no calls.
                 </p>
               </div>
             </div>
           </div>
 
           {/* ==================== STEP 02 ==================== */}
-          <div className="group relative flex flex-col justify-between rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]">
+          <div className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]">
             <div>
               {/* Step indicator badge */}
               <div className="mb-4">
@@ -603,7 +603,7 @@ export function TemlisFeatureSection() {
           </div>
 
           {/* ==================== STEP 03 ==================== */}
-          <div className="group relative flex flex-col justify-between rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]">
+          <div className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]">
             <div>
               {/* Step indicator badge */}
               <div className="mb-4">

@@ -6,11 +6,11 @@ const CARDS = [
   {
     tone: "signal" as const,
     label: "Best case",
-    title: "You get a site that actually brings in leads.",
+    title: "You get a site that brings in local customers.",
     points: [
-      "You launch a page for every offer, promo and event.",
+      "You launch a page for every service, promo and event.",
       "You stop paying designers for small changes.",
-      "Your calendar fills from pages you described in a sentence.",
+      "Your phone rings from pages you described in a sentence.",
     ],
     icon: Check,
   },
@@ -28,11 +28,11 @@ const CARDS = [
   {
     tone: "alert" as const,
     label: "Doing nothing",
-    title: "Your site keeps losing visitors quietly.",
+    title: "Your site keeps losing local customers quietly.",
     points: [
       "Every new page still costs you a designer.",
       "Competitors launch offers while you wait for a quote.",
-      "The visitors you do get leave without a next step.",
+      "People nearby search, find nothing, and call someone else.",
     ],
     icon: X,
   },

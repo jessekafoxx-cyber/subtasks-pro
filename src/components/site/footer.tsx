@@ -1,7 +1,8 @@
 import { Logo } from "./logo";
 
 const LINKS = [
-  { label: "Library", href: "#library" },
+  { label: "How it works", href: "#how-it-works" },
+  { label: "What you need", href: "#start" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
   { label: "Login", href: "/login" },
@@ -15,9 +16,10 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-xs">
-            <Logo />
+            <Logo size="lg" />
             <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-              Free custom websites, then unlimited pages for $50/mo. Describe it, and it's built.
+              Free custom websites for local businesses, then unlimited pages for $50/mo. Describe
+              it, and it's built.
             </p>
             <a
               href="mailto:hello@freelocalwebsites.com"
@@ -42,7 +44,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[11.5px] text-muted-foreground">
-            © 2026 Free Local Websites. All rights reserved.
+            © 2026 Free Local Websites®. All rights reserved.
           </p>
           <p className="mono-label text-[9px] text-muted-foreground/70">
             Built by hand · Launched in 48–72 hours

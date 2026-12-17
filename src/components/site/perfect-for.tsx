@@ -3,10 +3,12 @@ import { Check } from "lucide-react";
 import { SectionHeading } from "./ui-bits";
 
 const POINTS = [
+  "You run a local business and need a site that brings in calls",
   "You need a website but don't want to pay $3,000+",
   "You launch offers, promos or events and need new pages often",
-  "You want leads going straight to your inbox or CRM",
+  "You want enquiries going straight to your inbox or phone",
   "You'd rather describe what you want than learn a website builder",
+  "Your current site is a template you've been meaning to fix",
 ];
 
 export function PerfectFor() {

@@ -6,8 +6,8 @@ import { useBuildForm } from "./build-form";
 import { Logo } from "./logo";
 
 const LINKS = [
-  { label: "Library", href: "#library" },
   { label: "How it works", href: "#how-it-works" },
+  { label: "What you need", href: "#start" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -19,7 +19,7 @@ export function Nav() {
   return (
     <div className="sticky top-3 z-40 px-4 sm:px-6">
       <nav className="mx-auto flex max-w-5xl items-center gap-3 rounded-full border border-border bg-card/85 px-3 py-2 shadow-[0_10px_30px_-24px_oklch(0.19_0.005_285/0.4)] backdrop-blur-xl">
-        <a href="#top" className="shrink-0 pl-1" aria-label="Free Local Websites home">
+        <a href="#top" className="shrink-0 pl-2" aria-label="Free Local Websites home">
           <Logo />
         </a>
 
@@ -37,7 +37,7 @@ export function Nav() {
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <a
-            href="#login"
+            href="/login"
             className="hidden rounded-full border border-border bg-card px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-secondary sm:inline-flex"
           >
             Login
@@ -81,7 +81,7 @@ export function Nav() {
             </a>
           ))}
           <a
-            href="#login"
+            href="/login"
             onClick={() => setMenuOpen(false)}
             className="rounded-2xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary"
           >

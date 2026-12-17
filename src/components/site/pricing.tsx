@@ -3,7 +3,21 @@ import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 import { useBuildForm } from "./build-form";
+import { Marquee } from "./marquee";
 import { PrimaryCta, SectionHeading } from "./ui-bits";
+
+const SITE_TYPES = [
+  "Plumber site",
+  "Salon site",
+  "Clinic site",
+  "Realtor site",
+  "Café site",
+  "Roofer site",
+  "Gym site",
+  "Dentist site",
+  "Landscaper site",
+  "Studio site",
+];
 
 const LOCAL_TYPES = [
   "Contractors",
@@ -43,7 +57,7 @@ const FREE_INCLUDED = [
 
 const PLAN_INCLUDED = [
   "Unlimited pages, funnels and sites",
-  "The full page library, with new pages added regularly",
+  "Every page type we build — service, promo, booking, event",
   "AI apps and assistants",
   "Hosting, SSL and your domain, managed for you",
   "SEO basics built in, so locals find you",
@@ -59,7 +73,9 @@ export function Pricing() {
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
           <span className="mono-label text-[10px] text-primary">Pricing</span>
-          <SectionHeading className="mt-3">Free to build. $50/mo to grow.</SectionHeading>
+          <SectionHeading className="mt-3">
+            Free to build. <span className="serif-accent text-primary">$50/mo</span> to grow.
+          </SectionHeading>
           <p className="mt-4 text-[14.5px] leading-relaxed text-muted-foreground">
             Two steps, no surprises: we build your local business a custom site for $0 upfront, then
             you launch unlimited pages for $50/mo. No setup fee, no contract, no per-page pricing.
@@ -79,7 +95,22 @@ export function Pricing() {
 
         <div className="mx-auto mt-10 grid max-w-4xl items-start gap-5 lg:grid-cols-2">
           {/* ---------- box 1: the free custom site build ---------- */}
-          <div className="relative flex h-full flex-col rounded-[26px] border border-border bg-card p-7 soft-card-lg sm:p-8">
+          <div className="relative flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card p-7 soft-card-lg sm:p-8">
+            {/* scrolling strip of what we build — the $0 side */}
+            <div className="-mx-7 -mt-7 mb-6 border-b border-border bg-surface-2/70 py-2.5 sm:-mx-8 sm:-mt-8">
+              <Marquee
+                duration={38}
+                items={SITE_TYPES.map((type) => (
+                  <span
+                    key={type}
+                    className="whitespace-nowrap text-[11.5px] font-medium text-muted-foreground"
+                  >
+                    {type}
+                  </span>
+                ))}
+              />
+            </div>
+
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="mono-label text-[9px] text-signal">Step 1 · Free</span>

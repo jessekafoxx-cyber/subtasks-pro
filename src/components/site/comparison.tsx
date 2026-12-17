@@ -24,10 +24,10 @@ const ROWS: { label: string; agency: Cell; diy: Cell; brand: Cell }[] = [
     brand: { text: "Unlimited, by description", mark: "yes" },
   },
   {
-    label: "Page library built to convert",
-    agency: { text: "No — custom from scratch each time", mark: "no" },
-    diy: { text: "Generic templates", mark: "partial" },
-    brand: { text: "Yes — 16+ proven page types", mark: "yes" },
+    label: "Built for local search",
+    agency: { text: "No — SEO billed as a separate retainer", mark: "no" },
+    diy: { text: "Basic, if you configure it yourself", mark: "partial" },
+    brand: { text: "Yes — local SEO built in", mark: "yes" },
   },
   {
     label: "Leads connected",

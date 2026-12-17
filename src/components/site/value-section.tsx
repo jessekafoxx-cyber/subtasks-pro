@@ -72,11 +72,12 @@ export function ValueSection() {
         </div>
 
         <SectionHeading className="mt-8 max-w-3xl">
-          Pages built to bring in customers, not just look pretty.
+          Built to bring in <span className="serif-accent text-primary">local customers,</span> not
+          just to look pretty.
         </SectionHeading>
         <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground text-pretty sm:text-[16px]">
-          Every page uses proven conversion structure (clear offer, proof, objections handled, one
-          obvious next step) with premium design that never feels cheap.
+          Every page uses proven conversion structure — clear offer, proof, objections handled, one
+          obvious next step — with premium design that never feels cheap.
         </p>
       </div>
 
