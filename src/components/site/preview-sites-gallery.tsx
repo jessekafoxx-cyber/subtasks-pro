@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ArrowRight, Check, Globe, Search, Smartphone } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Globe, Search, Smartphone } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -385,14 +385,22 @@ const BADGES = [
   },
 ];
 
+const INITIAL_VISIBLE = 8; // two rows of four
+
 export function PreviewSitesGallery() {
   const { open } = useBuildForm();
   const [activeCategory, setActiveCategory] = useState("All Templates");
+  const [showAll, setShowAll] = useState(false);
 
   const filteredTemplates =
     activeCategory === "All Templates"
       ? TEMPLATES
       : TEMPLATES.filter((t) => t.category === activeCategory);
+
+  const visibleTemplates = showAll
+    ? filteredTemplates
+    : filteredTemplates.slice(0, INITIAL_VISIBLE);
+  const hiddenCount = filteredTemplates.length - visibleTemplates.length;
 
   return (
     <section
@@ -464,7 +472,10 @@ export function PreviewSitesGallery() {
               <button
                 key={cat}
                 type="button"
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setShowAll(false);
+                }}
                 className={cn(
                   "cursor-pointer rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold transition-all",
                   active
@@ -480,7 +491,7 @@ export function PreviewSitesGallery() {
 
         {/* Template showcase grid — the real site mockups, full page, no pop-up */}
         <div className="mt-9 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-          {filteredTemplates.map((item) => (
+          {visibleTemplates.map((item) => (
             <div
               key={item.id}
               className="group relative flex flex-col overflow-hidden rounded-[18px] border border-border bg-card soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.12)]"
@@ -536,6 +547,32 @@ export function PreviewSitesGallery() {
             </div>
           ))}
         </div>
+
+        {/* See more / show fewer */}
+        {filteredTemplates.length > INITIAL_VISIBLE && (
+          <div className="mt-8 flex flex-col items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-[12.5px] font-bold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+            >
+              <span>
+                {showAll ? "Show fewer templates" : `See more templates (${hiddenCount} more)`}
+              </span>
+              <ChevronDown
+                className={cn(
+                  "size-3.5 transition-transform duration-300",
+                  showAll && "rotate-180",
+                )}
+              />
+            </button>
+            <p className="text-[11.5px] text-muted-foreground">
+              {showAll
+                ? `Showing all ${filteredTemplates.length} templates`
+                : `Showing ${visibleTemplates.length} of ${filteredTemplates.length} — every one is free to claim`}
+            </p>
+          </div>
+        )}
 
         {/* Bottom CTA */}
         <div className="mt-14 flex flex-col items-center text-center">
