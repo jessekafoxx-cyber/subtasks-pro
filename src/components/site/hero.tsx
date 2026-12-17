@@ -1,26 +1,10 @@
 import { ArrowRight, Check, Sparkles, Star, Users } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
-import { Marquee } from "./marquee";
 import { RotatingWord } from "./rotating-word";
 import { ArrowPills, PrimaryCta } from "./ui-bits";
 
 const UNLIMITED_WORDS = ["Websites", "Agents", "Apps", "Pages", "Funnels", "AI Agents"];
-
-const TRADES = [
-  "Plumbers",
-  "Salons & spas",
-  "Dentists",
-  "Roofers",
-  "Realtors",
-  "Cafés",
-  "Landscapers",
-  "Gyms",
-  "Electricians",
-  "Clinics",
-  "Photographers",
-  "Cleaners",
-];
 
 interface HeroMockup {
   id: string;
@@ -149,7 +133,7 @@ export function Hero() {
       <div className="hero-grid-bg pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/20 to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-16 lg:pb-24">
+      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-16 lg:pb-16">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Hero Copy + Actions + AI Tool Stack */}
           <div className="text-left lg:col-span-7">
@@ -304,27 +288,6 @@ export function Hero() {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Trade marquee — scrolling strip underneath */}
-      <div className="relative border-t border-border/60 bg-card/40 py-3.5 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl items-center gap-4 px-5 sm:px-8">
-          <span className="mono-label hidden shrink-0 text-[9px] text-muted-foreground/80 sm:block">
-            Built for
-          </span>
-          <Marquee
-            className="flex-1"
-            duration={52}
-            items={TRADES.map((trade) => (
-              <span
-                key={trade}
-                className="whitespace-nowrap text-[12.5px] font-medium text-muted-foreground"
-              >
-                {trade}
-              </span>
-            ))}
-          />
         </div>
       </div>
     </section>

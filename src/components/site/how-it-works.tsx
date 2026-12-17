@@ -35,8 +35,8 @@ export function HowItWorks() {
 
   return (
     <section id="how-it-works" className="scroll-mt-24 border-y border-border bg-surface-2/60">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mb-12 text-center">
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
+        <div className="mb-10 text-center">
           <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-primary">
             How it works
           </span>
