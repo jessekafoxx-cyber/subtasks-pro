@@ -3,32 +3,52 @@ import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 import { useBuildForm } from "./build-form";
-import { SectionHeading } from "./ui-bits";
+import { PrimaryCta, SectionHeading } from "./ui-bits";
 
-const INCLUDED = [
-  "Your custom site, designed and built free — $0 upfront",
-  "Hosted on your domain, with SSL and security included",
+const LOCAL_TYPES = [
+  "Contractors",
+  "Clinics",
+  "Salons & spas",
+  "Realtors",
+  "Restaurants",
+  "Studios",
+  "Home services",
+];
+
+const FREE_SETUP = [
+  {
+    step: "01",
+    title: "Tell us about your business",
+    body: "A 2-minute brief: what you sell, the area you serve, and the one thing you want the site to do.",
+  },
+  {
+    step: "02",
+    title: "We design and build it by hand",
+    body: "A custom site — not a template. You get a live preview plus a walkthrough video in 48–72 hours.",
+  },
+  {
+    step: "03",
+    title: "Claim your site and go live",
+    body: "Approve the build, we point your domain and launch. You pay nothing unless you love it.",
+  },
+];
+
+const FREE_INCLUDED = [
+  "Custom design, built for local search",
+  "Mobile + desktop, fast and secure",
+  "Enquiry forms straight to your inbox",
+  "Hosting, SSL and domain setup included",
+  "Yours to review for 14 days — no invoice",
+];
+
+const PLAN_INCLUDED = [
   "Unlimited pages, funnels and sites",
   "The full page library, with new pages added regularly",
   "AI apps and assistants",
+  "Hosting, SSL and your domain, managed for you",
+  "SEO basics built in, so locals find you",
+  "Every edit included, no per-page fees",
   "Help when you need it",
-];
-
-const OFFER = [
-  {
-    label: "Custom website build",
-    hint: "One-off · designed and built by hand",
-    price: "$0",
-    strike: "$3,000+",
-    suffix: "upfront",
-  },
-  {
-    label: "Unlimited Plan",
-    hint: "Every page, funnel and site after that",
-    price: "$50",
-    strike: null,
-    suffix: "/month",
-  },
 ];
 
 export function Pricing() {
@@ -37,82 +57,80 @@ export function Pricing() {
   return (
     <section id="pricing" className="scroll-mt-24 border-y border-border bg-surface-2/60">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-xl text-center">
+        <div className="mx-auto max-w-2xl text-center">
           <span className="mono-label text-[10px] text-primary">Pricing</span>
-          <SectionHeading className="mt-3">One plan. Everything included.</SectionHeading>
+          <SectionHeading className="mt-3">Free to build. $50/mo to grow.</SectionHeading>
           <p className="mt-4 text-[14.5px] leading-relaxed text-muted-foreground">
-            Your custom site is built free — $0 upfront. Then $50/mo for unlimited pages. No setup
-            fee, no contract, no per-page pricing.
+            Two steps, no surprises: we build your local business a custom site for $0 upfront, then
+            you launch unlimited pages for $50/mo. No setup fee, no contract, no per-page pricing.
           </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-1.5">
+            <span className="mono-label mr-1 text-[9px] text-muted-foreground">Built for</span>
+            {LOCAL_TYPES.map((type) => (
+              <span
+                key={type}
+                className="rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+              >
+                {type}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <div className="mx-auto mt-10 max-w-lg">
-          <div className="relative rounded-[26px] border-2 border-primary/35 bg-card p-7 shadow-[0_30px_70px_-40px_oklch(0.5_0.222_293.5/0.55)] sm:p-8">
+        <div className="mx-auto mt-10 grid max-w-4xl items-start gap-5 lg:grid-cols-2">
+          {/* ---------- box 1: the free custom site build ---------- */}
+          <div className="relative flex h-full flex-col rounded-[26px] border border-border bg-card p-7 soft-card-lg sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="mono-label text-[9px] text-muted-foreground">Unlimited plan</span>
+                <span className="mono-label text-[9px] text-signal">Step 1 · Free</span>
                 <p className="mt-2 font-display text-[44px] font-extrabold leading-none tracking-tighter text-ink">
-                  $50
+                  $0
                   <span className="text-[15px] font-semibold tracking-normal text-muted-foreground">
-                    /month
+                    upfront
                   </span>
                 </p>
                 <p className="mt-1.5 text-[11.5px] text-muted-foreground">
-                  With your custom site built free
+                  Custom website build · <span className="line-through">$3,000+</span> anywhere else
                 </p>
               </div>
-              <span className="rounded-full bg-signal-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-signal">
-                $0 upfront
+              <span className="whitespace-nowrap rounded-full bg-signal-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-signal">
+                No card
               </span>
             </div>
 
-            <div className="mt-6 rounded-2xl border border-border bg-surface-2/70 px-3.5">
-              {OFFER.map((line, i) => (
-                <div
-                  key={line.label}
-                  className={cn(
-                    "flex items-start justify-between gap-3 py-3",
-                    i > 0 && "border-t border-border/70",
-                  )}
-                >
-                  <span className="min-w-0">
-                    <span className="block text-[12.5px] font-semibold text-ink">{line.label}</span>
-                    <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
-                      {line.hint}
-                    </span>
-                  </span>
-                  <span className="shrink-0 text-right">
-                    <span className="flex items-baseline justify-end gap-1.5">
-                      {line.strike ? (
-                        <span className="text-[11px] text-muted-foreground line-through">
-                          {line.strike}
-                        </span>
-                      ) : null}
-                      <span className="font-display text-[19px] font-extrabold leading-none tracking-tight text-signal">
-                        {line.price}
-                      </span>
-                    </span>
-                    <span className="mt-1 block text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                      {line.suffix}
-                    </span>
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-3 flex items-start gap-2 rounded-xl border border-signal/25 bg-signal-soft px-3 py-2.5 text-[11.5px] leading-snug text-ink">
-              <Sparkles className="mt-0.5 size-3.5 shrink-0 text-signal" strokeWidth={2.5} />
-              <span>
-                <span className="font-semibold">Free custom build included.</span> We design and
-                build your site before you pay anything — $0 upfront for the custom site page.
-              </span>
+            <p className="mt-5 text-[13px] leading-relaxed text-muted-foreground">
+              A conversion-ready site for your local business — designed and built by hand, then
+              handed over to you. Claim it, and it's live on your own domain.
             </p>
 
-            <ul className="mt-5 space-y-2.5 border-t border-border pt-5">
-              {INCLUDED.map((item) => (
+            <div className="mt-5 rounded-2xl border border-border bg-surface-2/70 p-4">
+              <span className="mono-label text-[9px] text-muted-foreground">
+                Your free build setup
+              </span>
+              <ol className="mt-3 space-y-3">
+                {FREE_SETUP.map((item) => (
+                  <li key={item.step} className="flex gap-3">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-border bg-card font-mono text-[9px] font-semibold text-ink">
+                      {item.step}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[12.5px] font-semibold text-ink">
+                        {item.title}
+                      </span>
+                      <span className="mt-0.5 block text-[11.5px] leading-snug text-muted-foreground">
+                        {item.body}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <ul className="mt-5 space-y-2.5">
+              {FREE_INCLUDED.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-[13.5px] leading-snug text-ink"
+                  className="flex items-start gap-2.5 text-[13px] leading-snug text-ink"
                 >
                   <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-signal-soft text-signal">
                     <Check className="size-2.5" strokeWidth={3} />
@@ -122,21 +140,98 @@ export function Pricing() {
               ))}
             </ul>
 
-            <button
-              type="button"
-              onClick={open}
-              className="mt-7 w-full cursor-pointer rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-foreground cta-glow transition-all hover:-translate-y-0.5 hover:cta-glow-hover"
-            >
-              Claim My Free Build
-            </button>
-            <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
-              Unlimited building. AI usage billed at cost plus a small markup.
-            </p>
+            <div className="mt-auto pt-7">
+              <PrimaryCta
+                main="Claim my free site"
+                sub="You don't pay a thing unless you love it"
+                onClick={open}
+                size="lg"
+                className="w-full justify-between py-3"
+              />
+              <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
+                Limited builds each month · live preview in 48–72 hours
+              </p>
+            </div>
           </div>
 
+          {/* ---------- box 2: the unlimited plan ---------- */}
+          <div className="relative flex h-full flex-col rounded-[26px] border-2 border-primary/35 bg-card p-7 shadow-[0_30px_70px_-40px_oklch(0.5_0.222_293.5/0.55)] sm:p-8">
+            <span className="absolute -top-3 left-7 rounded-full bg-primary px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-primary-foreground">
+              After your free build
+            </span>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="mono-label text-[9px] text-muted-foreground">
+                  Step 2 · Unlimited plan
+                </span>
+                <p className="mt-2 font-display text-[44px] font-extrabold leading-none tracking-tighter text-ink">
+                  $50
+                  <span className="text-[15px] font-semibold tracking-normal text-muted-foreground">
+                    /month
+                  </span>
+                </p>
+                <p className="mt-1.5 text-[11.5px] text-muted-foreground">
+                  Every page, funnel and site after that
+                </p>
+              </div>
+              <span className="whitespace-nowrap rounded-full bg-signal-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-signal">
+                $0 upfront
+              </span>
+            </div>
+
+            <p className="mt-5 text-[13px] leading-relaxed text-muted-foreground">
+              Keep your site live and launch anything else your business needs — a page per service,
+              per offer, per town. Describe it in one sentence and it's built.
+            </p>
+
+            <p className="mt-5 flex items-start gap-2 rounded-xl border border-signal/25 bg-signal-soft px-3 py-2.5 text-[11.5px] leading-snug text-ink">
+              <Sparkles className="mt-0.5 size-3.5 shrink-0 text-signal" strokeWidth={2.5} />
+              <span>
+                <span className="font-semibold">Free custom build included.</span> Your site is
+                designed and built before you pay anything.
+              </span>
+            </p>
+
+            <ul className="mt-5 space-y-2.5">
+              {PLAN_INCLUDED.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-[13px] leading-snug text-ink"
+                >
+                  <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-signal-soft text-signal">
+                    <Check className="size-2.5" strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-5 rounded-xl border border-border bg-surface-2/70 px-3.5 py-2.5 text-[11.5px] leading-snug text-muted-foreground">
+              <span className="font-semibold text-ink">Cancel anytime.</span> No contract, no setup
+              fee — and the site we built for you stays yours.
+            </p>
+
+            <div className="mt-auto pt-7">
+              <button
+                type="button"
+                onClick={open}
+                className="w-full cursor-pointer rounded-full bg-ink py-3.5 text-sm font-semibold text-ink-foreground transition-all hover:-translate-y-0.5 hover:opacity-90"
+              >
+                Claim My Free Build
+              </button>
+              <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
+                Unlimited building. AI usage billed at cost plus a small markup.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-4 max-w-4xl">
           <a
             href="/upgrade"
-            className="group mt-3 flex items-center justify-between gap-4 rounded-[20px] border border-border bg-card px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/15 soft-card"
+            className={cn(
+              "group flex items-center justify-between gap-4 rounded-[20px] border border-border bg-card px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/15 soft-card",
+            )}
           >
             <span>
               <span className="block text-[13px] font-semibold text-ink">
