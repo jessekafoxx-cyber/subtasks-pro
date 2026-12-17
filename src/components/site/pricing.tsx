@@ -1,14 +1,34 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Sparkles } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 
 import { useBuildForm } from "./build-form";
 import { SectionHeading } from "./ui-bits";
 
 const INCLUDED = [
-  "Custom site hosted on your domain",
+  "Your custom site, designed and built free — $0 upfront",
+  "Hosted on your domain, with SSL and security included",
   "Unlimited pages, funnels and sites",
   "The full page library, with new pages added regularly",
   "AI apps and assistants",
   "Help when you need it",
+];
+
+const OFFER = [
+  {
+    label: "Custom website build",
+    hint: "One-off · designed and built by hand",
+    price: "$0",
+    strike: "$3,000+",
+    suffix: "upfront",
+  },
+  {
+    label: "Unlimited Plan",
+    hint: "Every page, funnel and site after that",
+    price: "$50",
+    strike: null,
+    suffix: "/month",
+  },
 ];
 
 export function Pricing() {
@@ -21,8 +41,8 @@ export function Pricing() {
           <span className="mono-label text-[10px] text-primary">Pricing</span>
           <SectionHeading className="mt-3">One plan. Everything included.</SectionHeading>
           <p className="mt-4 text-[14.5px] leading-relaxed text-muted-foreground">
-            No setup fee, no contract, no per-page pricing. Start with a free build and stay only if
-            you love it.
+            Your custom site is built free — $0 upfront. Then $50/mo for unlimited pages. No setup
+            fee, no contract, no per-page pricing.
           </p>
         </div>
 
@@ -37,13 +57,58 @@ export function Pricing() {
                     /month
                   </span>
                 </p>
+                <p className="mt-1.5 text-[11.5px] text-muted-foreground">
+                  With your custom site built free
+                </p>
               </div>
               <span className="rounded-full bg-signal-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-signal">
-                $0 build
+                $0 upfront
               </span>
             </div>
 
-            <ul className="mt-6 space-y-2.5 border-t border-border pt-6">
+            <div className="mt-6 rounded-2xl border border-border bg-surface-2/70 px-3.5">
+              {OFFER.map((line, i) => (
+                <div
+                  key={line.label}
+                  className={cn(
+                    "flex items-start justify-between gap-3 py-3",
+                    i > 0 && "border-t border-border/70",
+                  )}
+                >
+                  <span className="min-w-0">
+                    <span className="block text-[12.5px] font-semibold text-ink">{line.label}</span>
+                    <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+                      {line.hint}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    <span className="flex items-baseline justify-end gap-1.5">
+                      {line.strike ? (
+                        <span className="text-[11px] text-muted-foreground line-through">
+                          {line.strike}
+                        </span>
+                      ) : null}
+                      <span className="font-display text-[19px] font-extrabold leading-none tracking-tight text-signal">
+                        {line.price}
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                      {line.suffix}
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-3 flex items-start gap-2 rounded-xl border border-signal/25 bg-signal-soft px-3 py-2.5 text-[11.5px] leading-snug text-ink">
+              <Sparkles className="mt-0.5 size-3.5 shrink-0 text-signal" strokeWidth={2.5} />
+              <span>
+                <span className="font-semibold">Free custom build included.</span> We design and
+                build your site before you pay anything — $0 upfront for the custom site page.
+              </span>
+            </p>
+
+            <ul className="mt-5 space-y-2.5 border-t border-border pt-5">
               {INCLUDED.map((item) => (
                 <li
                   key={item}

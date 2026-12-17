@@ -13,9 +13,9 @@ const ROWS: { label: string; agency: Cell; diy: Cell; brand: Cell }[] = [
   },
   {
     label: "Upfront cost",
-    agency: { text: "$3,000–$10,000+", mark: "no" },
+    agency: { text: "$3,000–$10,000+ for the site", mark: "no" },
     diy: { text: "$0–$500, plus your time", mark: "partial" },
-    brand: { text: "$0", mark: "yes" },
+    brand: { text: "$0 — free custom build", mark: "yes" },
   },
   {
     label: "New pages",
