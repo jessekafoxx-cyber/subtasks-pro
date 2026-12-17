@@ -21,99 +21,347 @@ interface TemplateItem {
 
 const TEMPLATES: TemplateItem[] = [
   {
-    id: "medical",
-    name: "Clinic & Medical Practice",
-    domain: "aurahealth.com",
-    category: "Medical & Health",
-    categoryTag: "Clinics · Wellness · Dental",
+    id: "plumbing",
+    name: "Brightwell Plumbing",
+    domain: "brightwellplumbing.com",
+    category: "Home Services & Trades",
+    categoryTag: "Plumbing · Drains · Repairs",
     description:
-      "A calm, credible clinic layout with appointment booking, service breakdowns and a click-to-call bar for urgent enquiries.",
-    highlight: "Booking",
+      "Emergency-first layout with a sticky call bar, flat-rate pricing and same-day dispatch messaging.",
+    highlight: "Click-to-call",
     image:
-      "https://vibe.filesafe.space/1797476885073986380/assets/74b5477e-4421-46aa-9246-c4709a412a76.png",
-    imageAlt:
-      "Full-page preview of a medical clinic website with a hero photo, service cards and a testimonial",
-  },
-  {
-    id: "luxury-trade",
-    name: "Auto Detailing & Ceramic Coating",
-    domain: "apexstudio.com",
-    category: "Auto & High-End Trade",
-    categoryTag: "Detailing · Wraps · Custom",
-    description:
-      "A high-contrast dark layout for premium automotive work, with package tiers, a before/after gallery and an instant quote form.",
-    highlight: "Quote form",
-    image:
-      "https://vibe.filesafe.space/1797476885073986380/assets/88ebd91a-e9a1-4e7a-af16-686502130274.png",
-    imageAlt:
-      "Full-page preview of a luxury auto detailing website with dark styling, gold accents and package pricing",
-  },
-  {
-    id: "contractor",
-    name: "Custom Home Builder",
-    domain: "homedibuild.com",
-    category: "Contractor & Real Estate",
-    categoryTag: "Builders · Remodel · Roofing",
-    description:
-      "An architectural portfolio layout built for big-ticket contracts — project gallery, licence and insurance badges, and a site-visit booking form.",
-    highlight: "Estimates",
-    image:
-      "https://vibe.filesafe.space/1797476885073986380/assets/3ca881ab-13db-4aaf-8ed8-23dd7eb768d2.png",
-    imageAlt:
-      "Full-page preview of a custom home builder website with a golden-hour hero photo and project pricing",
+      "https://files.leadconnectorhq.com/file/6b23d3c8924ea573a049f43a/01-plumbing-brightwell.png",
+    imageAlt: "Full page mockup of the Brightwell Plumbing website",
   },
   {
     id: "medspa",
-    name: "Medspa & Aesthetics",
-    domain: "elysianmedspa.com",
+    name: "Maison Glow Med Spa",
+    domain: "maisonglow.com",
     category: "Salons & Wellness",
-    categoryTag: "Aesthetics · Medspa · Salon",
+    categoryTag: "Medspa · Aesthetics · Skin",
     description:
-      "A soft, editorial aesthetic layout with a treatment menu, practitioner profiles and a new-client offer that books straight into your calendar.",
+      "Soft editorial treatment menu, practitioner profiles and a new-client offer that books into your calendar.",
     highlight: "Booking",
     image:
-      "https://vibe.filesafe.space/1797476885073986380/assets/94dea63e-2bb1-4570-9586-635b2537f36d.png",
-    imageAlt:
-      "Full-page preview of a medical spa website in blush and cream tones with a treatment menu",
+      "https://files.leadconnectorhq.com/file/6b23d3c8261c75039a38914d/02-med-spa-maison-glow.png",
+    imageAlt: "Full page mockup of the Maison Glow med spa website",
   },
   {
-    id: "plumbing",
-    name: "Emergency Plumbing & HVAC",
-    domain: "proflowplumbing.com",
+    id: "bakery",
+    name: "Corner Crumb Bakery",
+    domain: "cornercrumb.com",
+    category: "Food & Drink",
+    categoryTag: "Bakery · Cakes · Pre-order",
+    description:
+      "Warm, appetite-led layout with a daily menu, custom cake enquiries and pre-order pickup times.",
+    highlight: "Pre-orders",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3c808b5b4cd19f5caf3/03-bakery-corner-crumb.png",
+    imageAlt: "Full page mockup of the Corner Crumb Bakery website",
+  },
+  {
+    id: "landscaping",
+    name: "Greenline Landscaping",
+    domain: "greenlinelandscaping.com",
     category: "Home Services & Trades",
-    categoryTag: "HVAC · Plumbing · Electric",
+    categoryTag: "Landscaping · Lawn · Design",
     description:
-      "A high-urgency service layout with a sticky call button, flat-rate pricing breakdown and same-day dispatch messaging that fills the phone.",
-    highlight: "Click-to-call",
+      "Project-led gallery with seasonal service packages and a fast quote request form.",
+    highlight: "Quotes",
     image:
-      "https://vibe.filesafe.space/1797476885073986380/assets/7efa3e96-2945-4ca6-8fad-e47602ddc32b.png",
-    imageAlt:
-      "Full-page preview of a local plumbing website with a bold navy hero and flat-rate service cards",
+      "https://files.leadconnectorhq.com/file/6b23d3c896391cdf194d5598/04-landscaping-greenline.png",
+    imageAlt: "Full page mockup of the Greenline Landscaping website",
   },
   {
-    id: "dining",
-    name: "Restaurant & Private Dining",
-    domain: "heritagetable.com",
-    category: "Restaurants & Hospitality",
-    categoryTag: "Dining · Bistro · Catering",
+    id: "fencing",
+    name: "Ironwood Fencing",
+    domain: "ironwoodfencing.com",
+    category: "Home Services & Trades",
+    categoryTag: "Fencing · Gates · Install",
     description:
-      "A rich editorial food layout with a live seasonal menu, table reservations and a private-event enquiry flow for larger bookings.",
-    highlight: "Reservations",
+      "Material comparison blocks, finished-work gallery and a per-foot estimate request.",
+    highlight: "Estimates",
     image:
-      "https://vibe.filesafe.space/1797476885073986380/assets/0ad01437-87c2-48cf-8ce2-da6d6f2fc824.png",
-    imageAlt:
-      "Full-page preview of a farm-to-table restaurant website in deep green with a candlelit hero photo",
+      "https://files.leadconnectorhq.com/file/6b23d3c896391cdf194d55a3/05-fencing-ironwood.png",
+    imageAlt: "Full page mockup of the Ironwood Fencing website",
+  },
+  {
+    id: "roofing",
+    name: "Summit Roofing",
+    domain: "summitroofing.com",
+    category: "Home Services & Trades",
+    categoryTag: "Roofing · Storm · Inspections",
+    description:
+      "Insurance-claim friendly structure with inspection booking and licence badges up top.",
+    highlight: "Inspections",
+    image: "https://files.leadconnectorhq.com/file/6b23d3c86d7ec56cae462b04/06-roofing-summit.png",
+    imageAlt: "Full page mockup of the Summit Roofing website",
+  },
+  {
+    id: "detailing",
+    name: "Gloss Theory Detailing",
+    domain: "glosstheory.com",
+    category: "Auto & Mobile",
+    categoryTag: "Detailing · Ceramic · Wraps",
+    description:
+      "High-contrast dark layout with package tiers, before/after gallery and instant quote form.",
+    highlight: "Quote form",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3ca08b5b4cd19f5cb13/07-car-detailing-gloss-theory.png",
+    imageAlt: "Full page mockup of the Gloss Theory car detailing website",
+  },
+  {
+    id: "mobile-mechanic",
+    name: "Driveway Doc Mobile Mechanic",
+    domain: "drivewaydoc.com",
+    category: "Auto & Mobile",
+    categoryTag: "Mobile mechanic · Diagnostics",
+    description:
+      "We-come-to-you positioning with service-area map, call bar and same-day availability.",
+    highlight: "Call bar",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3ca96391cdf194d55e8/08-mobile-mechanic-driveway-doc.png",
+    imageAlt: "Full page mockup of the Driveway Doc mobile mechanic website",
+  },
+  {
+    id: "boba",
+    name: "Pearl Pop Boba",
+    domain: "pearlpop.com",
+    category: "Food & Drink",
+    categoryTag: "Boba · Cafe · Order ahead",
+    description:
+      "Playful menu grid with customisation options, loyalty signup and order-ahead pickup.",
+    highlight: "Order ahead",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3ca924ea573a049f49d/09-boba-tea-pearl-pop.png",
+    imageAlt: "Full page mockup of the Pearl Pop boba tea website",
+  },
+  {
+    id: "siding",
+    name: "Clearwall Siding",
+    domain: "clearwallsiding.com",
+    category: "Home Services & Trades",
+    categoryTag: "Siding · Exteriors · Windows",
+    description:
+      "Before/after transformations with colour options and a free measure-and-quote flow.",
+    highlight: "Free measure",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3ca924ea573a049f4a8/10-siding-clearwall.png",
+    imageAlt: "Full page mockup of the Clearwall Siding website",
+  },
+  {
+    id: "nails",
+    name: "Tip & Tint Nails",
+    domain: "tipandtint.com",
+    category: "Salons & Wellness",
+    categoryTag: "Nails · Gel X · Beauty",
+    description: "Look-book gallery with a live service menu and online appointment booking.",
+    highlight: "Booking",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3ca96391cdf194d55f8/11-gel-x-nails-tip-and-tint.png",
+    imageAlt: "Full page mockup of the Tip & Tint nail salon website",
+  },
+  {
+    id: "coffee",
+    name: "Daybreak Coffee",
+    domain: "daybreakcoffee.com",
+    category: "Food & Drink",
+    categoryTag: "Coffee · Cafe · Catering",
+    description:
+      "Neighbourhood cafe layout with hours, menu, catering enquiries and a loyalty signup.",
+    highlight: "Catering",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cabb6d5c71791c60df/12-coffee-shop-daybreak.png",
+    imageAlt: "Full page mockup of the Daybreak Coffee website",
+  },
+  {
+    id: "pressure-washing",
+    name: "Rinse Republic Pressure Washing",
+    domain: "rinserepublic.com",
+    category: "Home Services & Trades",
+    categoryTag: "Pressure washing · Soft wash",
+    description:
+      "Bold before/after proof up top with driveways, decks and commercial packages priced clearly.",
+    highlight: "Before/after",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cb08b5b4cd19f5cb3b/13-pressure-washing-rinse-republic.png",
+    imageAlt: "Full page mockup of the Rinse Republic pressure washing website",
+  },
+  {
+    id: "hvac",
+    name: "Comfortcraft HVAC",
+    domain: "comfortcrafthvac.com",
+    category: "Home Services & Trades",
+    categoryTag: "HVAC · Heating · Cooling",
+    description:
+      "Seasonal offers, maintenance plans and a 24/7 emergency call path that fills the phone.",
+    highlight: "24/7",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cb96391cdf194d5618/14-hvac-comfortcraft.png",
+    imageAlt: "Full page mockup of the Comfortcraft HVAC website",
+  },
+  {
+    id: "barber",
+    name: "Fade & Co. Barbershop",
+    domain: "fadeandco.com",
+    category: "Salons & Wellness",
+    categoryTag: "Barber · Fades · Grooming",
+    description:
+      "Sharp, confident layout with a price list, chair availability and instant booking.",
+    highlight: "Booking",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cb646821a5b9dc38fa/15-barber-fade-and-co.png",
+    imageAlt: "Full page mockup of the Fade & Co. barbershop website",
+  },
+  {
+    id: "dog-grooming",
+    name: "Sudsy Paws Dog Grooming",
+    domain: "sudsypaws.com",
+    category: "Salons & Wellness",
+    categoryTag: "Grooming · Dogs · Daycare",
+    description:
+      "Friendly, trust-first layout with groom packages, before/after photos and online booking.",
+    highlight: "Booking",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cb261c75039a3891df/16-dog-grooming-sudsy-paws.png",
+    imageAlt: "Full page mockup of the Sudsy Paws dog grooming website",
+  },
+  {
+    id: "house-cleaning",
+    name: "Tidy Nest House Cleaning",
+    domain: "tidynest.com",
+    category: "Home Services & Trades",
+    categoryTag: "Cleaning · Recurring · Move-out",
+    description: "Flat-rate cleaning packages, checklist proof and a recurring-plan booking form.",
+    highlight: "Recurring",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cbf58d5b79e4f5e104/17-house-cleaning-tidy-nest.png",
+    imageAlt: "Full page mockup of the Tidy Nest house cleaning website",
+  },
+  {
+    id: "electrician",
+    name: "Voltline Electric",
+    domain: "voltlineelectric.com",
+    category: "Home Services & Trades",
+    categoryTag: "Electrician · Panels · EV",
+    description:
+      "Licensed-and-insured credibility with service cards, EV charger installs and a call bar.",
+    highlight: "Licensed",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cb261c75039a3891ef/18-electrician-voltline.png",
+    imageAlt: "Full page mockup of the Voltline Electric website",
+  },
+  {
+    id: "junk-removal",
+    name: "Haul Pals Junk Removal",
+    domain: "haulpals.com",
+    category: "Home Services & Trades",
+    categoryTag: "Junk removal · Hauling · Cleanouts",
+    description: "Same-day pickup messaging with load-size pricing and a photo-quote request.",
+    highlight: "Same-day",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cd924ea573a049f522/19-junk-removal-haul-pals.png",
+    imageAlt: "Full page mockup of the Haul Pals junk removal website",
+  },
+  {
+    id: "pest-control",
+    name: "Shieldline Pest Control",
+    domain: "shieldlinepest.com",
+    category: "Home Services & Trades",
+    categoryTag: "Pest control · Termites · Rodents",
+    description: "Treatment plans, guarantee badges and a fast inspection booking flow.",
+    highlight: "Guarantee",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cdbb6d5c71791c6125/20-pest-control-shieldline.png",
+    imageAlt: "Full page mockup of the Shieldline Pest Control website",
+  },
+  {
+    id: "gut-health",
+    name: "Rooted Gut Health Coaching",
+    domain: "rootedguthealth.com",
+    category: "Medical & Health",
+    categoryTag: "Coaching · Gut health · Programs",
+    description:
+      "Program-led coaching page with client results, an intake quiz and a discovery call booking.",
+    highlight: "Discovery call",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cd89f2be4e33e14e25/21-gut-health-coach-rooted.png",
+    imageAlt: "Full page mockup of the Rooted Gut Health coaching website",
+  },
+  {
+    id: "home-care",
+    name: "Kindred Care Home Care",
+    domain: "kindredcare.com",
+    category: "Community & Care",
+    categoryTag: "Home care · Seniors · Families",
+    description:
+      "Reassuring, family-first layout with care levels, caregiver trust signals and a consult request.",
+    highlight: "Consult",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cd08b5b4cd19f5cba7/22-home-care-kindred-care.png",
+    imageAlt: "Full page mockup of the Kindred Care home care website",
+  },
+  {
+    id: "dental",
+    name: "Lumi Dental",
+    domain: "lumidental.com",
+    category: "Medical & Health",
+    categoryTag: "Dental · Cosmetic · Family",
+    description:
+      "Calm, credible clinic layout with treatment breakdowns, insurance info and online booking.",
+    highlight: "Booking",
+    image: "https://files.leadconnectorhq.com/file/6b23d3cd08b5b4cd19f5cbb3/23-dental-lumi.png",
+    imageAlt: "Full page mockup of the Lumi Dental website",
+  },
+  {
+    id: "nonprofit",
+    name: "Open Table Collective",
+    domain: "opentablecollective.org",
+    category: "Community & Care",
+    categoryTag: "Nonprofit · Donations · Volunteers",
+    description:
+      "Mission-first storytelling with donation tiers, volunteer signup and impact numbers.",
+    highlight: "Donations",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3cd261c75039a389233/24-nonprofit-open-table-collective.png",
+    imageAlt: "Full page mockup of the Open Table Collective nonprofit website",
+  },
+  {
+    id: "daycare",
+    name: "Little Acorn Daycare",
+    domain: "littleacorndaycare.com",
+    category: "Community & Care",
+    categoryTag: "Daycare · Preschool · Enrolment",
+    description:
+      "Warm, parent-focused layout with daily routine, safety credentials and a tour request form.",
+    highlight: "Tour request",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3ce08b5b4cd19f5cbc7/25-daycare-little-acorn.png",
+    imageAlt: "Full page mockup of the Little Acorn daycare website",
+  },
+  {
+    id: "chiropractor",
+    name: "Align Chiropractic",
+    domain: "alignchiropractic.com",
+    category: "Medical & Health",
+    categoryTag: "Chiropractic · Pain · Wellness",
+    description:
+      "Condition-based sections, new-patient offer and a same-week appointment booking flow.",
+    highlight: "New patient",
+    image:
+      "https://files.leadconnectorhq.com/file/6b23d3ce89f2be4e33e14e47/26-chiropractor-align.png",
+    imageAlt: "Full page mockup of the Align Chiropractic website",
   },
 ];
 
 const CATEGORIES = [
   "All Templates",
-  "Medical & Health",
-  "Contractor & Real Estate",
-  "Salons & Wellness",
   "Home Services & Trades",
-  "Auto & High-End Trade",
-  "Restaurants & Hospitality",
+  "Medical & Health",
+  "Salons & Wellness",
+  "Food & Drink",
+  "Auto & Mobile",
+  "Community & Care",
 ];
 
 const BADGES = [
@@ -251,20 +499,21 @@ export function PreviewSitesGallery() {
                 </span>
               </div>
 
-              {/* the actual site mockup, whole page visible */}
-              <div className="relative w-full overflow-hidden bg-surface-2">
+              {/* the actual site mockup — top of page, scrolls on hover */}
+              <div className="relative h-[440px] w-full overflow-hidden bg-surface-2 sm:h-[520px]">
                 <img
                   src={item.image}
                   alt={item.imageAlt}
-                  width={896}
-                  height={1200}
+                  width={1280}
+                  height={2800}
                   loading="lazy"
-                  className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  className="absolute inset-x-0 top-0 block h-auto w-full transition-transform duration-[9000ms] ease-linear group-hover:translate-y-[calc(-100%+440px)] sm:group-hover:translate-y-[calc(-100%+520px)]"
                 />
-                <span className="mono-label absolute bottom-3 left-3 rounded-full bg-ink/85 px-2.5 py-1 text-[9px] text-ink-foreground backdrop-blur-sm">
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-card/70 to-transparent" />
+                <span className="mono-label absolute bottom-3 left-3 rounded-full bg-ink/85 px-2.5 py-1 text-[9px] text-ink-foreground backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0">
                   {item.categoryTag}
                 </span>
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center pb-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <span className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-card/95 px-3.5 py-1.5 text-[11.5px] font-bold text-ink shadow-md backdrop-blur-sm">
                     Use this page <ArrowRight className="size-3" />
                   </span>
