@@ -4,7 +4,6 @@ import {
   Search,
   ShieldCheck,
   Smartphone,
-  Star,
   Target,
 } from "lucide-react";
 
@@ -47,31 +46,7 @@ export function ValueSection() {
   return (
     <section id="value" className="scroll-mt-24 mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
       <div className="flex flex-col items-center text-center">
-        <div className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border bg-card soft-card sm:flex-row sm:items-center">
-          <div className="flex-1 px-5 py-3.5 text-left">
-            <span className="mono-label text-[8.5px] text-muted-foreground">Result</span>
-            <p className="mt-1 text-[13px] font-semibold leading-snug text-ink">
-              41 booked calls in month one
-            </p>
-          </div>
-          <div className="flex items-center gap-3 border-t border-border px-5 py-3.5 sm:border-l sm:border-t-0">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-tint-lavender text-[11px] font-bold text-ink">
-              MR
-            </span>
-            <div className="text-left">
-              <div className="flex items-center gap-1">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="size-3 fill-signal text-signal" />
-                ))}
-              </div>
-              <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
-                "Live in 3 days, start to finish."
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <SectionHeading className="mt-8 max-w-3xl">
+        <SectionHeading className="max-w-3xl">
           Built to bring in <span className="serif-accent text-primary">local customers,</span> not
           just to look pretty.
         </SectionHeading>
