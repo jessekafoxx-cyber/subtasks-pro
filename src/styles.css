@@ -217,8 +217,54 @@
   }
 }
 
+@keyframes marquee-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@utility marquee-vertical {
+  animation: marquee-y 42s linear infinite;
+  will-change: transform;
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+@utility hero-fade-y {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 6%,
+    black 18%,
+    black 82%,
+    rgba(0, 0, 0, 0.2) 94%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 6%,
+    black 18%,
+    black 82%,
+    rgba(0, 0, 0, 0.2) 94%,
+    transparent 100%
+  );
+}
+
+@utility hero-grid-bg {
+  background-image:
+    linear-gradient(to right, oklch(0.19 0.005 285 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.19 0.005 285 / 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .marquee-vertical {
     animation: none;
   }
 }
