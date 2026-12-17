@@ -1,6 +1,7 @@
 import { Sparkles } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
+import { HeroVsl } from "./hero-vsl";
 import { Marquee } from "./marquee";
 import { PrimaryCta, StepPills } from "./ui-bits";
 
@@ -63,6 +64,8 @@ export function Hero() {
             </span>
           </div>
         </div>
+
+        <HeroVsl />
       </div>
 
       {/* trade marquee — the brand's scrolling signature */}
