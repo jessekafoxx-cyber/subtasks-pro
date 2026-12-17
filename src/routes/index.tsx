@@ -17,7 +17,6 @@ import { Pricing } from "@/components/site/pricing";
 import { SavingsCalculator } from "@/components/site/savings-calculator";
 import { TemlisFeatureSection } from "@/components/site/temlis-feature-section";
 import { TopBar } from "@/components/site/top-bar";
-import { ValueSection } from "@/components/site/value-section";
 
 const TITLE = "Free Local Websites — We'll build your website for free";
 const DESCRIPTION =
@@ -53,8 +52,8 @@ function Index() {
           {/* 3. A site built to convert section */}
           <TemlisFeatureSection />
 
-          {/* 4. Built to bring in local customers section after that */}
-          <ValueSection />
+          {/* 4. Built to bring in local customers section — hidden for now */}
+          {/* <ValueSection /> */}
 
           {/* 4b. Fayetteville local proof bento grid */}
           <FayettevilleProof />
