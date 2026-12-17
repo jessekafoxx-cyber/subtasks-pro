@@ -11,6 +11,7 @@ import {
   ChatGptIcon,
   ClaudeIcon,
   CursorIcon,
+  LOCAL_MOBILE,
   STEP1_CARDS,
 } from "./temlis-feature-section";
 
@@ -132,11 +133,12 @@ export function HowItWorks() {
                   {/* Mini phone preview */}
                   <div className="relative h-full w-16 shrink-0 overflow-hidden rounded-xl border border-ink/40 bg-white shadow-xs">
                     <img
-                      src={ASSETS.sundayHero}
-                      alt="Site preview"
+                      src={LOCAL_MOBILE.nails}
+                      alt="Gel X Nails — local business website preview"
                       className="h-full w-full object-cover object-top"
                       loading="lazy"
                     />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white to-transparent" />
                   </div>
 
                   {/* AI prompt chat panel */}
