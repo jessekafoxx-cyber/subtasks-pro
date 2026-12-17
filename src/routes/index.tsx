@@ -55,12 +55,12 @@ function Index() {
           {/* 4. Built to bring in local customers section after that */}
           <ValueSection />
 
+          {/* 5. Pricing Table (2 boxes: $0 custom build + $50/mo unlimited) */}
+          <Pricing />
+
           {/* Savings calculator & comparison */}
           <SavingsCalculator />
           <Comparison />
-
-          {/* 5. Pricing Table (2 boxes: $0 custom build + $50/mo unlimited) */}
-          <Pricing />
 
           {/* 6. Site Gallery beneath Pricing (like reference image: Preview sites you can have built for free) */}
           <PreviewSitesGallery />
