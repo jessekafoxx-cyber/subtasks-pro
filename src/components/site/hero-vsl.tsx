@@ -1,11 +1,8 @@
 import { useRef, useState } from "react";
-import { Lock, Play, Sparkles } from "lucide-react";
+import { Play } from "lucide-react";
 
 const VSL_SRC =
-  "https://files.leadconnectorhq.com/file/6b23d3b6bb6d5c71791c5e79/ai-studio-sales-video.mp4";
-
-const VSL_POSTER =
-  "https://vibe.filesafe.space/1797476885073986380/assets/3f88ca67-ba45-460d-b8d6-daf700081d0a.png";
+  "https://files.leadconnectorhq.com/file/6b23d3b6bb6d5c71791c5e79/ai-studio-sales-video.mp4#t=0.1";
 
 export function HeroVsl() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -23,98 +20,58 @@ export function HeroVsl() {
   };
 
   return (
-    <div className="relative isolate mx-auto mt-12 w-full max-w-4xl sm:mt-16">
-      {/* soft purple glow behind the frame */}
+    <div className="relative isolate mx-auto mt-14 w-full max-w-4xl sm:mt-20">
+      {/* soft glow that melts into the hero gradient */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-12 -z-10 flex justify-center"
-      >
-        <div className="h-60 w-[78%] rounded-full bg-primary/25 blur-[85px]" />
-      </div>
+        className="pointer-events-none absolute inset-x-8 -top-10 -z-10 h-56 rounded-full bg-primary/20 blur-[95px]"
+      />
 
-      <div className="relative">
-        {/* stacked frame, for depth */}
+      <div className="group relative overflow-hidden rounded-[26px] bg-ink soft-card-lg">
+        {/* branded backdrop, only visible for the instant before the first frame paints */}
         <div
           aria-hidden
-          className="absolute inset-x-5 -bottom-2.5 top-9 -z-10 rounded-[26px] border border-border/80 bg-card/70"
+          className="pointer-events-none absolute inset-0 bg-linear-to-br from-primary/30 via-ink to-ink"
+        />
+        <video
+          ref={videoRef}
+          src={VSL_SRC}
+          playsInline
+          preload="metadata"
+          controls={started}
+          onPlaying={() => setPlaying(true)}
+          className="relative aspect-video w-full object-cover"
         />
 
-        <figure className="relative overflow-hidden rounded-[24px] border border-border bg-card p-1.5 soft-card-lg">
-          <div className="overflow-hidden rounded-[19px] bg-surface-2">
-            {/* browser chrome */}
-            <div className="flex items-center gap-2 border-b border-border/70 px-3 py-2.5 sm:px-4">
-              <span className="flex shrink-0 gap-1.5">
-                <span className="size-2 rounded-full bg-border" />
-                <span className="size-2 rounded-full bg-border" />
-                <span className="size-2 rounded-full bg-border" />
-              </span>
-              <span className="ml-1 flex min-w-0 flex-1 items-center gap-1.5 rounded-full border border-border/70 bg-card px-2.5 py-1">
-                <Lock className="size-2.5 shrink-0 text-signal" strokeWidth={3} />
-                <span className="truncate font-mono text-[10px] tracking-tight text-muted-foreground">
-                  freelocal.site/your-business
-                </span>
-              </span>
-              <span className="mono-label hidden shrink-0 text-[9px] text-muted-foreground sm:block">
-                VSL · 1:30
-              </span>
-            </div>
-
-            <div className="relative aspect-video bg-ink">
-              <video
-                ref={videoRef}
-                src={VSL_SRC}
-                poster={VSL_POSTER}
-                playsInline
-                preload="metadata"
-                controls={started}
-                onPlaying={() => setPlaying(true)}
-                className="size-full object-cover"
-              />
-
-              {!playing ? (
-                <button
-                  type="button"
-                  onClick={start}
-                  aria-label="Play the free build walkthrough"
-                  className="group absolute inset-0 grid cursor-pointer place-items-center"
-                >
-                  <span
-                    aria-hidden
-                    className="absolute inset-0 bg-linear-to-t from-ink/70 via-ink/15 to-ink/5"
-                  />
-                  <span className="relative flex flex-col items-center gap-4 px-6">
-                    <span className="grid size-16 place-items-center rounded-full bg-card text-primary shadow-[0_18px_40px_-12px_oklch(0.19_0.005_285/0.55)] transition-transform duration-300 group-hover:scale-105 sm:size-20">
-                      {started ? (
-                        <span className="size-6 animate-spin rounded-full border-2 border-primary/25 border-t-primary sm:size-7" />
-                      ) : (
-                        <Play className="ml-0.5 size-6 fill-current sm:size-7" />
-                      )}
-                    </span>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-card/25 bg-ink/40 px-3.5 py-1.5 backdrop-blur-md">
-                      <Sparkles className="size-3 text-card" strokeWidth={2.4} />
-                      <span className="text-[11.5px] font-medium text-card">
-                        {started ? "Loading the walkthrough…" : "Watch the 90-second walkthrough"}
-                      </span>
-                    </span>
-                  </span>
-                </button>
-              ) : null}
-            </div>
-          </div>
-        </figure>
+        {!playing ? (
+          <button
+            type="button"
+            onClick={start}
+            aria-label="Play the free build walkthrough"
+            className="absolute inset-0 grid cursor-pointer place-items-center"
+          >
+            <span
+              aria-hidden
+              className="absolute inset-0 bg-linear-to-t from-ink/60 via-ink/10 to-transparent"
+            />
+            <span className="relative grid size-16 place-items-center rounded-full bg-card/95 text-primary shadow-[0_16px_40px_-14px_oklch(0.19_0.005_285/0.6)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-105 sm:size-[72px]">
+              {started ? (
+                <span className="size-6 animate-spin rounded-full border-2 border-primary/25 border-t-primary" />
+              ) : (
+                <Play className="ml-0.5 size-6 fill-current" />
+              )}
+            </span>
+          </button>
+        ) : null}
       </div>
 
-      <figcaption className="mt-5 flex flex-col items-center justify-between gap-2 px-1 sm:flex-row">
-        <span className="mono-label text-[9.5px] text-muted-foreground">
-          A real build · brief to live site
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-signal" />
-          <span className="text-[11px] font-medium text-muted-foreground">
-            No card, no invoice — you only pay if you love it
-          </span>
-        </span>
-      </figcaption>
+      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11.5px] font-medium text-ink/60">
+        <span className="mono-label text-[9px] text-ink/45">90 seconds</span>
+        <span className="text-ink/25">·</span>
+        <span>See a real build go from brief to live site</span>
+        <span className="text-ink/25">·</span>
+        <span>No card, no invoice</span>
+      </p>
     </div>
   );
 }
