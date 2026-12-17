@@ -115,6 +115,16 @@ export const LOCAL_MOBILE = {
     "https://files.leadconnectorhq.com/file/6b24392889f2be4e33ef5cf4/10-siding-clearwall-mobile.png",
   gutHealth:
     "https://files.leadconnectorhq.com/file/6b24392bf58d5b79e403f63d/21-gut-health-coach-rooted-mobile.png",
+  junkRemoval:
+    "https://files.leadconnectorhq.com/file/6b24392d6d7ec56cae5447f0/27-junk-removal-loadout-mobile.png",
+  homeCare:
+    "https://files.leadconnectorhq.com/file/6b24392b261c75039a469aaa/22-home-care-kindred-care-mobile.png",
+};
+
+/* Full desktop mockups for the mobile + desktop card */
+export const LOCAL_DESKTOP = {
+  homeCare:
+    "https://files.leadconnectorhq.com/file/6b23d3cd08b5b4cd19f5cba7/22-home-care-kindred-care.png",
 };
 
 export const STEP1_CARDS = [
@@ -360,8 +370,8 @@ export function TemlisFeatureSection() {
               <div className="relative h-44 w-28 shrink-0 overflow-hidden rounded-[18px] border-2 border-ink/80 bg-ink p-1 shadow-md transition-transform duration-300 group-hover:-translate-y-1">
                 <div className="h-full w-full overflow-hidden rounded-[14px] bg-white">
                   <img
-                    src={ASSETS.sundayHero}
-                    alt="Product Phone Preview"
+                    src={LOCAL_MOBILE.junkRemoval}
+                    alt="Loadout Junk Removal — local business website preview"
                     className="h-full w-full object-cover object-top"
                     loading="lazy"
                   />
@@ -420,8 +430,8 @@ export function TemlisFeatureSection() {
                   </span>
                 </div>
                 <img
-                  src={ASSETS.strideDesktop}
-                  alt="Sola Stride Desktop"
+                  src={LOCAL_DESKTOP.homeCare}
+                  alt="Kindred Care — home care website desktop preview"
                   className="h-[calc(100%-20px)] w-full object-cover object-top"
                   loading="lazy"
                 />
@@ -430,8 +440,8 @@ export function TemlisFeatureSection() {
               {/* Overlapping Floating Mobile Preview */}
               <div className="absolute right-8 top-4 h-44 w-24 overflow-hidden rounded-2xl border-2 border-ink/80 bg-ink p-0.5 shadow-xl transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-1">
                 <img
-                  src={ASSETS.strideMobile}
-                  alt="Sola Stride Mobile"
+                  src={LOCAL_MOBILE.homeCare}
+                  alt="Kindred Care — home care website mobile preview"
                   className="h-full w-full rounded-[14px] object-cover object-top"
                   loading="lazy"
                 />
