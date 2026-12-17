@@ -8,7 +8,6 @@ import { Footer } from "@/components/site/footer";
 import { Hero } from "@/components/site/hero";
 import { HowItWorks } from "@/components/site/how-it-works";
 import { LastChance } from "@/components/site/last-chance";
-import { LogoGrid } from "@/components/site/logo-grid";
 import { Nav } from "@/components/site/nav";
 import { Outcomes } from "@/components/site/outcomes";
 import { PerfectFor } from "@/components/site/perfect-for";
@@ -55,9 +54,6 @@ function Index() {
 
           {/* 4. Built to bring in local customers section after that */}
           <ValueSection />
-
-          {/* Client proof */}
-          <LogoGrid />
 
           {/* Savings calculator & comparison */}
           <SavingsCalculator />
