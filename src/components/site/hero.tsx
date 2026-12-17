@@ -1,9 +1,9 @@
-import { Sparkles, Star, Users } from "lucide-react";
+import { ArrowRight, Check, Sparkles, Star, Users } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
 import { Marquee } from "./marquee";
 import { RotatingWord } from "./rotating-word";
-import { PrimaryCta, StepPills } from "./ui-bits";
+import { PrimaryCta } from "./ui-bits";
 
 const UNLIMITED_WORDS = ["Websites", "Agents", "Apps", "Pages", "Funnels", "AI Agents"];
 
@@ -181,22 +181,33 @@ export function Hero() {
             </p>
 
             {/* CTAs */}
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <PrimaryCta size="lg" main="Claim My Free Website" onClick={open} />
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-2 backdrop-blur-sm shadow-2xs">
-                <span className="relative flex size-2 items-center justify-center">
-                  <span className="pulse-dot absolute size-2 rounded-full bg-signal" />
-                  <span className="size-1 rounded-full bg-signal" />
-                </span>
-                <span className="text-[11.5px] font-medium text-muted-foreground">
-                  Free builds limited this month
-                </span>
-              </div>
+            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+              <PrimaryCta size="lg" main="Build My Website For Free" onClick={open} />
+              <a
+                href="#pricing"
+                className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[13.5px] font-semibold text-ink-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink/90"
+              >
+                <span>See $50/mo Unlimited Plan</span>
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+              </a>
             </div>
 
-            {/* Step pills */}
-            <div className="mt-4">
-              <StepPills />
+            {/* Offer facts */}
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12.5px] font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="size-3.5 text-signal" strokeWidth={3} />
+                $0 upfront
+              </span>
+              <span className="hidden text-border sm:inline">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="size-3.5 text-signal" strokeWidth={3} />
+                Ready in 48–72 hours
+              </span>
+              <span className="hidden text-border sm:inline">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="size-3.5 text-signal" strokeWidth={3} />
+                No contracts
+              </span>
             </div>
 
             {/* Reviews / Proof line */}
@@ -267,47 +278,25 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Continuous Vertical Scroll Carousel with Top/Bottom Gradient Fades */}
+          {/* Right Column: continuous vertical scroll of real site designs, faded at the edges */}
           <div className="lg:col-span-5">
-            <div className="relative mx-auto w-full max-w-[460px] h-[540px] sm:h-[620px] overflow-hidden rounded-2xl hero-fade-y">
-              {/* Vertical scrolling marquee */}
-              <div className="marquee-vertical flex flex-col gap-4 py-2">
+            <div className="hero-fade-y relative mx-auto h-[540px] w-full max-w-[440px] overflow-hidden sm:h-[620px]">
+              <div className="marquee-vertical flex flex-col gap-5">
                 {[...HERO_MOCKUPS, ...HERO_MOCKUPS].map((item, idx) => (
-                  <div
-                    key={`${item.id}-${idx}`}
-                    className="group overflow-hidden rounded-xl border border-border/80 bg-card shadow-[0_12px_32px_-16px_rgba(10,12,40,0.18)] transition-all hover:border-primary/40"
-                  >
-                    {/* Browser chrome */}
-                    <div className="flex items-center justify-between border-b border-border/70 bg-surface-2 px-3 py-1.5">
-                      <div className="flex items-center gap-1.5">
-                        <span className="size-2 rounded-full bg-ink/20" />
-                        <span className="size-2 rounded-full bg-ink/20" />
-                        <span className="size-2 rounded-full bg-ink/20" />
-                      </div>
-                      <span className="truncate rounded-full bg-card px-2.5 py-0.5 font-mono text-[9.5px] text-muted-foreground">
-                        {item.domain}
-                      </span>
-                      <span className="text-[9px] font-medium text-muted-foreground">
-                        {item.trade}
-                      </span>
-                    </div>
-
-                    {/* Screenshot visual */}
-                    <div className="relative h-[220px] sm:h-[240px] w-full overflow-hidden bg-surface-2">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        width={1280}
-                        height={2800}
-                        loading={idx < 3 ? "eager" : "lazy"}
-                        className="block h-auto w-full object-cover object-top"
-                      />
-                      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-linear-to-t from-card/80 to-transparent" />
-                      <div className="absolute bottom-2 left-2.5 flex items-center gap-1.5 rounded-full bg-ink/85 px-2.5 py-1 text-[10px] font-semibold text-ink-foreground backdrop-blur-xs">
-                        <span>{item.name}</span>
-                      </div>
-                    </div>
-                  </div>
+                  <figure key={`${item.id}-${idx}`} className="group relative">
+                    <img
+                      src={item.image}
+                      alt={`${item.name} website design`}
+                      width={1280}
+                      height={2800}
+                      loading={idx < 3 ? "eager" : "lazy"}
+                      className="soft-card-lg block h-auto w-full rounded-[20px] transition-transform duration-500 group-hover:-translate-y-1"
+                    />
+                    <figcaption className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-card/85 px-2.5 py-1 text-[10.5px] font-semibold text-ink backdrop-blur-sm">
+                      <span className="size-1.5 rounded-full bg-signal" />
+                      {item.name}
+                    </figcaption>
+                  </figure>
                 ))}
               </div>
             </div>
