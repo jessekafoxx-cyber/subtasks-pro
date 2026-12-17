@@ -225,14 +225,15 @@ export function PreviewSitesGallery() {
           </p>
 
           <h2 className="display-tight mt-3 text-[clamp(2.1rem,4.6vw,3.6rem)] text-ink">
-            Preview sites you can have{" "}
-            <span className="serif-accent text-primary">built for free</span>
+            Pick a Website.
+            <br className="hidden sm:inline" />{" "}
+            <span className="serif-accent text-primary">Make It Yours With AI.</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-[14.5px] leading-relaxed text-muted-foreground sm:text-[16px]">
-            Browse our conversion-tested local blueprints. Tell us which style you like, and we'll
-            code and tailor it to your exact trade with your logo, colors, and city — completely
-            free.
+            Preview sites you can have built for free. Browse our conversion-tested local blueprints
+            — tell us which style you like and we'll tailor it to your exact trade with your logo,
+            colors, and city.
           </p>
         </div>
 
