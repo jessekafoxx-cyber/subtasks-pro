@@ -31,7 +31,7 @@ export function HowItWorks() {
   const { open } = useBuildForm();
 
   // Step 1 interactive style selection
-  const [selectedStep1, setSelectedStep1] = useState("skiniso");
+  const [selectedStep1, setSelectedStep1] = useState("medspa");
 
   // Step 3 interactive chart hover
   const [hoveredDay, setHoveredDay] = useState<string | null>("Wed");
@@ -86,10 +86,12 @@ export function HowItWorks() {
                       >
                         <img
                           src={card.img}
-                          alt={card.title}
-                          className="h-full w-full object-cover object-top"
+                          alt={`${card.title} — ${card.tag} website preview`}
+                          className="h-full w-full bg-white object-cover object-top"
                           loading="lazy"
                         />
+                        {/* Soft fade so the cropped page bottom never looks cut off */}
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-surface-2 to-transparent" />
                         {isSelected && (
                           <div className="absolute inset-x-1 bottom-1 rounded bg-ink/80 py-0.5 text-center text-[7px] font-bold text-white backdrop-blur-xs">
                             ACTIVE

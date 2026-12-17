@@ -98,11 +98,30 @@ const PROMPT_ROTATION = [
   "Swap product photos for our midnight black edition",
 ];
 
+/* Tall mobile mockups — they scale down inside the narrow style cells instead of blowing up */
+export const LOCAL_MOBILE = {
+  medSpa:
+    "https://files.leadconnectorhq.com/file/6b24392589f2be4e33ef5c8c/02-med-spa-maison-glow-mobile.png",
+  bakery:
+    "https://files.leadconnectorhq.com/file/6b24392596391cdf195b66cc/03-bakery-corner-crumb-mobile.png",
+  coffee:
+    "https://files.leadconnectorhq.com/file/6b243928924ea573a05803d0/12-coffee-shop-daybreak-mobile.png",
+  roofing:
+    "https://files.leadconnectorhq.com/file/6b243925bb6d5c71792a7919/06-roofing-summit-mobile.png",
+  nails:
+    "https://files.leadconnectorhq.com/file/6b243928646821a5b9ea3438/11-gel-x-nails-tip-and-tint-mobile.png",
+  boba: "https://files.leadconnectorhq.com/file/6b243928646821a5b9ea3437/09-boba-tea-pearl-pop-mobile.png",
+  siding:
+    "https://files.leadconnectorhq.com/file/6b24392889f2be4e33ef5cf4/10-siding-clearwall-mobile.png",
+  gutHealth:
+    "https://files.leadconnectorhq.com/file/6b24392bf58d5b79e403f63d/21-gut-health-coach-rooted-mobile.png",
+};
+
 export const STEP1_CARDS = [
-  { id: "stride", title: "Sola Stride", tag: "E-Commerce", img: ASSETS.strideCard },
-  { id: "nutry", title: "Nutry Daily", tag: "Health", img: ASSETS.nutryCard },
-  { id: "smartwatch", title: "The Smartwatch", tag: "Tech & VSL", img: ASSETS.smartwatchCard },
-  { id: "skiniso", title: "SkiniSo Cream", tag: "Beauty & Lead", img: ASSETS.skinisoCard },
+  { id: "medspa", title: "Maison Glow", tag: "Med Spa", img: LOCAL_MOBILE.medSpa },
+  { id: "bakery", title: "Corner Crumb", tag: "Bakery", img: LOCAL_MOBILE.bakery },
+  { id: "coffee", title: "Daybreak", tag: "Coffee Shop", img: LOCAL_MOBILE.coffee },
+  { id: "roofing", title: "Summit", tag: "Roofing", img: LOCAL_MOBILE.roofing },
 ];
 
 export const CHART_DAYS = [
