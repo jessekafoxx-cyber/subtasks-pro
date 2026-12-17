@@ -479,63 +479,56 @@ export function PreviewSitesGallery() {
         </div>
 
         {/* Template showcase grid — the real site mockups, full page, no pop-up */}
-        <div className="mt-9 grid gap-8 sm:grid-cols-2">
+        <div className="mt-9 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {filteredTemplates.map((item) => (
             <div
               key={item.id}
-              className="group relative flex flex-col overflow-hidden rounded-[22px] border border-border bg-card soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.12)]"
+              className="group relative flex flex-col overflow-hidden rounded-[18px] border border-border bg-card soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.12)]"
             >
               {/* browser chrome */}
-              <div className="flex items-center gap-1.5 border-b border-border/70 bg-surface-2 px-3 py-2">
-                <span className="size-2 rounded-full bg-ink/15" />
-                <span className="size-2 rounded-full bg-ink/15" />
-                <span className="size-2 rounded-full bg-ink/15" />
-                <span className="ml-2 truncate rounded-full bg-card px-2.5 py-[3px] font-mono text-[10px] text-muted-foreground">
+              <div className="flex items-center gap-1 border-b border-border/70 bg-surface-2 px-2.5 py-1.5">
+                <span className="size-1.5 rounded-full bg-ink/15" />
+                <span className="size-1.5 rounded-full bg-ink/15" />
+                <span className="size-1.5 rounded-full bg-ink/15" />
+                <span className="ml-1.5 truncate rounded-full bg-card px-2 py-[2px] font-mono text-[9px] text-muted-foreground">
                   {item.domain}
-                </span>
-                <span className="ml-auto hidden shrink-0 items-center gap-1 rounded-full bg-signal-soft px-2 py-[3px] text-[9.5px] font-bold text-signal sm:inline-flex">
-                  <Check className="size-2.5" strokeWidth={3} />
-                  {item.highlight}
                 </span>
               </div>
 
               {/* the actual site mockup — top of page, scrolls on hover */}
-              <div className="relative h-[440px] w-full overflow-hidden bg-surface-2 sm:h-[520px]">
+              <div className="relative h-[300px] w-full overflow-hidden bg-surface-2 sm:h-[340px]">
                 <img
                   src={item.image}
                   alt={item.imageAlt}
                   width={1280}
                   height={2800}
                   loading="lazy"
-                  className="absolute inset-x-0 top-0 block h-auto w-full transition-transform duration-[9000ms] ease-linear group-hover:translate-y-[calc(-100%+440px)] sm:group-hover:translate-y-[calc(-100%+520px)]"
+                  className="absolute inset-x-0 top-0 block h-auto w-full transition-transform duration-[9000ms] ease-linear group-hover:translate-y-[calc(-100%+300px)] sm:group-hover:translate-y-[calc(-100%+340px)]"
                 />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-card/70 to-transparent" />
-                <span className="mono-label absolute bottom-3 left-3 rounded-full bg-ink/85 px-2.5 py-1 text-[9px] text-ink-foreground backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0">
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-card/70 to-transparent" />
+                <span className="mono-label absolute bottom-2.5 left-2.5 rounded-full bg-ink/85 px-2 py-[3px] text-[8.5px] text-ink-foreground backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0">
                   {item.categoryTag}
                 </span>
-                <span className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-card/95 px-3.5 py-1.5 text-[11.5px] font-bold text-ink shadow-md backdrop-blur-sm">
-                    Use this page <ArrowRight className="size-3" />
+                <span className="pointer-events-none absolute inset-x-0 bottom-2.5 flex justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-card/95 px-3 py-1 text-[10.5px] font-bold text-ink shadow-md backdrop-blur-sm">
+                    Claim free website <ArrowRight className="size-2.5" />
                   </span>
                 </span>
               </div>
 
               {/* Card content */}
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-display text-[17px] font-bold leading-snug text-ink">
+              <div className="flex flex-1 flex-col p-3.5">
+                <h3 className="font-display text-[14px] font-bold leading-snug text-ink">
                   {item.name}
                 </h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
 
-                <div className="mt-auto pt-4">
+                <div className="mt-auto pt-3">
                   <button
                     type="button"
                     onClick={open}
-                    className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-xs font-bold text-primary-foreground shadow-xs transition-transform hover:-translate-y-0.5"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-primary py-2 text-[11.5px] font-bold text-primary-foreground shadow-xs transition-transform hover:-translate-y-0.5"
                   >
-                    <span>Use this page</span>
+                    <span>Claim Free Website</span>
                     <ArrowRight className="size-3" />
                   </button>
                 </div>
