@@ -1,41 +1,39 @@
 import { useState } from "react";
+
 import {
   ArrowRight,
   Check,
-  ChevronRight,
   Eye,
-  ExternalLink,
   Globe,
-  Layers,
   PhoneCall,
+  Search,
+  Smartphone,
   Sparkles,
-  Star,
   X,
-  Zap,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 import { useBuildForm } from "./build-form";
-import { PrimaryCta, SectionHeading } from "./ui-bits";
+import { PrimaryCta } from "./ui-bits";
 
 interface TemplateItem {
   id: string;
   name: string;
+  brand: string;
   category: string;
   categoryTag: string;
   description: string;
   exclusive?: boolean;
-  accentColor: string;
+  photo: string;
+  photoAlt: string;
   features: string[];
-  conversionRate: string;
+  highlight: string;
   mockup: {
     heroTitle: string;
     heroSubtitle: string;
     ctaText: string;
     badges: string[];
-    theme: "light" | "dark" | "navy" | "rose";
-    stats?: { label: string; value: string };
   };
 }
 
@@ -43,151 +41,153 @@ const TEMPLATES: TemplateItem[] = [
   {
     id: "medical",
     name: "Aura Health & Specialty Clinic",
+    brand: "Aura Health",
     category: "Medical & Health",
     categoryTag: "Clinics · Wellness · Dental",
     description:
-      "Modern medical and dental architecture with direct patient appointment booking and HIPAA-compliant intake forms.",
+      "A calm, credible clinic layout with appointment booking, service breakdowns and a click-to-call bar for urgent enquiries.",
     exclusive: true,
-    accentColor: "oklch(0.55 0.2 250)",
+    photo:
+      "https://vibe.filesafe.space/1797476885073986380/assets/d49762e6-5513-46ff-84e4-aa1755ee6ffc.png",
+    photoAlt: "Doctor speaking with a patient in a bright modern clinic reception",
     features: [
       "Click-to-call emergency bar",
       "Specialty services breakdown",
       "Direct calendar booking",
     ],
-    conversionRate: "14.2% local booking rate",
+    highlight: "Booking",
     mockup: {
       heroTitle: "Compassionate Care for Your Family's Lifelong Health",
       heroSubtitle:
-        "Board-certified specialists delivering personalized medical treatments in your local community.",
+        "Board-certified specialists delivering personalized care in your local community.",
       ctaText: "Book Appointment",
-      badges: ["Cardiology", "Pediatrics", "Dermatology", "Family Care"],
-      theme: "light",
-      stats: { label: "Patient Rating", value: "4.9 ★ (420+ reviews)" },
+      badges: ["Cardiology", "Pediatrics", "Dermatology"],
     },
   },
   {
     id: "luxury-trade",
     name: "Apex Studio & Auto Detailing",
+    brand: "Apex Studio",
     category: "Auto & High-End Trade",
     categoryTag: "Detailing · Wraps · Custom",
     description:
-      "Sleek, high-contrast dark aesthetic built for automotive restyling, ceramic coating, and premium trade services.",
+      "A high-contrast dark layout for premium automotive work, with package tiers, a before/after gallery and an instant quote form.",
     exclusive: true,
-    accentColor: "oklch(0.65 0.24 330)",
+    photo:
+      "https://vibe.filesafe.space/1797476885073986380/assets/b52cc8d8-df69-4b77-b636-c64eefee4dcb.png",
+    photoAlt: "Detailer polishing the hood of a luxury car in a dark studio",
     features: [
       "Package tier comparison",
-      "High-res before/after slider",
-      "Instant quote deposit engine",
+      "Before/after project gallery",
+      "Instant quote request form",
     ],
-    conversionRate: "18.6% consultation rate",
+    highlight: "Quote form",
     mockup: {
       heroTitle: "Bespoke Ceramic Coating & Luxury Paint Protection",
-      heroSubtitle:
-        "Master technicians preserving showroom finish with lifetime warranted ceramic and XPEL films.",
+      heroSubtitle: "Master technicians preserving showroom finish, warranted for years.",
       ctaText: "Get Instant Quote",
-      badges: ["Ceramic Pro", "Paint Correction", "XPEL Certified", "Free Loaner"],
-      theme: "dark",
-      stats: { label: "Completed Builds", value: "1,200+ vehicles" },
+      badges: ["Ceramic Pro", "Paint Correction", "XPEL Certified"],
     },
   },
   {
     id: "contractor",
     name: "Homedi Architectural Construction",
+    brand: "Homedi",
     category: "Contractor & Real Estate",
     categoryTag: "Builders · Remodel · Roofing",
     description:
-      "Clean architectural portfolio layout with instant floorplan estimator and project gallery designed for big-ticket contracts.",
+      "An architectural portfolio layout built for big-ticket contracts — project gallery, licence and insurance badges, and a site-visit booking form.",
     exclusive: true,
-    accentColor: "oklch(0.45 0.18 260)",
+    photo:
+      "https://vibe.filesafe.space/1797476885073986380/assets/469ea418-9999-4272-8032-33b6114d26dd.png",
+    photoAlt: "Modern custom-built home exterior at golden hour",
     features: [
       "Recent project showcase gallery",
       "Permit & insurance badge strip",
       "On-site consultation booking",
     ],
-    conversionRate: "12.8% estimate request rate",
+    highlight: "Estimates",
     mockup: {
       heroTitle: "Architectural Custom Homes Built for Generations",
       heroSubtitle:
-        "From blueprint to master craftsmanship. Licensed general contractors delivering on-time & on-budget.",
-      ctaText: "Schedule Free Site Visit",
-      badges: ["Licensed & Insured", "25-Yr Structural Warranty", "Fixed-Price Quote"],
-      theme: "navy",
-      stats: { label: "Avg Project Value", value: "$180K–$1.2M" },
+        "From blueprint to master craftsmanship — licensed contractors, on time and on budget.",
+      ctaText: "Schedule Site Visit",
+      badges: ["Licensed & Insured", "Fixed-Price Quote", "25-Yr Warranty"],
     },
   },
   {
     id: "medspa",
     name: "Elysian Medspa & Aesthetics",
+    brand: "Elysian",
     category: "Salons & Wellness",
     categoryTag: "Aesthetics · Medspa · Salon",
     description:
-      "Elegantly spaced botanical aesthetics with integrated stylist selection, treatment menus, and seasonal voucher popups.",
+      "A soft, editorial aesthetic layout with a treatment menu, practitioner profiles and a new-client offer that books straight into your calendar.",
     exclusive: true,
-    accentColor: "oklch(0.6 0.16 350)",
+    photo:
+      "https://vibe.filesafe.space/1797476885073986380/assets/45364149-4383-4bdf-8ad8-2d4e3d5ede58.png",
+    photoAlt: "Serene minimalist medspa treatment room in blush and cream tones",
     features: [
       "Treatment menu with upfront pricing",
       "Provider credential profiles",
-      "New client special promotion modal",
+      "New client offer booking flow",
     ],
-    conversionRate: "21.4% first-visit booking",
+    highlight: "Booking",
     mockup: {
       heroTitle: "Natural Rejuvenation Crafted by Medical Aesthetic Practitioners",
-      heroSubtitle:
-        "Subtle, radiant enhancements with clinical-grade skincare and non-invasive facial sculpting.",
+      heroSubtitle: "Subtle, radiant enhancements with clinical-grade skincare.",
       ctaText: "Reserve Consultation",
-      badges: ["Botox & Fillers", "HydraFacial MD", "Laser Resurfacing", "Morpheus8"],
-      theme: "rose",
-      stats: { label: "Repeat Client Rate", value: "88% returning" },
+      badges: ["Botox & Fillers", "HydraFacial", "Laser Resurfacing"],
     },
   },
   {
     id: "plumbing",
     name: "ProFlow Plumbing & Climate Care",
+    brand: "ProFlow",
     category: "Home Services & Trades",
     categoryTag: "HVAC · Plumbing · Electric",
     description:
-      "High-urgency emergency layout featuring 30-minute dispatch guarantees, financing breakdown, and prominent tap-to-call headers.",
+      "A high-urgency service layout with a sticky call button, flat-rate pricing breakdown and same-day dispatch messaging that fills the phone.",
     exclusive: false,
-    accentColor: "oklch(0.55 0.22 145)",
+    photo:
+      "https://vibe.filesafe.space/1797476885073986380/assets/67ec1331-b9e6-48e9-88c4-dae6189a8a2d.png",
+    photoAlt: "Plumber working under a kitchen sink in a bright home",
     features: [
       "Floating click-to-call mobile footer",
       "Upfront flat-rate pricing breakdown",
-      "Real-time technician arrival tracking",
+      "Service area & response time map",
     ],
-    conversionRate: "24.1% mobile call conversion",
+    highlight: "Click-to-call",
     mockup: {
-      heroTitle: "Emergency 24/7 Local Plumbing & Drain Cleaning in 30 Mins",
-      heroSubtitle:
-        "No overtime charges on weekends. Licensed, background-checked master plumbers at your door.",
-      ctaText: "Call Now: (555) 482-1920",
-      badges: ["Same-Day Service", "Zero Dispatch Fee", "A+ BBB Rated", "Upfront Pricing"],
-      theme: "light",
-      stats: { label: "Avg Arrival Time", value: "28 minutes" },
+      heroTitle: "Emergency 24/7 Local Plumbing & Drain Cleaning",
+      heroSubtitle: "No overtime charges on weekends. Licensed master plumbers at your door.",
+      ctaText: "Call (555) 482-1920",
+      badges: ["Same-Day Service", "No Dispatch Fee", "Upfront Pricing"],
     },
   },
   {
     id: "dining",
     name: "The Heritage Table & Private Dining",
+    brand: "Heritage",
     category: "Restaurants & Hospitality",
     categoryTag: "Dining · Bistro · Catering",
     description:
-      "Rich editorial food presentation with synchronized OpenTable / Resy booking and private event banquet inquiry workflows.",
+      "A rich editorial food layout with a live seasonal menu, table reservations and a private-event enquiry flow for larger bookings.",
     exclusive: false,
-    accentColor: "oklch(0.6 0.18 45)",
+    photo:
+      "https://vibe.filesafe.space/1797476885073986380/assets/7a3e5901-e0a4-478a-b8a5-94a77d545302.png",
+    photoAlt: "Warm candlelit bistro interior with a plated dish in the foreground",
     features: [
       "Live digital seasonal menu",
       "Private room event planner",
       "One-click table reservations",
     ],
-    conversionRate: "19.5% table reservation rate",
+    highlight: "Reservations",
     mockup: {
       heroTitle: "Farm-to-Table Gastronomy & Curated Sommelier Cellar",
-      heroSubtitle:
-        "Locally sourced ingredients prepared over hardwood fires. Reservations recommended for dinner.",
+      heroSubtitle: "Locally sourced ingredients over hardwood fires. Reservations recommended.",
       ctaText: "Reserve a Table",
-      badges: ["Michelin Recommended", "Outdoor Patio", "Private Cellar", "Valet Parking"],
-      theme: "dark",
-      stats: { label: "Weekend Booking", value: "100% capacity" },
+      badges: ["Seasonal Menu", "Outdoor Patio", "Private Cellar"],
     },
   },
 ];
@@ -200,6 +200,27 @@ const CATEGORIES = [
   "Home Services & Trades",
   "Auto & High-End Trade",
   "Restaurants & Hospitality",
+];
+
+const BADGES = [
+  {
+    icon: Globe,
+    title: "Custom Design, Never Generic",
+    body: "Built around your brand, trade and city — not a stock AI template.",
+    tone: "primary" as const,
+  },
+  {
+    icon: Smartphone,
+    title: "SEO & Mobile Responsive",
+    body: "Fast, mobile-first, and set up to show up in local search.",
+    tone: "signal" as const,
+  },
+  {
+    icon: Search,
+    title: "Engineered For Local Leads",
+    body: "Claim your free site in 2 minutes — built for your trade, live in 48–72 hrs.",
+    tone: "ink" as const,
+  },
 ];
 
 export function PreviewSitesGallery() {
@@ -218,10 +239,10 @@ export function PreviewSitesGallery() {
       className="scroll-mt-24 border-b border-border bg-background py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Top Header with Blue Eyebrow like reference image */}
+        {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
           <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.2em] text-primary sm:text-[12px]">
-            Used by Contractors, Clinics, Salons, and Local Pros
+            Built for contractors, clinics, salons and local pros
           </p>
 
           <h2 className="display-tight mt-3 text-[clamp(2.1rem,4.6vw,3.6rem)] text-ink">
@@ -231,59 +252,50 @@ export function PreviewSitesGallery() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-[14.5px] leading-relaxed text-muted-foreground sm:text-[16px]">
-            Preview sites you can have built for free. Browse our conversion-tested local blueprints
-            — tell us which style you like and we'll tailor it to your exact trade with your logo,
-            colors, and city.
+            We'll help you turn our templates into a site that feels uniquely yours — with access to
+            tools and templates to help you keep customizing as your business grows. Save time,
+            launch faster, and see real results.
           </p>
         </div>
 
-        {/* 3 Pill / Value Badges Row from Reference Image */}
+        {/* Value badges */}
         <div className="mx-auto mt-10 grid max-w-4xl gap-3.5 sm:mt-12 sm:grid-cols-3">
-          {/* Badge 1: Webflow/Trade Blueprints */}
-          <div className="flex items-center gap-3.5 rounded-2xl border border-border/90 bg-card p-4 shadow-[0_4px_20px_-12px_rgba(0,0,0,0.06)] transition-all hover:border-primary/30">
-            <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-              <Globe className="size-5" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[13px] font-bold tracking-tight text-primary">
-                Access 40+ Local Trade Sites
-              </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
-                $4,500+ in custom design. $0 upfront.
-              </p>
-            </div>
-          </div>
-
-          {/* Badge 2: Custom Tailored */}
-          <div className="flex items-center gap-3.5 rounded-2xl border border-border/90 bg-card p-4 shadow-[0_4px_20px_-12px_rgba(0,0,0,0.06)] transition-all hover:border-primary/30">
-            <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-signal-soft text-signal">
-              <Layers className="size-5" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[13px] font-bold tracking-tight text-ink">100% Custom Tailored</p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
-                Copy, photography & branding included.
-              </p>
-            </div>
-          </div>
-
-          {/* Badge 3: Engineered for Leads */}
-          <div className="flex items-center gap-3.5 rounded-2xl border border-border/90 bg-card p-4 shadow-[0_4px_20px_-12px_rgba(0,0,0,0.06)] transition-all hover:border-primary/30">
-            <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-ink">
-              <Zap className="size-5 text-signal" fill="currentColor" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[13px] font-bold tracking-tight text-ink">
-                Engineered For Local Leads
-              </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
-                Click-to-call, quote forms & booking built-in.
-              </p>
-            </div>
-          </div>
+          {BADGES.map((badge) => {
+            const Icon = badge.icon;
+            return (
+              <div
+                key={badge.title}
+                className="flex items-center gap-3.5 rounded-2xl border border-border/90 bg-card p-4 shadow-[0_4px_20px_-12px_rgba(0,0,0,0.06)] transition-all hover:border-primary/30"
+              >
+                <div
+                  className={cn(
+                    "grid size-11 shrink-0 place-items-center rounded-xl",
+                    badge.tone === "primary" && "bg-primary/10 text-primary",
+                    badge.tone === "signal" && "bg-signal-soft text-signal",
+                    badge.tone === "ink" && "bg-surface-2 text-ink",
+                  )}
+                >
+                  <Icon className="size-5" />
+                </div>
+                <div className="min-w-0">
+                  <p
+                    className={cn(
+                      "text-[13px] font-bold tracking-tight",
+                      badge.tone === "primary" ? "text-primary" : "text-ink",
+                    )}
+                  >
+                    {badge.title}
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                    {badge.body}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        {/* Filter Pills */}
+        {/* Filter pills */}
         <div className="mt-10 flex flex-wrap items-center justify-center gap-1.5 sm:mt-12">
           {CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
@@ -305,162 +317,148 @@ export function PreviewSitesGallery() {
           })}
         </div>
 
-        {/* Large Visual Template Showcase Grid */}
+        {/* Template showcase grid */}
         <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredTemplates.map((item) => {
-            const isDark = item.mockup.theme === "dark";
-            const isNavy = item.mockup.theme === "navy";
-            const isRose = item.mockup.theme === "rose";
-
-            return (
-              <div
-                key={item.id}
-                className="group relative flex flex-col overflow-hidden rounded-[22px] border border-border bg-card soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.12)]"
-              >
-                {/* Visual Website Mockup Box */}
-                <div
-                  className={cn(
-                    "relative aspect-[16/11] w-full overflow-hidden p-4 sm:p-5",
-                    isDark && "bg-slate-950 text-slate-100",
-                    isNavy && "bg-slate-900 text-slate-100",
-                    isRose && "bg-gradient-to-br from-rose-50 to-pink-100/60 text-slate-900",
-                    !isDark &&
-                      !isNavy &&
-                      !isRose &&
-                      "bg-gradient-to-br from-slate-50 to-blue-50/70 text-slate-900",
-                  )}
-                >
-                  {/* Subtle ambient lighting */}
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-primary/20 blur-3xl transition-opacity group-hover:opacity-100"
-                  />
-
-                  {/* Exclusive Tag in Top-Left (as seen in user attachment) */}
-                  {item.exclusive ? (
-                    <div className="absolute left-3.5 top-3.5 z-10">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-black px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm">
-                        <Sparkles className="size-2.5 text-amber-300" />
-                        Exclusive
-                      </span>
-                    </div>
-                  ) : (
-                    <div className="absolute left-3.5 top-3.5 z-10">
-                      <span className="inline-flex items-center rounded-full bg-card/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink/75 shadow-xs backdrop-blur-sm">
-                        High Conversion
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Top Mockup Header Bar */}
-                  <div className="flex items-center justify-between pt-6 text-[10px] font-semibold opacity-75">
-                    <span className="truncate max-w-[140px] font-display font-bold">
-                      {item.name.split("&")[0]}
+          {filteredTemplates.map((item) => (
+            <div
+              key={item.id}
+              className="group relative flex flex-col overflow-hidden rounded-[22px] border border-border bg-card soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.12)]"
+            >
+              {/* Website mockup */}
+              <div className="relative aspect-[16/11] w-full overflow-hidden bg-surface-2">
+                <div className="absolute inset-0 flex flex-col">
+                  {/* site nav */}
+                  <div className="flex items-center justify-between px-3.5 pb-2 pt-3">
+                    <span className="font-display text-[10.5px] font-extrabold tracking-tight text-ink">
+                      {item.brand}
                     </span>
-                    <div className="flex items-center gap-1 text-[9px]">
-                      <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>Live demo</span>
+                    <div className="hidden items-center gap-2.5 text-[8px] font-medium text-ink/50 sm:flex">
+                      <span>Services</span>
+                      <span>About</span>
+                      <span>Contact</span>
                     </div>
+                    <span className="rounded-full bg-ink px-2 py-1 text-[7.5px] font-bold text-ink-foreground">
+                      {item.mockup.ctaText}
+                    </span>
                   </div>
 
-                  {/* Simulated Hero Layout inside Mockup */}
-                  <div className="mt-3.5 space-y-2">
-                    <p className="line-clamp-2 text-[13px] font-extrabold leading-snug tracking-tight">
-                      {item.mockup.heroTitle}
-                    </p>
-                    <p className="line-clamp-2 text-[10.5px] leading-relaxed opacity-75">
-                      {item.mockup.heroSubtitle}
-                    </p>
-
-                    <div className="pt-2 flex items-center justify-between">
-                      <span className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-[10px] font-bold text-white shadow-xs">
+                  {/* hero photo */}
+                  <div className="relative mx-2.5 flex-1 overflow-hidden rounded-lg">
+                    <img
+                      src={item.photo}
+                      alt={item.photoAlt}
+                      loading="lazy"
+                      className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/5" />
+                    <div className="absolute left-2.5 top-2.5 z-10">
+                      <span
+                        className={cn(
+                          "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wider shadow-sm",
+                          item.exclusive
+                            ? "bg-black/85 text-white backdrop-blur-sm"
+                            : "bg-white/90 text-black backdrop-blur-sm",
+                        )}
+                      >
+                        {item.exclusive ? (
+                          <>
+                            <Sparkles className="size-2.5 text-amber-300" />
+                            Exclusive
+                          </>
+                        ) : (
+                          "Free Build"
+                        )}
+                      </span>
+                    </div>
+                    <div className="relative flex h-full flex-col justify-end p-3">
+                      <p className="line-clamp-2 text-[11.5px] font-extrabold leading-tight tracking-tight text-white">
+                        {item.mockup.heroTitle}
+                      </p>
+                      <p className="mt-1 line-clamp-1 text-[8.5px] leading-snug text-white/75">
+                        {item.mockup.heroSubtitle}
+                      </p>
+                      <span className="mt-2 inline-flex w-fit items-center rounded-full bg-white px-2.5 py-1 text-[8px] font-bold text-black shadow-sm">
                         {item.mockup.ctaText}
                       </span>
-                      {item.mockup.stats ? (
-                        <span className="text-[10px] font-semibold opacity-85">
-                          {item.mockup.stats.value}
-                        </span>
-                      ) : null}
-                    </div>
-
-                    {/* Simulated Service / Badge Strip at Bottom of Mockup */}
-                    <div className="mt-3.5 flex flex-wrap gap-1 border-t border-black/10 pt-2.5 dark:border-white/10">
-                      {item.mockup.badges.slice(0, 3).map((badge) => (
-                        <span
-                          key={badge}
-                          className="rounded-md bg-black/5 px-2 py-0.5 text-[9px] font-medium backdrop-blur-xs dark:bg-white/10"
-                        >
-                          {badge}
-                        </span>
-                      ))}
                     </div>
                   </div>
 
-                  {/* Hover Overlay with Preview Button */}
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100">
-                    <button
-                      type="button"
-                      onClick={() => setPreviewModalItem(item)}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-black shadow-lg transition-transform duration-200 hover:scale-105"
-                    >
-                      <Eye className="size-3.5" />
-                      <span>Interactive Preview</span>
-                    </button>
+                  {/* mini service strip */}
+                  <div className="grid grid-cols-3 gap-1.5 px-2.5 py-2">
+                    {item.mockup.badges.map((badge) => (
+                      <div
+                        key={badge}
+                        className="truncate rounded-md border border-border/70 bg-card px-1.5 py-1 text-[7px] font-semibold text-ink/65"
+                      >
+                        {badge}
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* Card Content & Features */}
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="mono-label text-[9px] text-primary">{item.categoryTag}</span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-signal-soft px-2 py-0.5 text-[10px] font-bold text-signal">
-                      <Star className="size-2.5 fill-current" />
-                      {item.conversionRate}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-2 font-display text-[16.5px] font-bold text-ink">
-                    {item.name}
-                  </h3>
-
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
-
-                  <ul className="mt-4 space-y-1.5 border-t border-border/70 pt-3 text-[11.5px] text-ink/85">
-                    {item.features.map((feat) => (
-                      <li key={feat} className="flex items-center gap-2">
-                        <Check className="size-3 text-signal shrink-0" strokeWidth={3} />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Bottom Action Bar */}
-                  <div className="mt-auto pt-5 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setPreviewModalItem(item)}
-                      className="flex-1 cursor-pointer rounded-full border border-border bg-surface-2/80 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-surface-2"
-                    >
-                      Inspect
-                    </button>
-                    <button
-                      type="button"
-                      onClick={open}
-                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-primary py-2 text-xs font-bold text-primary-foreground shadow-xs transition-transform hover:-translate-y-0.5"
-                    >
-                      <span>Build This Free</span>
-                      <ArrowRight className="size-3" />
-                    </button>
-                  </div>
+                {/* hover overlay */}
+                <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewModalItem(item)}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-black shadow-lg transition-transform duration-200 hover:scale-105"
+                  >
+                    <Eye className="size-3.5" />
+                    <span>Preview</span>
+                  </button>
                 </div>
               </div>
-            );
-          })}
+
+              {/* Card content */}
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="mono-label truncate text-[9px] text-primary">
+                    {item.categoryTag}
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-signal-soft px-2 py-0.5 text-[10px] font-bold text-signal">
+                    <Check className="size-2.5" strokeWidth={3} />
+                    {item.highlight}
+                  </span>
+                </div>
+
+                <h3 className="mt-2 font-display text-[16.5px] font-bold text-ink">{item.name}</h3>
+
+                <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+
+                <ul className="mt-4 space-y-1.5 border-t border-border/70 pt-3 text-[11.5px] text-ink/85">
+                  {item.features.map((feat) => (
+                    <li key={feat} className="flex items-center gap-2">
+                      <Check className="size-3 shrink-0 text-signal" strokeWidth={3} />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-auto flex items-center gap-2 pt-5">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewModalItem(item)}
+                    className="flex-1 cursor-pointer rounded-full border border-border bg-surface-2/80 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-surface-2"
+                  >
+                    Preview
+                  </button>
+                  <button
+                    type="button"
+                    onClick={open}
+                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-primary py-2 text-xs font-bold text-primary-foreground shadow-xs transition-transform hover:-translate-y-0.5"
+                  >
+                    <span>Use this page</span>
+                    <ArrowRight className="size-3" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
 
-        {/* Bottom Guarantee Pill and CTA */}
+        {/* Bottom CTA */}
         <div className="mt-14 flex flex-col items-center text-center">
           <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-border bg-card p-4 shadow-sm sm:gap-4 sm:px-6">
             <div className="flex items-center gap-2 text-[13px] font-semibold text-ink">
@@ -469,14 +467,14 @@ export function PreviewSitesGallery() {
               </span>
               <span>Don't see your specific trade?</span>
             </div>
-            <span className="hidden sm:inline text-border">·</span>
+            <span className="hidden text-border sm:inline">·</span>
             <p className="text-[12.5px] text-muted-foreground">
-              We design custom sites for any local service, medical clinic, or trade business.
+              We design custom sites for any local service, clinic or trade business.
             </p>
             <button
               type="button"
               onClick={open}
-              className="cursor-pointer font-semibold text-primary underline decoration-primary/40 underline-offset-2 hover:text-primary/80 text-[12.5px]"
+              className="cursor-pointer text-[12.5px] font-semibold text-primary underline decoration-primary/40 underline-offset-2 hover:text-primary/80"
             >
               Request your custom design →
             </button>
@@ -486,14 +484,14 @@ export function PreviewSitesGallery() {
             <PrimaryCta
               size="lg"
               main="Claim My Free Website"
-              sub="Pick any template or start from scratch with $0 upfront"
+              sub="Pick any template or start from scratch — $0 upfront"
               onClick={open}
             />
           </div>
         </div>
       </div>
 
-      {/* Interactive Template Preview Modal */}
+      {/* Preview modal */}
       {previewModalItem ? (
         <div
           role="dialog"
@@ -501,7 +499,6 @@ export function PreviewSitesGallery() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in duration-200"
         >
           <div className="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-[24px] border border-border bg-card shadow-2xl">
-            {/* Modal Browser Chrome Header */}
             <div className="flex items-center justify-between border-b border-border bg-surface-2 px-4 py-3">
               <div className="flex items-center gap-2">
                 <span className="size-2.5 rounded-full bg-rose-400" />
@@ -521,7 +518,6 @@ export function PreviewSitesGallery() {
               </button>
             </div>
 
-            {/* Modal Body: Simulated Full Website Preview */}
             <div className="max-h-[calc(90vh-120px)] overflow-y-auto p-6 sm:p-8">
               <div className="flex items-center justify-between gap-4">
                 <div>
@@ -533,21 +529,27 @@ export function PreviewSitesGallery() {
                   </h3>
                 </div>
                 <span className="rounded-full bg-signal-soft px-3 py-1 text-xs font-bold text-signal">
-                  {previewModalItem.conversionRate}
+                  {previewModalItem.highlight}
                 </span>
               </div>
 
-              {/* Simulated Hero Section */}
-              <div className="mt-6 rounded-2xl border border-border/80 bg-surface-2/60 p-6 sm:p-8">
-                <div className="max-w-xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+              {/* Simulated hero */}
+              <div className="relative mt-6 overflow-hidden rounded-2xl border border-border/80">
+                <img
+                  src={previewModalItem.photo}
+                  alt={previewModalItem.photoAlt}
+                  className="h-56 w-full object-cover sm:h-64"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
                     <Sparkles className="size-3" />
-                    Built to rank #1 locally on Google
+                    Set up to show up in local search
                   </span>
-                  <h4 className="mt-3 font-display text-xl sm:text-2xl font-extrabold leading-snug text-ink">
+                  <h4 className="mt-3 max-w-xl font-display text-xl font-extrabold leading-snug text-white sm:text-2xl">
                     {previewModalItem.mockup.heroTitle}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/75">
                     {previewModalItem.mockup.heroSubtitle}
                   </p>
                   <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -557,22 +559,22 @@ export function PreviewSitesGallery() {
                         setPreviewModalItem(null);
                         open();
                       }}
-                      className="rounded-full bg-primary px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:opacity-90"
+                      className="rounded-full bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground shadow-sm hover:opacity-90"
                     >
                       {previewModalItem.mockup.ctaText}
                     </button>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80">
                       <PhoneCall className="size-3.5 text-signal" />
-                      Direct Click-to-Call Enabled
+                      Click-to-call ready
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Included Conversion Features List */}
+              {/* Included features */}
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                {previewModalItem.features.map((f, i) => (
-                  <div key={i} className="rounded-xl border border-border bg-card p-3.5">
+                {previewModalItem.features.map((f) => (
+                  <div key={f} className="rounded-xl border border-border bg-card p-3.5">
                     <div className="flex items-center gap-2 text-xs font-bold text-ink">
                       <Check className="size-3.5 text-signal" />
                       <span>{f}</span>
@@ -585,7 +587,6 @@ export function PreviewSitesGallery() {
               </div>
             </div>
 
-            {/* Modal Bottom CTA Bar */}
             <div className="flex items-center justify-between border-t border-border bg-surface-2 px-6 py-4">
               <span className="text-xs text-muted-foreground">
                 Want this exact site customized for your business for $0?
@@ -604,9 +605,9 @@ export function PreviewSitesGallery() {
                     setPreviewModalItem(null);
                     open();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-xs font-bold text-white hover:opacity-90"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-xs font-bold text-ink-foreground hover:opacity-90"
                 >
-                  <span>Claim This Site Free</span>
+                  <span>Use this page</span>
                   <ArrowRight className="size-3" />
                 </button>
               </div>
