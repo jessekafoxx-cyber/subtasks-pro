@@ -1,21 +1,11 @@
 import { useEffect, useState } from "react";
-import {
-  ArrowUp,
-  Check,
-  CheckCircle2,
-  Clock,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowUp, Check, CheckCircle2, Clock, ShieldCheck, Sparkles, Star } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { useBuildForm } from "./build-form";
 import { SectionHeading } from "./ui-bits";
 
 /* Cloud-hosted image assets from temlis.com */
-const ASSETS = {
+export const ASSETS = {
   skinisoPage:
     "https://vibe.filesafe.space/1797476885073986380/assets/db8c5b1f-e80e-48a0-bbfa-a071bc271f53.webp",
   skinisoBar:
@@ -39,7 +29,7 @@ const ASSETS = {
 };
 
 /* Clean inline SVG icons for AI tools so they never fail across browsers */
-function ClaudeIcon({ className }: { className?: string }) {
+export function ClaudeIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-label="Claude AI">
       <path
@@ -50,7 +40,7 @@ function ClaudeIcon({ className }: { className?: string }) {
   );
 }
 
-function ChatGptIcon({ className }: { className?: string }) {
+export function ChatGptIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-label="ChatGPT">
       <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 8.487a4.485 4.485 0 0 1 2.365-1.98V12.08a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 8.487zm16.597 3.855l-5.833-3.387L15.124 7.79a.076.076 0 0 1 .071 0l4.83 2.79a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.797V7.465a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zM8.307 15.226l-2.02-1.164a.08.08 0 0 1-.038-.057V8.422a4.5 4.5 0 0 1 7.375-3.453l-.142.08-4.778 2.758a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z" />
@@ -58,7 +48,7 @@ function ChatGptIcon({ className }: { className?: string }) {
   );
 }
 
-function CursorIcon({ className }: { className?: string }) {
+export function CursorIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 20 24" fill="none" aria-label="Cursor">
       <path
@@ -85,7 +75,7 @@ function CursorIcon({ className }: { className?: string }) {
   );
 }
 
-function BoltIcon({ className }: { className?: string }) {
+export function BoltIcon({ className }: { className?: string }) {
   return (
     <span
       className={cn(
@@ -108,26 +98,24 @@ const PROMPT_ROTATION = [
   "Swap product photos for our midnight black edition",
 ];
 
-const STEP1_CARDS = [
+export const STEP1_CARDS = [
   { id: "stride", title: "Sola Stride", tag: "E-Commerce", img: ASSETS.strideCard },
   { id: "nutry", title: "Nutry Daily", tag: "Health", img: ASSETS.nutryCard },
   { id: "smartwatch", title: "The Smartwatch", tag: "Tech & VSL", img: ASSETS.smartwatchCard },
   { id: "skiniso", title: "SkiniSo Cream", tag: "Beauty & Lead", img: ASSETS.skinisoCard },
 ];
 
-const CHART_DAYS = [
-  { day: "Sun", value: 240, height: 28 },
-  { day: "Mon", value: 310, height: 42 },
-  { day: "Tue", value: 420, height: 56 },
-  { day: "Wed", value: 564, height: 86, isPeak: true },
-  { day: "Thu", value: 480, height: 68 },
-  { day: "Fri", value: 520, height: 74 },
-  { day: "Sat", value: 610, height: 92 },
+export const CHART_DAYS = [
+  { day: "Sun", value: 4, height: 28 },
+  { day: "Mon", value: 6, height: 42 },
+  { day: "Tue", value: 8, height: 56 },
+  { day: "Wed", value: 9, height: 86, isPeak: true },
+  { day: "Thu", value: 5, height: 68 },
+  { day: "Fri", value: 6, height: 74 },
+  { day: "Sat", value: 3, height: 92 },
 ];
 
 export function TemlisFeatureSection() {
-  const { open } = useBuildForm();
-
   // Animated typing in Card 3
   const [promptIdx, setPromptIdx] = useState(0);
   const [typedText, setTypedText] = useState("");
@@ -156,12 +144,6 @@ export function TemlisFeatureSection() {
 
     return () => clearTimeout(timer);
   }, [typedText, isDeleting, promptIdx]);
-
-  // Step 1 interactive selection
-  const [selectedStep1, setSelectedStep1] = useState("skiniso");
-
-  // Step 3 interactive chart hover
-  const [hoveredDay, setHoveredDay] = useState<string | null>("Wed");
 
   return (
     <section
@@ -446,273 +428,6 @@ export function TemlisFeatureSection() {
               </p>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* ============================================================== */}
-      {/* PART 2: 3 SIMPLE STEPS (From Design to Launch in 3 Simple Steps) */}
-      {/* ============================================================== */}
-      <div className="mx-auto mt-20 max-w-6xl sm:mt-28">
-        <div className="mb-12 text-center">
-          <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-primary">
-            HOW IT WORKS
-          </span>
-          <SectionHeading className="mt-4 max-w-2xl mx-auto text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-ink">
-            From Design to Launch
-            <br />
-            in 3 Simple Steps.
-          </SectionHeading>
-        </div>
-
-        {/* 3 Step Cards Grid */}
-        <div className="grid gap-6 md:grid-cols-3">
-          {/* ==================== STEP 01 ==================== */}
-          <div className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]">
-            <div>
-              {/* Step indicator badge */}
-              <div className="mb-4">
-                <span className="inline-flex items-center rounded-full bg-ink px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wider text-ink-foreground">
-                  STEP 01
-                </span>
-              </div>
-
-              {/* Interactive Mockup Container */}
-              <div className="overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3">
-                <div className="mb-2.5 flex items-center justify-between text-[11px]">
-                  <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
-                    LIBRARY
-                  </span>
-                  <span className="rounded-full bg-blue-500/10 px-2 py-0.5 font-mono text-[9px] font-semibold text-blue-600">
-                    1 SELECTED
-                  </span>
-                </div>
-
-                {/* Grid of templates to click */}
-                <div className="grid grid-cols-4 gap-1.5">
-                  {STEP1_CARDS.map((card) => {
-                    const isSelected = selectedStep1 === card.id;
-                    return (
-                      <button
-                        key={card.id}
-                        type="button"
-                        onClick={() => setSelectedStep1(card.id)}
-                        className={cn(
-                          "relative aspect-[9/16] overflow-hidden rounded-xl border transition-all cursor-pointer",
-                          isSelected
-                            ? "border-primary ring-2 ring-primary/40 shadow-sm scale-102"
-                            : "border-border opacity-70 hover:opacity-100 hover:border-border/80",
-                        )}
-                      >
-                        <img
-                          src={card.img}
-                          alt={card.title}
-                          className="h-full w-full object-cover object-top"
-                          loading="lazy"
-                        />
-                        {isSelected && (
-                          <div className="absolute bottom-1 left-1 right-1 rounded bg-ink/80 py-0.5 text-center text-[7px] font-bold text-white backdrop-blur-xs">
-                            ACTIVE
-                          </div>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Step Title & Description */}
-              <div className="mt-5">
-                <h3 className="font-display text-lg font-bold tracking-tight text-ink">
-                  Tell us about your business
-                </h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
-                  Six questions about your trade, your town and your goal. Two minutes, no calls.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* ==================== STEP 02 ==================== */}
-          <div className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]">
-            <div>
-              {/* Step indicator badge */}
-              <div className="mb-4">
-                <span className="inline-flex items-center rounded-full bg-ink px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wider text-ink-foreground">
-                  STEP 02
-                </span>
-              </div>
-
-              {/* Mockup Container */}
-              <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3">
-                <div className="mb-2 flex items-center justify-between text-[11px]">
-                  <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
-                    YOUR AI
-                  </span>
-                  <span className="font-mono text-[9px] font-semibold text-emerald-600">DONE</span>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  {/* Mini phone preview */}
-                  <div className="relative h-28 w-16 shrink-0 overflow-hidden rounded-xl border border-ink/40 bg-white shadow-xs">
-                    <img
-                      src={ASSETS.sundayHero}
-                      alt="Sunday Hero"
-                      className="h-full w-full object-cover object-top"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  {/* AI Prompt chat panel */}
-                  <div className="flex flex-1 flex-col gap-2">
-                    <div className="rounded-xl border border-border bg-card p-2 shadow-2xs">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-ink">
-                        <Sparkles className="size-3 text-amber-500 shrink-0" />
-                        <span className="truncate">Make it for Sunday Club, my hoodies.</span>
-                      </div>
-                    </div>
-
-                    <div className="text-[9px] font-mono text-muted-foreground uppercase">
-                      WORKS WITH ANY AI
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <ClaudeIcon className="size-3.5 text-amber-600 opacity-80" />
-                      <ChatGptIcon className="size-3.5 text-emerald-700 opacity-80" />
-                      <CursorIcon className="size-3.5 opacity-80" />
-                      <BoltIcon className="scale-90 opacity-80" />
-                    </div>
-
-                    <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
-                      <Check className="size-3" strokeWidth={3} />
-                      <span>Your page is updated.</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step Title & Description */}
-              <div className="mt-5">
-                <h3 className="font-display text-lg font-bold tracking-tight text-ink">
-                  Make It Yours
-                </h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
-                  Add your offer, messaging, visuals, and calls to action.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* ==================== STEP 03 ==================== */}
-          <div className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]">
-            <div>
-              {/* Step indicator badge */}
-              <div className="mb-4">
-                <span className="inline-flex items-center rounded-full bg-ink px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wider text-ink-foreground">
-                  STEP 03
-                </span>
-              </div>
-
-              {/* Interactive Analytics Chart Mockup */}
-              <div className="overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3">
-                <div className="mb-2 flex items-center justify-between text-[11px]">
-                  <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
-                    YOURPAGE.COM
-                  </span>
-                  <span className="flex items-center gap-1 font-mono text-[9px] font-semibold text-emerald-600">
-                    <span className="size-1.5 rounded-full bg-emerald-500 animate-ping" />
-                    LIVE
-                  </span>
-                </div>
-
-                {/* Sales metric */}
-                <div className="flex items-baseline justify-between pt-1">
-                  <div>
-                    <span className="text-[10px] font-medium text-muted-foreground">Sales</span>
-                    <div className="text-xl font-bold tracking-tight text-ink">$2,964</div>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/10 px-2 py-0.5 text-[9.5px] font-semibold text-blue-600">
-                    New page live <TrendingUp className="size-2.5" />
-                  </span>
-                </div>
-
-                {/* Animated / interactive SVG Chart */}
-                <div className="relative mt-2 h-20 w-full">
-                  {/* Floating tooltip on peak day */}
-                  {hoveredDay && (
-                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 rounded bg-blue-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-md">
-                      $564
-                    </div>
-                  )}
-
-                  <svg viewBox="0 0 280 60" className="h-full w-full overflow-visible">
-                    <defs>
-                      <linearGradient id="salesGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#2563EB" stopOpacity="0.25" />
-                        <stop offset="100%" stopColor="#2563EB" stopOpacity="0.0" />
-                      </linearGradient>
-                    </defs>
-                    {/* Area fill */}
-                    <path
-                      d="M 10,48 Q 50,45 80,38 T 150,14 T 210,24 T 270,8 L 270,60 L 10,60 Z"
-                      fill="url(#salesGradient)"
-                    />
-                    {/* Line */}
-                    <path
-                      d="M 10,48 Q 50,45 80,38 T 150,14 T 210,24 T 270,8"
-                      fill="none"
-                      stroke="#2563EB"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                    {/* Peak node */}
-                    <circle cx="150" cy="14" r="4.5" fill="#2563EB" className="animate-pulse" />
-                    <circle cx="150" cy="14" r="2" fill="#FFFFFF" />
-                  </svg>
-                </div>
-
-                {/* Days of week footer */}
-                <div className="mt-1 flex items-center justify-between font-mono text-[8.5px] text-muted-foreground">
-                  {CHART_DAYS.map((d) => (
-                    <button
-                      key={d.day}
-                      type="button"
-                      onMouseEnter={() => setHoveredDay(d.day)}
-                      className={cn(
-                        "cursor-pointer transition-colors px-1 py-0.5 rounded",
-                        hoveredDay === d.day ? "font-bold text-blue-600" : "hover:text-ink",
-                      )}
-                    >
-                      {d.day}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Step Title & Description */}
-              <div className="mt-5">
-                <h3 className="font-display text-lg font-bold tracking-tight text-ink">
-                  Launch & Optimize
-                </h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
-                  Publish your page, measure performance, and keep improving.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom CTA Button from temlis.com */}
-        <div className="mt-12 flex flex-col items-center justify-center text-center">
-          <button
-            type="button"
-            onClick={open}
-            className="group relative inline-flex cursor-pointer items-center justify-center rounded-full bg-ink px-8 py-4 text-sm font-bold uppercase tracking-wider text-ink-foreground transition-all duration-300 hover:bg-ink/90 hover:shadow-lg active:scale-98"
-          >
-            <span>GET FULL ACCESS →</span>
-          </button>
-          <p className="mt-3 text-[12.5px] text-muted-foreground">
-            Free custom website · Unlimited pages for $50/mo · Cancel anytime
-          </p>
         </div>
       </div>
     </section>
