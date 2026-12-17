@@ -45,7 +45,7 @@ const FEATURES = [
 
 export function ValueSection() {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
+    <section id="value" className="scroll-mt-24 mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
       <div className="flex flex-col items-center text-center">
         <div className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border bg-card soft-card sm:flex-row sm:items-center">
           <div className="flex-1 px-5 py-3.5 text-left">

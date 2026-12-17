@@ -55,7 +55,7 @@ const TONE = {
 
 export function Outcomes() {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
+    <section id="outcomes" className="scroll-mt-24 mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
       <div className="mb-8 max-w-xl">
         <span className="mono-label text-[10px] text-primary">Decision time</span>
         <SectionHeading className="mt-3">

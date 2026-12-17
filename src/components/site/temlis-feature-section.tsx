@@ -165,7 +165,7 @@ export function TemlisFeatureSection() {
 
   return (
     <section
-      id="how-it-works"
+      id="built-to-convert"
       className="relative scroll-mt-36 px-5 pt-24 pb-16 sm:px-8 sm:pt-32 sm:pb-24"
     >
       {/* ============================================================== */}
