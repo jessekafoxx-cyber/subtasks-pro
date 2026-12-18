@@ -137,9 +137,9 @@ export function Hero() {
       {/* oversized faint word behind the hero */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[3%] flex justify-center overflow-hidden"
+        className="pointer-events-none absolute inset-x-0 -top-6 hidden justify-center overflow-hidden opacity-70 lg:flex"
       >
-        <span className="giant-word text-[clamp(5rem,15vw,14rem)]">local websites</span>
+        <span className="giant-word text-[clamp(4rem,10.5vw,9.5rem)]">local websites</span>
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-16 lg:pb-14">
@@ -154,17 +154,16 @@ export function Hero() {
               </span>
             </div>
 
-            <h1 className="display-tight mt-6 text-[clamp(2.3rem,4.5vw,4.1rem)] text-balance text-ink">
-              We'll Build Your Website{" "}
-              <span className="serif-accent text-primary underline decoration-primary/30 decoration-2 underline-offset-4">
-                For Free.
+            <h1 className="display-tight mt-6 text-[clamp(2.1rem,4.1vw,3.75rem)] text-ink">
+              <span className="block">
+                We'll build your website{" "}
+                <span className="serif-accent text-primary">for free.</span>
               </span>
-              <br /> Then Get Unlimited{" "}
-              <RotatingWord
-                words={UNLIMITED_WORDS}
-                wordClassName="serif-accent text-ink underline decoration-primary/25 decoration-2 underline-offset-4"
-              />{" "}
-              For Just <span className="font-bold text-signal">$50/Month.</span>
+              <span className="mt-2 block">
+                <span className="text-signal">$50/mo</span>{" "}
+                <span className="text-ink/55">for unlimited</span>{" "}
+                <RotatingWord words={UNLIMITED_WORDS} stable wordClassName="text-gradient-blue" />
+              </span>
             </h1>
 
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground text-pretty sm:text-[16.5px]">
@@ -173,9 +172,16 @@ export function Hero() {
               updates whenever you need for just $50/mo.
             </p>
 
-            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <PrimaryCta size="lg" main="Build My Website For Free" onClick={open} />
-              <DarkCta href="#pricing">See $50/mo Unlimited Plan</DarkCta>
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+              <PrimaryCta
+                size="lg"
+                main="Build My Website For Free"
+                onClick={open}
+                className="w-full justify-between sm:w-auto sm:justify-start"
+              />
+              <DarkCta size="lg" href="#pricing" className="w-full sm:w-auto">
+                See $50/mo Unlimited Plan
+              </DarkCta>
             </div>
 
             <ArrowPills
@@ -223,7 +229,7 @@ export function Hero() {
                 </span>
               </div>
 
-              <div className="mt-3.5 flex items-center gap-3">
+              <div className="mt-3.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <div
                   title="Claude by Anthropic"
                   className="group relative inline-flex h-12 items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"

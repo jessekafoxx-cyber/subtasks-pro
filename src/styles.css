@@ -62,6 +62,9 @@
   --color-tint-sky: var(--tint-sky);
   --color-tint-rose: var(--tint-rose);
   --color-tint-slate: var(--tint-slate);
+
+  --color-azure: var(--azure);
+  --color-aqua: var(--aqua);
 }
 
 :root {
@@ -107,6 +110,10 @@
   --tint-sky: oklch(0.935 0.045 235);
   --tint-rose: oklch(0.945 0.035 15);
   --tint-slate: oklch(0.925 0.022 250);
+
+  /* gradient wordmark stops (hero headline accent) */
+  --azure: oklch(0.62 0.17 245);
+  --aqua: oklch(0.74 0.12 205);
 }
 
 @layer base {
@@ -258,6 +265,13 @@
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 0.95;
+}
+
+/* gradient wordmark text for the rotating hero word */
+@utility text-gradient-blue {
+  background-image: linear-gradient(100deg, var(--primary) 0%, var(--azure) 100%);
+  background-clip: text;
+  color: transparent;
 }
 
 /* oversized faint word behind a hero / footer, taffy style */

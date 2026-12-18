@@ -26,27 +26,27 @@ export function PrimaryCta({
       type={type}
       onClick={onClick}
       className={cn(
-        "group inline-flex cursor-pointer items-center gap-4 rounded-full text-left text-primary-foreground cta-blue transition-all duration-300 hover:-translate-y-0.5 hover:cta-blue-hover active:translate-y-0",
-        size === "lg" ? "py-2.5 pl-7 pr-2.5" : "py-2 pl-6 pr-2",
+        "group inline-flex cursor-pointer items-center gap-3.5 rounded-full text-left text-primary-foreground cta-blue transition-all duration-300 hover:-translate-y-0.5 hover:cta-blue-hover active:translate-y-0",
+        size === "lg" ? "h-16 pl-7 pr-2.5" : "h-[52px] pl-6 pr-2",
         className,
       )}
     >
-      <span className="flex flex-col">
+      <span className="flex flex-col justify-center">
         <span
           className={cn(
-            "font-display font-bold tracking-tight",
-            size === "lg" ? "text-base sm:text-[17px]" : "text-sm",
+            "font-display font-bold leading-none tracking-tight",
+            size === "lg" ? "text-[16px] sm:text-[17px]" : "text-sm",
           )}
         >
           {main}
         </span>
         {sub ? (
-          <span className="mt-0.5 text-[11px] leading-tight text-primary-foreground/75">{sub}</span>
+          <span className="mt-1 text-[11px] leading-none text-primary-foreground/75">{sub}</span>
         ) : null}
       </span>
       <span
         className={cn(
-          "grid shrink-0 place-items-center rounded-full bg-card text-primary transition-transform duration-300 group-hover:translate-x-0.5",
+          "ml-auto grid shrink-0 place-items-center rounded-full bg-card text-primary transition-transform duration-300 group-hover:translate-x-0.5",
           size === "lg" ? "size-11" : "size-9",
         )}
       >
@@ -63,14 +63,19 @@ export function DarkCta({
   href,
   onClick,
   className,
+  size = "md",
 }: {
   children: ReactNode;
   href?: string;
   onClick?: () => void;
   className?: string;
+  size?: "md" | "lg";
 }) {
   const cls = cn(
-    "group inline-flex cursor-pointer items-center gap-2.5 rounded-full btn-dark px-6 py-3.5 text-[13.5px] font-semibold text-ink-foreground transition-all duration-300 hover:-translate-y-0.5 hover:btn-dark-hover",
+    "group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full btn-dark text-ink-foreground transition-all duration-300 hover:-translate-y-0.5 hover:btn-dark-hover",
+    size === "lg"
+      ? "h-16 px-7 text-[14.5px] font-semibold"
+      : "h-[52px] px-6 text-[13.5px] font-semibold",
     className,
   );
 

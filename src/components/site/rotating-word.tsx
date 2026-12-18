@@ -14,11 +14,14 @@ export function RotatingWord({
   interval = 2600,
   className,
   wordClassName,
+  stable = false,
 }: {
   words: string[];
   interval?: number;
   className?: string;
   wordClassName?: string;
+  /** hold the widest word's width so surrounding text never shifts */
+  stable?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [widths, setWidths] = useState<number[]>([]);
@@ -51,6 +54,8 @@ export function RotatingWord({
   }, [interval, words.length]);
 
   const activeWidth = widths[index];
+  const maxWidth = widths.length ? Math.max(...widths) : 0;
+  const slotWidth = stable ? maxWidth : activeWidth;
 
   return (
     <span
@@ -59,7 +64,7 @@ export function RotatingWord({
         EASE,
         className,
       )}
-      style={activeWidth ? { width: `${activeWidth}px` } : undefined}
+      style={slotWidth ? { width: `${slotWidth}px` } : undefined}
     >
       {/* in-flow spacer: keeps the line height + baseline stable */}
       <span aria-hidden="true" className="invisible whitespace-nowrap">
