@@ -83,7 +83,7 @@ export function BoltIcon({ className }: { className?: string }) {
         className,
       )}
     >
-      <svg className="size-3 text-amber-500 fill-amber-500" viewBox="0 0 24 24">
+      <svg className="size-3 text-primary fill-primary" viewBox="0 0 24 24">
         <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
       </svg>
       <span className="text-[11px] lowercase tracking-normal">bolt</span>
@@ -199,12 +199,12 @@ export function TemlisFeatureSection() {
         {/* Bento Grid layout: 3 cards top, 2 cards bottom */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {/* ---------------- CARD 1: Sections Built to Convert ---------------- */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_28px_-16px_rgba(0,0,0,0.12)] transition-all hover:border-border/80 hover:shadow-[0_20px_38px_-18px_rgba(0,0,0,0.18)]">
+          <div className="reveal-up group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/25">
             {/* Visual Header / Mockup preview */}
-            <div className="relative flex h-52 w-full flex-col items-center justify-center rounded-2xl border border-border/70 bg-gradient-to-b from-surface-2 to-surface p-4">
+            <div className="relative flex h-52 w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-border/70 panel-blue p-4">
               {/* Floating micro-badges */}
               <div className="absolute top-3 left-3">
-                <span className="rounded-md bg-blue-500/10 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-blue-600 uppercase">
+                <span className="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-primary uppercase">
                   YOUR PAGE
                 </span>
               </div>
@@ -213,9 +213,9 @@ export function TemlisFeatureSection() {
                 {/* Reviews Pill */}
                 <div className="relative flex items-center justify-between rounded-xl border border-border/80 bg-card px-3 py-2 shadow-xs transition-transform duration-300 group-hover:-translate-y-0.5">
                   <div className="flex items-center gap-1.5">
-                    <div className="flex text-amber-500">
+                    <div className="flex text-primary">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="size-3 fill-amber-400 text-amber-400" />
+                        <Star key={i} className="size-3 fill-primary text-primary" />
                       ))}
                     </div>
                     <span className="text-[12px] font-bold text-ink">4.9/5.0</span>
@@ -228,7 +228,7 @@ export function TemlisFeatureSection() {
                 {/* Guarantee Pill */}
                 <div className="relative flex items-center justify-between rounded-xl border border-border/80 bg-card px-3 py-2 shadow-xs transition-transform duration-300 group-hover:-translate-y-0.5">
                   <div className="flex items-center gap-1.5 text-ink">
-                    <ShieldCheck className="size-3.5 text-emerald-600" />
+                    <ShieldCheck className="size-3.5 text-signal" />
                     <span className="text-[12px] font-medium">Money-back guarantee</span>
                   </div>
                   <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase text-muted-foreground">
@@ -260,21 +260,21 @@ export function TemlisFeatureSection() {
           </div>
 
           {/* ---------------- CARD 2: Sticky Call to Action ---------------- */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_28px_-16px_rgba(0,0,0,0.12)] transition-all hover:border-border/80 hover:shadow-[0_20px_38px_-18px_rgba(0,0,0,0.18)]">
+          <div className="reveal-up group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/25">
             {/* Visual: Browser mockup with sticky CTA */}
-            <div className="relative h-52 w-full overflow-hidden rounded-2xl border border-border/70 bg-surface-2">
+            <div className="relative h-52 w-full overflow-hidden rounded-2xl border border-border/70 panel-blue">
               {/* Browser chrome */}
               <div className="flex items-center gap-1.5 border-b border-border/60 bg-card px-3 py-2">
-                <span className="size-2 rounded-full bg-rose-400" />
-                <span className="size-2 rounded-full bg-amber-400" />
-                <span className="size-2 rounded-full bg-emerald-400" />
+                <span className="size-2 rounded-full bg-primary/40" />
+                <span className="size-2 rounded-full bg-primary/25" />
+                <span className="size-2 rounded-full bg-primary/15" />
                 <span className="mx-auto rounded bg-surface px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                   yourpage.com
                 </span>
               </div>
 
               {/* Page Body Preview */}
-              <div className="relative h-[calc(100%-30px)] w-full overflow-hidden bg-white">
+              <div className="relative h-[calc(100%-30px)] w-full overflow-hidden bg-card">
                 <img
                   src={LOCAL_DESKTOP.boba}
                   alt="Pearl Pop — boba tea shop website preview"
@@ -292,7 +292,7 @@ export function TemlisFeatureSection() {
                       Use code BOBA
                     </span>
                     {/* Sticky CTA pointer chip */}
-                    <span className="absolute -top-6 right-0 flex items-center gap-1 whitespace-nowrap rounded bg-blue-600 px-1.5 py-0.5 font-mono text-[8px] font-semibold text-white shadow-md animate-bounce">
+                    <span className="absolute -top-6 right-0 flex items-center gap-1 whitespace-nowrap rounded bg-primary px-1.5 py-0.5 font-mono text-[8px] font-semibold text-primary-foreground shadow-md animate-bounce">
                       STICKY CTA
                     </span>
                   </div>
@@ -316,9 +316,9 @@ export function TemlisFeatureSection() {
             {/* Visual: AI prompt box mockup */}
             <div className="relative flex h-52 w-full flex-col justify-between rounded-2xl border border-border/70 bg-gradient-to-b from-surface-2 to-surface p-4">
               {/* Top notification pill */}
-              <div className="flex items-center gap-2 self-start rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1">
-                <CheckCircle2 className="size-3.5 text-emerald-600" />
-                <span className="text-[11px] font-semibold text-emerald-800">
+              <div className="flex items-center gap-2 self-start rounded-full border border-signal/25 bg-signal-soft px-3 py-1">
+                <CheckCircle2 className="size-3.5 text-signal" />
+                <span className="text-[11px] font-semibold text-ink">
                   Done. Your page is updated.
                 </span>
               </div>
@@ -326,7 +326,7 @@ export function TemlisFeatureSection() {
               {/* Chat / Prompt Input Bar */}
               <div className="rounded-2xl border border-border bg-card p-3 shadow-sm transition-all group-hover:border-primary/40 group-hover:ring-4 group-hover:ring-primary/10">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="size-4 shrink-0 text-amber-500" />
+                  <Sparkles className="size-4 shrink-0 text-primary" />
                   <span className="min-h-[20px] flex-1 font-sans text-[12.5px] text-ink">
                     {typedText}
                     <span className="inline-block w-1.5 animate-pulse font-bold text-primary">
@@ -341,8 +341,8 @@ export function TemlisFeatureSection() {
 
               {/* AI tools logos row — Claude + ChatGPT only, centered */}
               <div className="flex items-center justify-center gap-4 pt-1">
-                <ClaudeIcon className="size-5 text-amber-600 opacity-90 transition-opacity hover:opacity-100" />
-                <ChatGptIcon className="size-5 text-emerald-700 opacity-90 transition-opacity hover:opacity-100" />
+                <ClaudeIcon className="size-5 text-muted-foreground opacity-90 transition-opacity hover:opacity-100" />
+                <ChatGptIcon className="size-5 text-muted-foreground opacity-90 transition-opacity hover:opacity-100" />
               </div>
             </div>
 
@@ -362,7 +362,7 @@ export function TemlisFeatureSection() {
             <div className="relative flex h-52 w-full items-center justify-center gap-4 rounded-2xl border border-border/70 bg-gradient-to-b from-surface-2 to-surface px-4 py-3">
               {/* Mobile Phone Mockup */}
               <div className="relative h-44 w-28 shrink-0 overflow-hidden rounded-[18px] border-2 border-ink/80 bg-ink p-1 shadow-md transition-transform duration-300 group-hover:-translate-y-1">
-                <div className="h-full w-full overflow-hidden rounded-[14px] bg-white">
+                <div className="h-full w-full overflow-hidden rounded-[14px] bg-card">
                   <img
                     src={LOCAL_MOBILE.junkRemoval}
                     alt="Loadout Junk Removal — local business website preview"
@@ -375,7 +375,7 @@ export function TemlisFeatureSection() {
               {/* Checklist */}
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-2 rounded-lg bg-card/80 px-2.5 py-1.5 border border-border/60 shadow-2xs">
-                  <Clock className="size-3.5 text-blue-600" />
+                  <Clock className="size-3.5 text-primary" />
                   <span className="text-[11.5px] font-semibold text-ink">Minutes, not days</span>
                 </div>
                 <div className="flex items-center gap-2 text-[12px] text-ink">
@@ -413,12 +413,12 @@ export function TemlisFeatureSection() {
           <div className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_28px_-16px_rgba(0,0,0,0.12)] transition-all hover:border-border/80 hover:shadow-[0_20px_38px_-18px_rgba(0,0,0,0.18)] sm:col-span-2 lg:col-span-2">
             <div className="relative flex h-52 w-full items-center justify-center overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3">
               {/* Desktop Preview */}
-              <div className="relative h-44 w-[65%] overflow-hidden rounded-xl border border-border/80 bg-white shadow-md transition-all duration-500 group-hover:scale-[1.01]">
+              <div className="relative h-44 w-[65%] overflow-hidden rounded-xl border border-border/80 bg-card shadow-md transition-all duration-500 group-hover:scale-[1.01]">
                 {/* Browser top */}
                 <div className="flex items-center gap-1 border-b border-border/60 bg-surface-2 px-2.5 py-1">
-                  <span className="size-1.5 rounded-full bg-rose-400" />
-                  <span className="size-1.5 rounded-full bg-amber-400" />
-                  <span className="size-1.5 rounded-full bg-emerald-400" />
+                  <span className="size-1.5 rounded-full bg-primary/40" />
+                  <span className="size-1.5 rounded-full bg-primary/25" />
+                  <span className="size-1.5 rounded-full bg-primary/15" />
                   <span className="mx-auto font-mono text-[9px] text-muted-foreground">
                     yourpage.com
                   </span>

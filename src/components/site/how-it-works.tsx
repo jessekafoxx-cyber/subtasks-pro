@@ -26,7 +26,7 @@ const MOCKUP_LABEL =
 
 /* Every step mockup shares one fixed height so the three headings line up */
 const MOCKUP =
-  "flex h-[196px] flex-col overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3";
+  "flex h-[196px] flex-col overflow-hidden rounded-2xl border border-border/70 panel-blue p-3";
 
 export function HowItWorks() {
   const { open } = useBuildForm();
@@ -65,7 +65,7 @@ export function HowItWorks() {
               <div className={MOCKUP}>
                 <div className="mb-2.5 flex shrink-0 items-center justify-between text-[11px]">
                   <span className={MOCKUP_LABEL}>STYLE</span>
-                  <span className="rounded-full bg-blue-500/10 px-2 py-0.5 font-mono text-[9px] font-semibold text-blue-600">
+                  <span className="rounded-full bg-primary/10 px-2 py-0.5 font-mono text-[9px] font-semibold text-primary">
                     1 SELECTED
                   </span>
                 </div>
@@ -126,7 +126,7 @@ export function HowItWorks() {
               <div className={MOCKUP}>
                 <div className="mb-2 flex shrink-0 items-center justify-between text-[11px]">
                   <span className={MOCKUP_LABEL}>YOUR BUILD</span>
-                  <span className="font-mono text-[9px] font-semibold text-emerald-600">DONE</span>
+                  <span className="font-mono text-[9px] font-semibold text-signal">DONE</span>
                 </div>
 
                 <div className="flex min-h-0 flex-1 items-center gap-2.5">
@@ -145,7 +145,7 @@ export function HowItWorks() {
                   <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
                     <div className="rounded-xl border border-border bg-card p-2 shadow-2xs">
                       <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-ink">
-                        <Sparkles className="size-3 shrink-0 text-amber-500" />
+                        <Sparkles className="size-3 shrink-0 text-primary" />
                         <span className="truncate">Make the hero about 24/7 callouts.</span>
                       </div>
                     </div>
@@ -156,7 +156,7 @@ export function HowItWorks() {
 
                     <div className="flex items-center gap-1.5">
                       <ClaudeIcon className="size-3.5 text-amber-600 opacity-80" />
-                      <ChatGptIcon className="size-3 text-emerald-700 opacity-80" />
+                      <ChatGptIcon className="size-3 text-ink opacity-80" />
                       <CursorIcon className="size-3 opacity-80" />
                       <img
                         src={ASSETS.aiLovable}
@@ -191,8 +191,8 @@ export function HowItWorks() {
               <div className={MOCKUP}>
                 <div className="mb-2 flex shrink-0 items-center justify-between text-[11px]">
                   <span className={MOCKUP_LABEL}>YOURPAGE.COM</span>
-                  <span className="flex items-center gap-1 font-mono text-[9px] font-semibold text-emerald-600">
-                    <span className="size-1.5 animate-ping rounded-full bg-emerald-500" />
+                  <span className="flex items-center gap-1 font-mono text-[9px] font-semibold text-signal">
+                    <span className="size-1.5 animate-ping rounded-full bg-signal" />
                     LIVE
                   </span>
                 </div>
@@ -202,14 +202,14 @@ export function HowItWorks() {
                     <span className="text-[10px] font-medium text-muted-foreground">Enquiries</span>
                     <div className="text-xl font-bold tracking-tight text-ink">41</div>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/10 px-2 py-0.5 text-[9.5px] font-semibold text-blue-600">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[9.5px] font-semibold text-primary">
                     New page live <TrendingUp className="size-2.5" />
                   </span>
                 </div>
 
                 <div className="relative mt-2 min-h-0 w-full flex-1">
                   {hoveredDay && hoveredValue ? (
-                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 rounded bg-blue-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-md">
+                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 rounded bg-primary px-2 py-0.5 text-[10px] font-bold text-primary-foreground shadow-md">
                       {hoveredValue}
                     </div>
                   ) : null}
@@ -245,7 +245,7 @@ export function HowItWorks() {
                       onMouseEnter={() => setHoveredDay(d.day)}
                       className={cn(
                         "cursor-pointer rounded px-1 py-0.5 transition-colors",
-                        hoveredDay === d.day ? "font-bold text-blue-600" : "hover:text-ink",
+                        hoveredDay === d.day ? "font-bold text-primary" : "hover:text-ink",
                       )}
                     >
                       {d.day}

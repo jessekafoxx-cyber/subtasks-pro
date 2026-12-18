@@ -18,12 +18,13 @@ export function Nav() {
 
   return (
     <div className="sticky top-3 z-40 px-4 sm:px-6">
-      <nav className="mx-auto flex max-w-5xl items-center gap-3 rounded-full border border-border bg-card/85 px-3 py-2 shadow-[0_10px_30px_-24px_oklch(0.19_0.005_285/0.4)] backdrop-blur-xl">
-        <a href="#top" className="shrink-0 pl-2" aria-label="Free Local Websites home">
+      <nav className="mx-auto flex max-w-6xl items-center gap-3">
+        <a href="#top" className="shrink-0 pl-1" aria-label="Free Local Websites home">
           <Logo />
         </a>
 
-        <div className="mx-auto hidden items-center gap-1 lg:flex">
+        {/* links pill — taffy style */}
+        <div className="mx-auto hidden items-center gap-0.5 rounded-full border border-border/80 bg-card/70 px-1.5 py-1.5 shadow-[0_10px_30px_-24px_oklch(0.2_0.022_265/0.45)] backdrop-blur-xl lg:flex">
           {LINKS.map((link) => (
             <a
               key={link.label}
@@ -38,16 +39,16 @@ export function Nav() {
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <a
             href="/login"
-            className="hidden rounded-full border border-border bg-card px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-secondary sm:inline-flex"
+            className="hidden rounded-full border border-border bg-card/80 px-4 py-2 text-[13px] font-medium text-ink backdrop-blur-sm transition-colors hover:bg-secondary sm:inline-flex"
           >
             Login
           </a>
           <button
             type="button"
             onClick={open}
-            className="cursor-pointer whitespace-nowrap rounded-full bg-ink px-3 py-2.5 text-[11.5px] font-semibold text-ink-foreground transition-all hover:-translate-y-px hover:opacity-90 sm:px-5 sm:text-[13px]"
+            className="cursor-pointer whitespace-nowrap rounded-full btn-dark px-3 py-2.5 text-[11.5px] font-semibold text-ink-foreground transition-all hover:-translate-y-px hover:btn-dark-hover sm:px-5 sm:text-[13px]"
           >
-            Claim Free Build
+            Claim Free Website
           </button>
           <button
             type="button"
@@ -63,7 +64,7 @@ export function Nav() {
 
       <div
         className={cn(
-          "mx-auto mt-2 max-w-5xl overflow-hidden rounded-3xl border border-border bg-card/95 backdrop-blur-xl transition-all duration-300 lg:hidden",
+          "mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-border bg-card/95 backdrop-blur-xl transition-all duration-300 lg:hidden",
           menuOpen
             ? "max-h-80 opacity-100 shadow-lg"
             : "pointer-events-none max-h-0 border-transparent opacity-0",

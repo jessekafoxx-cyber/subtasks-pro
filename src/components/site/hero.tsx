@@ -1,15 +1,14 @@
-import { ArrowRight, Check, Sparkles, Star, Users } from "lucide-react";
+import { Check, Sparkles, Star, Users } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
 import { RotatingWord } from "./rotating-word";
-import { ArrowPills, PrimaryCta } from "./ui-bits";
+import { ArrowPills, DarkCta, PrimaryCta } from "./ui-bits";
 
 const UNLIMITED_WORDS = ["Websites", "Agents", "Apps", "Pages", "Funnels", "AI Agents"];
 
 interface HeroMockup {
   id: string;
   name: string;
-  domain: string;
   trade: string;
   image: string;
 }
@@ -18,7 +17,6 @@ const HERO_MOCKUPS: HeroMockup[] = [
   {
     id: "plumbing",
     name: "Brightwell Plumbing",
-    domain: "brightwellplumbing.com",
     trade: "Plumbing & Drains",
     image:
       "https://files.leadconnectorhq.com/file/6b23d3c8924ea573a049f43a/01-plumbing-brightwell.png",
@@ -26,7 +24,6 @@ const HERO_MOCKUPS: HeroMockup[] = [
   {
     id: "medspa",
     name: "Maison Glow Med Spa",
-    domain: "maisonglow.com",
     trade: "Medspa & Aesthetics",
     image:
       "https://files.leadconnectorhq.com/file/6b23d3c8261c75039a38914d/02-med-spa-maison-glow.png",
@@ -34,7 +31,6 @@ const HERO_MOCKUPS: HeroMockup[] = [
   {
     id: "hvac",
     name: "Comfortcraft HVAC",
-    domain: "comfortcrafthvac.com",
     trade: "HVAC & Heating",
     image:
       "https://files.leadconnectorhq.com/file/6b23d3cb96391cdf194d5618/14-hvac-comfortcraft.png",
@@ -42,7 +38,6 @@ const HERO_MOCKUPS: HeroMockup[] = [
   {
     id: "bakery",
     name: "Corner Crumb Bakery",
-    domain: "cornercrumb.com",
     trade: "Bakery & Cafe",
     image:
       "https://files.leadconnectorhq.com/file/6b23d3c808b5b4cd19f5caf3/03-bakery-corner-crumb.png",
@@ -50,14 +45,12 @@ const HERO_MOCKUPS: HeroMockup[] = [
   {
     id: "dental",
     name: "Lumi Dental",
-    domain: "lumidental.com",
     trade: "Dental Clinic",
     image: "https://files.leadconnectorhq.com/file/6b23d3cd08b5b4cd19f5cbb3/23-dental-lumi.png",
   },
   {
     id: "daycare",
     name: "Little Acorn Daycare",
-    domain: "littleacorndaycare.com",
     trade: "Preschool & Daycare",
     image:
       "https://files.leadconnectorhq.com/file/6b23d3ce08b5b4cd19f5cbc7/25-daycare-little-acorn.png",
@@ -65,7 +58,6 @@ const HERO_MOCKUPS: HeroMockup[] = [
   {
     id: "detailing",
     name: "Gloss Theory Detailing",
-    domain: "glosstheory.com",
     trade: "Auto Detailing & Ceramic",
     image:
       "https://files.leadconnectorhq.com/file/6b23d3ca08b5b4cd19f5cb13/07-car-detailing-gloss-theory.png",
@@ -73,10 +65,16 @@ const HERO_MOCKUPS: HeroMockup[] = [
   {
     id: "roofing",
     name: "Summit Roofing",
-    domain: "summitroofing.com",
     trade: "Roofing Contractor",
     image: "https://files.leadconnectorhq.com/file/6b23d3c86d7ec56cae462b04/06-roofing-summit.png",
   },
+];
+
+const STATS = [
+  { value: "$0", label: "Upfront for your custom build" },
+  { value: "48–72h", label: "From brief to live preview" },
+  { value: "∞", label: "Pages, funnels and sites" },
+  { value: "$50/mo", label: "Everything after that" },
 ];
 
 function ClaudeLogo() {
@@ -112,9 +110,9 @@ function ViktorLogo() {
           y2="22"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#6D28D9" />
-          <stop offset="0.55" stopColor="#8B5CF6" />
-          <stop offset="1" stopColor="#2563EB" />
+          <stop stopColor="#2563EB" />
+          <stop offset="0.55" stopColor="#3B82F6" />
+          <stop offset="1" stopColor="#22D3EE" />
         </linearGradient>
       </defs>
       <rect width="24" height="24" rx="6" fill="#0F172A" />
@@ -129,15 +127,26 @@ export function Hero() {
 
   return (
     <section id="top" className="hero-wash relative overflow-hidden">
-      {/* Background grid overlay matching the design */}
-      <div className="hero-grid-bg pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/20 to-transparent" />
+      {/* soft drifting haze blobs */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="drift-slow absolute -left-32 -top-40 size-[560px] rounded-full bg-lavender/80 blur-[120px]" />
+        <div className="drift-slow absolute -right-24 -top-24 size-[460px] rounded-full bg-blush/80 blur-[120px] [animation-delay:-7s]" />
+        <div className="absolute left-1/3 top-1/3 size-[420px] rounded-full bg-primary/10 blur-[130px]" />
+      </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-16 lg:pb-16">
+      {/* oversized faint word behind the hero */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-[3%] flex justify-center overflow-hidden"
+      >
+        <span className="giant-word text-[clamp(5rem,15vw,14rem)]">local websites</span>
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-16 lg:pb-14">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Hero Copy + Actions + AI Tool Stack */}
+          {/* Left column */}
           <div className="text-left lg:col-span-7">
-            <div className="rise-in inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/85 px-3.5 py-1.5 shadow-[0_8px_24px_-20px_oklch(0.5_0.222_293.5/0.6)] backdrop-blur-sm">
+            <div className="rise-in inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/80 px-3.5 py-1.5 shadow-[0_8px_24px_-20px_oklch(0.55_0.2_262/0.6)] backdrop-blur-sm">
               <Sparkles className="size-3.5 text-primary" strokeWidth={2.4} />
               <span className="text-[11.5px] font-medium tracking-tight text-ink/80 sm:text-[12px]">
                 Built Specifically For Local Businesses ·{" "}
@@ -164,19 +173,11 @@ export function Hero() {
               updates whenever you need for just $50/mo.
             </p>
 
-            {/* CTAs */}
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <PrimaryCta size="lg" main="Build My Website For Free" onClick={open} />
-              <a
-                href="#pricing"
-                className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[13.5px] font-semibold text-ink-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink/90"
-              >
-                <span>See $50/mo Unlimited Plan</span>
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-              </a>
+              <DarkCta href="#pricing">See $50/mo Unlimited Plan</DarkCta>
             </div>
 
-            {/* Offer facts — bordered pills joined by arrows */}
             <ArrowPills
               className="mt-5"
               items={[
@@ -195,7 +196,6 @@ export function Hero() {
               ]}
             />
 
-            {/* Reviews / Proof line */}
             <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-border/60 pt-5 text-sm text-muted-foreground">
               <div className="flex items-center gap-1.5">
                 <div className="flex items-center text-primary">
@@ -213,7 +213,7 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Compatible With / AI Tool Stack header & tiles */}
+            {/* Compatible with */}
             <div className="mt-8">
               <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
                 <span>Compatible With</span>
@@ -224,7 +224,6 @@ export function Hero() {
               </div>
 
               <div className="mt-3.5 flex items-center gap-3">
-                {/* Claude */}
                 <div
                   title="Claude by Anthropic"
                   className="group relative inline-flex h-12 items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
@@ -236,7 +235,6 @@ export function Hero() {
                   </div>
                 </div>
 
-                {/* ChatGPT */}
                 <div
                   title="ChatGPT by OpenAI"
                   className="group relative inline-flex h-12 items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
@@ -248,7 +246,6 @@ export function Hero() {
                   </div>
                 </div>
 
-                {/* Viktor */}
                 <div
                   title="Viktor AI"
                   className="group relative inline-flex h-12 items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
@@ -263,8 +260,33 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: continuous vertical scroll of real site designs, faded at the edges */}
-          <div className="lg:col-span-5">
+          {/* Right column: vertical scroll of real site designs */}
+          <div className="relative lg:col-span-5">
+            {/* ambient glow behind the column */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-6 top-10 -z-10 h-[420px] rounded-[50%] bg-primary/18 blur-[90px]"
+            />
+
+            {/* floating tilted proof pills */}
+            <div className="pointer-events-none absolute -left-2 top-2 z-10 hidden rotate-[-6deg] lg:block">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/95 px-3 py-1.5 shadow-[0_10px_24px_-16px_oklch(0.2_0.022_265/0.5)] backdrop-blur-sm">
+                <span className="flex items-center">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="size-2.5 fill-primary text-primary" />
+                  ))}
+                </span>
+                <span className="text-[10.5px] font-semibold text-ink">5.0 from local owners</span>
+              </span>
+            </div>
+
+            <div className="pointer-events-none absolute -right-2 bottom-8 z-10 hidden rotate-[5deg] lg:block">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/95 px-3 py-1.5 shadow-[0_10px_24px_-16px_oklch(0.2_0.022_265/0.5)] backdrop-blur-sm">
+                <span className="pulse-dot size-1.5 rounded-full bg-signal" />
+                <span className="text-[10.5px] font-semibold text-ink">15 free builds left</span>
+              </span>
+            </div>
+
             <div className="hero-fade-y relative mx-auto h-[540px] w-full max-w-[440px] overflow-hidden sm:h-[620px]">
               <div className="marquee-vertical flex flex-col gap-5">
                 {[...HERO_MOCKUPS, ...HERO_MOCKUPS].map((item, idx) => (
@@ -288,6 +310,18 @@ export function Hero() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* stat band */}
+        <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-border bg-border/70 soft-card sm:mt-12 lg:grid-cols-4">
+          {STATS.map((stat) => (
+            <div key={stat.value} className="bg-card/90 px-5 py-5 text-center backdrop-blur-sm">
+              <p className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-extrabold leading-none tracking-tight text-ink">
+                {stat.value}
+              </p>
+              <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground">{stat.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

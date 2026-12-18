@@ -7,8 +7,8 @@
 /*
  * Free Local Websites — design system
  *
- * Warm-gray canvas, lavender→blush hero wash, rich purple primary,
- * signal green for prices and positive states. All values in oklch.
+ * Blue edition: cool light canvas, periwinkle→ice haze washes, royal blue
+ * primary, signal green for prices and positive states. All values in oklch.
  */
 
 @theme inline {
@@ -67,46 +67,46 @@
 :root {
   --radius: 1rem;
 
-  --background: oklch(0.962 0.003 106);
-  --foreground: oklch(0.19 0.005 285);
+  --background: oklch(0.966 0.006 250);
+  --foreground: oklch(0.2 0.022 265);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.19 0.005 285);
+  --card-foreground: oklch(0.2 0.022 265);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.19 0.005 285);
-  --primary: oklch(0.5 0.222 293.5);
+  --popover-foreground: oklch(0.2 0.022 265);
+  --primary: oklch(0.55 0.2 262);
   --primary-foreground: oklch(0.995 0 0);
-  --secondary: oklch(0.938 0.005 106);
-  --secondary-foreground: oklch(0.19 0.005 285);
-  --muted: oklch(0.945 0.004 106);
-  --muted-foreground: oklch(0.53 0.008 285);
-  --accent: oklch(0.938 0.005 106);
-  --accent-foreground: oklch(0.19 0.005 285);
+  --secondary: oklch(0.945 0.012 250);
+  --secondary-foreground: oklch(0.2 0.022 265);
+  --muted: oklch(0.95 0.01 250);
+  --muted-foreground: oklch(0.53 0.022 262);
+  --accent: oklch(0.945 0.012 250);
+  --accent-foreground: oklch(0.2 0.022 265);
   --destructive: oklch(0.58 0.21 22);
   --destructive-foreground: oklch(0.995 0 0);
-  --border: oklch(0.9 0.005 106);
-  --input: oklch(0.9 0.005 106);
-  --ring: oklch(0.5 0.222 293.5);
+  --border: oklch(0.905 0.014 252);
+  --input: oklch(0.905 0.014 252);
+  --ring: oklch(0.55 0.2 262);
 
-  --ink: oklch(0.19 0.005 285);
-  --ink-foreground: oklch(0.98 0.002 106);
-  --lavender: oklch(0.912 0.052 293);
-  --lavender-fade: oklch(0.912 0.052 293 / 0);
-  --blush: oklch(0.93 0.055 340);
-  --blush-fade: oklch(0.93 0.055 340 / 0);
-  --hero-base: oklch(0.968 0.012 295);
+  --ink: oklch(0.2 0.022 265);
+  --ink-foreground: oklch(0.985 0.004 250);
+  --lavender: oklch(0.925 0.05 268);
+  --lavender-fade: oklch(0.925 0.05 268 / 0);
+  --blush: oklch(0.94 0.042 218);
+  --blush-fade: oklch(0.94 0.042 218 / 0);
+  --hero-base: oklch(0.972 0.014 252);
   --signal: oklch(0.723 0.192 149.6);
   --signal-soft: oklch(0.955 0.045 155);
   --alert: oklch(0.58 0.21 22);
   --alert-soft: oklch(0.96 0.025 22);
-  --surface: oklch(0.962 0.003 106);
-  --surface-2: oklch(0.985 0.002 106);
+  --surface: oklch(0.966 0.006 250);
+  --surface-2: oklch(0.985 0.005 250);
 
-  --tint-lavender: oklch(0.93 0.04 293);
-  --tint-mint: oklch(0.93 0.05 160);
-  --tint-sand: oklch(0.94 0.05 85);
-  --tint-sky: oklch(0.93 0.045 235);
-  --tint-rose: oklch(0.94 0.04 15);
-  --tint-slate: oklch(0.92 0.015 250);
+  --tint-lavender: oklch(0.935 0.045 272);
+  --tint-mint: oklch(0.935 0.05 195);
+  --tint-sand: oklch(0.945 0.045 85);
+  --tint-sky: oklch(0.935 0.045 235);
+  --tint-rose: oklch(0.945 0.035 15);
+  --tint-slate: oklch(0.925 0.022 250);
 }
 
 @layer base {
@@ -128,7 +128,7 @@
   }
 
   ::selection {
-    background-color: oklch(0.5 0.222 293.5 / 0.18);
+    background-color: oklch(0.55 0.2 262 / 0.18);
   }
 }
 
@@ -136,33 +136,92 @@
 
 @utility hero-wash {
   background-image:
-    radial-gradient(78% 68% at 16% -4%, var(--lavender) 0%, var(--lavender-fade) 62%),
-    radial-gradient(72% 62% at 84% 2%, var(--blush) 0%, var(--blush-fade) 58%),
-    linear-gradient(180deg, var(--hero-base) 0%, var(--background) 88%);
+    radial-gradient(72% 62% at 14% -6%, var(--lavender) 0%, var(--lavender-fade) 64%),
+    radial-gradient(66% 58% at 86% 0%, var(--blush) 0%, var(--blush-fade) 60%),
+    radial-gradient(90% 70% at 50% 30%, oklch(0.98 0.012 255) 0%, transparent 72%),
+    linear-gradient(180deg, var(--hero-base) 0%, var(--background) 92%);
+}
+
+/* soft multi-blob wash for mid-page bands */
+@utility haze-field {
+  background-image:
+    radial-gradient(46% 42% at 6% 4%, var(--lavender) 0%, transparent 72%),
+    radial-gradient(42% 38% at 94% 10%, var(--blush) 0%, transparent 70%),
+    linear-gradient(180deg, var(--background) 0%, var(--surface-2) 100%);
+}
+
+/* gradient panel that holds bento illustrations */
+@utility panel-blue {
+  background-image:
+    radial-gradient(120% 92% at 10% -6%, var(--tint-lavender) 0%, transparent 62%),
+    radial-gradient(104% 84% at 94% 4%, var(--tint-sky) 0%, transparent 58%),
+    linear-gradient(180deg, var(--surface-2) 0%, var(--card) 100%);
+}
+
+@utility panel-mist {
+  background-image:
+    radial-gradient(110% 90% at 88% 0%, var(--tint-mint) 0%, transparent 62%),
+    linear-gradient(180deg, var(--card) 0%, var(--surface-2) 100%);
 }
 
 @utility soft-card {
   box-shadow:
-    0 1px 2px oklch(0.19 0.005 285 / 0.04),
-    0 18px 40px -28px oklch(0.19 0.005 285 / 0.22);
+    0 1px 2px oklch(0.2 0.022 265 / 0.04),
+    0 18px 40px -28px oklch(0.2 0.022 265 / 0.22);
 }
 
 @utility soft-card-lg {
   box-shadow:
-    0 1px 2px oklch(0.19 0.005 285 / 0.05),
-    0 30px 60px -36px oklch(0.19 0.005 285 / 0.28);
+    0 1px 2px oklch(0.2 0.022 265 / 0.05),
+    0 30px 60px -36px oklch(0.2 0.022 265 / 0.28);
 }
 
 @utility cta-glow {
   box-shadow:
-    0 20px 44px -18px oklch(0.5 0.222 293.5 / 0.6),
-    0 6px 16px -8px oklch(0.5 0.222 293.5 / 0.42);
+    0 20px 44px -18px oklch(0.55 0.2 262 / 0.6),
+    0 6px 16px -8px oklch(0.55 0.2 262 / 0.42);
 }
 
 @utility cta-glow-hover {
   box-shadow:
-    0 26px 56px -18px oklch(0.5 0.222 293.5 / 0.7),
-    0 8px 20px -8px oklch(0.5 0.222 293.5 / 0.5);
+    0 26px 56px -18px oklch(0.55 0.2 262 / 0.7),
+    0 8px 20px -8px oklch(0.55 0.2 262 / 0.5);
+}
+
+/* royal blue gradient primary button with a soft inner highlight */
+@utility cta-blue {
+  background-image: linear-gradient(180deg, oklch(0.64 0.185 262) 0%, oklch(0.51 0.205 265) 100%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.24),
+    inset 0 -1px 0 oklch(0 0 0 / 0.12),
+    0 20px 44px -18px oklch(0.55 0.2 262 / 0.62),
+    0 6px 16px -8px oklch(0.55 0.2 262 / 0.42);
+}
+
+@utility cta-blue-hover {
+  background-image: linear-gradient(180deg, oklch(0.67 0.185 262) 0%, oklch(0.54 0.205 265) 100%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.28),
+    inset 0 -1px 0 oklch(0 0 0 / 0.12),
+    0 26px 56px -18px oklch(0.55 0.2 262 / 0.72),
+    0 8px 20px -8px oklch(0.55 0.2 262 / 0.5);
+}
+
+/* dark gradient pill (secondary CTA / nav) */
+@utility btn-dark {
+  background-image: linear-gradient(180deg, oklch(0.35 0.03 265) 0%, oklch(0.21 0.024 265) 100%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.16),
+    inset 0 -1px 0 oklch(0 0 0 / 0.4),
+    0 10px 18px -8px oklch(0.2 0.022 265 / 0.35);
+}
+
+@utility btn-dark-hover {
+  background-image: linear-gradient(180deg, oklch(0.39 0.03 265) 0%, oklch(0.24 0.024 265) 100%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.2),
+    inset 0 -1px 0 oklch(0 0 0 / 0.4),
+    0 16px 26px -10px oklch(0.2 0.022 265 / 0.42);
 }
 
 @utility fade-x {
@@ -199,6 +258,18 @@
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 0.95;
+}
+
+/* oversized faint word behind a hero / footer, taffy style */
+@utility giant-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.78;
+  color: oklch(0.2 0.022 265 / 0.055);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
 }
 
 @keyframes marquee-x {
@@ -257,14 +328,30 @@
 
 @utility hero-grid-bg {
   background-image:
-    linear-gradient(to right, oklch(0.19 0.005 285 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.19 0.005 285 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, oklch(0.2 0.022 265 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.2 0.022 265 / 0.045) 1px, transparent 1px);
   background-size: 36px 36px;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.07);
+  }
+}
+
+@utility drift-slow {
+  animation: drift 20s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
-  .marquee-vertical {
+  .marquee-vertical,
+  .drift-slow {
     animation: none;
   }
 }
@@ -277,7 +364,7 @@
     inset: 0;
     pointer-events: none;
     opacity: 0.35;
-    background-image: radial-gradient(oklch(0.19 0.005 285 / 0.06) 0.5px, transparent 0.5px);
+    background-image: radial-gradient(oklch(0.2 0.022 265 / 0.06) 0.5px, transparent 0.5px);
     background-size: 4px 4px;
   }
 }
@@ -311,6 +398,26 @@
 
 @utility rise-in {
   animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- scroll-linked reveal (bento cards) ---------- */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* uses the separate `translate` property so hover transforms still work */
+@utility reveal-up {
+  animation: reveal-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 6% cover 26%;
 }
 
 /* ---------- bento proof grid motion ---------- */
@@ -350,7 +457,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .float-soft,
-  .pop-once {
+  .pop-once,
+  .reveal-up {
     animation: none;
   }
 }

@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { ArrowRight, ChevronsRight } from "lucide-react";
 
+import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
 
 /* ---------------- primary pill CTA ---------------- */
@@ -25,7 +26,7 @@ export function PrimaryCta({
       type={type}
       onClick={onClick}
       className={cn(
-        "group inline-flex cursor-pointer items-center gap-4 rounded-full bg-primary text-left text-primary-foreground cta-glow transition-all duration-300 hover:-translate-y-0.5 hover:cta-glow-hover active:translate-y-0",
+        "group inline-flex cursor-pointer items-center gap-4 rounded-full text-left text-primary-foreground cta-blue transition-all duration-300 hover:-translate-y-0.5 hover:cta-blue-hover active:translate-y-0",
         size === "lg" ? "py-2.5 pl-7 pr-2.5" : "py-2 pl-6 pr-2",
         className,
       )}
@@ -40,17 +41,52 @@ export function PrimaryCta({
           {main}
         </span>
         {sub ? (
-          <span className="mt-0.5 text-[11px] leading-tight text-primary-foreground/70">{sub}</span>
+          <span className="mt-0.5 text-[11px] leading-tight text-primary-foreground/75">{sub}</span>
         ) : null}
       </span>
       <span
         className={cn(
-          "grid shrink-0 place-items-center rounded-full bg-card text-ink transition-transform duration-300 group-hover:translate-x-0.5",
+          "grid shrink-0 place-items-center rounded-full bg-card text-primary transition-transform duration-300 group-hover:translate-x-0.5",
           size === "lg" ? "size-11" : "size-9",
         )}
       >
         <ArrowRight className={size === "lg" ? "size-4" : "size-3.5"} strokeWidth={2.5} />
       </span>
+    </button>
+  );
+}
+
+/* ---------------- dark secondary pill ---------------- */
+
+export function DarkCta({
+  children,
+  href,
+  onClick,
+  className,
+}: {
+  children: ReactNode;
+  href?: string;
+  onClick?: () => void;
+  className?: string;
+}) {
+  const cls = cn(
+    "group inline-flex cursor-pointer items-center gap-2.5 rounded-full btn-dark px-6 py-3.5 text-[13.5px] font-semibold text-ink-foreground transition-all duration-300 hover:-translate-y-0.5 hover:btn-dark-hover",
+    className,
+  );
+
+  if (href) {
+    return (
+      <a href={href} className={cls}>
+        {children}
+        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+      </a>
+    );
+  }
+
+  return (
+    <button type="button" onClick={onClick} className={cls}>
+      {children}
+      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
     </button>
   );
 }
@@ -136,6 +172,34 @@ export function SectionHeading({
     >
       {children}
     </h2>
+  );
+}
+
+/* ---------------- scroll reveal ---------------- */
+
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  const { ref, inView } = useInView<HTMLDivElement>(0.15);
+
+  return (
+    <div
+      ref={ref}
+      className={cn("transition-all duration-700 ease-out will-change-transform", className)}
+      style={{
+        opacity: inView ? 1 : 0,
+        transform: inView ? "translateY(0)" : "translateY(18px)",
+        transitionDelay: `${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
   );
 }
 
