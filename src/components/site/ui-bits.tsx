@@ -151,7 +151,7 @@ export function ArrowPills({
         <Fragment key={`${item.k ?? ""}-${item.t}`}>
           {i > 0 ? (
             <ChevronsRight
-              className="size-3.5 shrink-0 text-muted-foreground/50"
+              className="hidden size-3.5 shrink-0 text-muted-foreground/50 sm:block"
               strokeWidth={2.5}
             />
           ) : null}

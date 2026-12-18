@@ -489,7 +489,7 @@
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.78;
-  color: oklch(0.2 0.022 265 / 0.055);
+  color: oklch(0.2 0.022 265 / 0.032);
   white-space: nowrap;
   user-select: none;
   pointer-events: none;

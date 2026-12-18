@@ -47,7 +47,8 @@ export function ValueSection() {
     <section id="value" className="scroll-mt-24 mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
       <div className="flex flex-col items-center text-center">
         <SectionHeading className="max-w-3xl">
-          Built to bring in <span className="serif-accent text-primary">local customers,</span> not
+          Built to bring in{" "}
+          <span className="serif-accent whitespace-nowrap text-primary">local customers,</span> not
           just to look pretty.
         </SectionHeading>
         <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground text-pretty sm:text-[16px]">

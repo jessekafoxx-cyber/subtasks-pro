@@ -134,42 +134,43 @@ export function Hero() {
         <div className="absolute left-1/3 top-1/3 size-[420px] rounded-full bg-primary/10 blur-[130px]" />
       </div>
 
-      {/* oversized faint word behind the hero */}
+      {/* soft top rule so the hero type sits on its own plane */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-6 hidden justify-center overflow-hidden opacity-70 lg:flex"
-      >
-        <span className="giant-word text-[clamp(4rem,10.5vw,9.5rem)]">local websites</span>
-      </div>
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-border/70 to-transparent"
+      />
 
       <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-16 lg:pb-14">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column */}
           <div className="text-left lg:col-span-7">
-            <div className="rise-in inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/80 px-3.5 py-1.5 shadow-[0_8px_24px_-20px_oklch(0.55_0.2_262/0.6)] backdrop-blur-sm">
+            <div className="rise-in inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/80 px-3 py-1.5 shadow-[0_8px_24px_-20px_oklch(0.55_0.2_262/0.6)] backdrop-blur-sm">
               <Sparkles className="size-3.5 text-primary" strokeWidth={2.4} />
-              <span className="text-[11.5px] font-medium tracking-tight text-ink/80 sm:text-[12px]">
-                Built Specifically For Local Businesses ·{" "}
-                <span className="font-semibold text-primary">$50/mo</span> unlimited pages
+              <span className="text-[11px] font-medium tracking-tight text-ink/70 sm:text-[11.5px]">
+                Built for local businesses
+              </span>
+              <span className="h-3 w-px bg-border" />
+              <span className="text-[11px] font-semibold tracking-tight text-primary sm:text-[11.5px]">
+                $50/mo unlimited pages
               </span>
             </div>
 
-            <h1 className="display-tight mt-6 text-[clamp(2.1rem,4.1vw,3.75rem)] text-ink">
+            <h1 className="display-tight mt-6 text-[clamp(2.3rem,4.5vw,4rem)] text-balance text-ink">
+              <span className="block">We'll build your website</span>
               <span className="block">
-                We'll build your website{" "}
-                <span className="serif-accent whitespace-nowrap text-primary">for free.</span>
-              </span>
-              <span className="mt-2.5 block whitespace-nowrap text-[clamp(1.4rem,3.35vw,3rem)] leading-[1.06]">
-                <span className="text-signal">$50/mo</span>{" "}
-                <span className="text-ink/55">for unlimited</span>{" "}
-                <RotatingWord words={UNLIMITED_WORDS} stable wordClassName="text-gradient-blue" />
+                <span className="serif-accent text-primary">for free.</span>
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground text-pretty sm:text-[16.5px]">
-              Get your custom, conversion-ready website designed, built, and live in 48–72 hours at
-              $0 initial cost. Keep it running, secure, and launch unlimited additional pages or
-              updates whenever you need for just $50/mo.
+            <p className="mt-4 flex flex-wrap items-baseline gap-x-2 font-display text-[clamp(1.05rem,1.85vw,1.5rem)] font-semibold leading-none tracking-[-0.025em] text-ink/55">
+              <span className="text-signal">$50/mo</span>
+              <span>for unlimited</span>
+              <RotatingWord words={UNLIMITED_WORDS} stable wordClassName="text-primary" />
+            </p>
+
+            <p className="mt-5 max-w-[46ch] text-[14.5px] leading-relaxed text-muted-foreground text-pretty sm:text-[15.5px]">
+              Your custom, conversion-ready website is designed, built and live in 48–72 hours at $0
+              upfront. After that, every page your business needs is one sentence away.
             </p>
 
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">

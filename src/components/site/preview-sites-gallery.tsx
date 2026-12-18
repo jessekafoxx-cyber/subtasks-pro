@@ -416,7 +416,9 @@ export function PreviewSitesGallery() {
           <h2 className="display-tight mt-3 text-[clamp(2.1rem,4.6vw,3.6rem)] text-ink">
             Pick a Website.
             <br className="hidden sm:inline" />{" "}
-            <span className="serif-accent text-primary">Make It Yours With AI.</span>
+            <span className="serif-accent whitespace-nowrap text-primary">
+              Make It Yours With AI.
+            </span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-[14.5px] leading-relaxed text-muted-foreground sm:text-[16px]">

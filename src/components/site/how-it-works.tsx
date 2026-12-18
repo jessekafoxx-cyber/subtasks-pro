@@ -3,7 +3,7 @@ import { Sparkles, TrendingUp } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useBuildForm } from "./build-form";
-import { GiantWord, PrimaryCta, SectionIntro } from "./ui-bits";
+import { PrimaryCta, SectionIntro } from "./ui-bits";
 import {
   ASSETS,
   BoltIcon,
@@ -43,15 +43,15 @@ export function HowItWorks() {
       id="how-it-works"
       className="band-wash relative scroll-mt-24 overflow-hidden border-y border-border"
     >
-      <GiantWord className="-top-3">three steps</GiantWord>
-
       <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
         <SectionIntro
           eyebrow="How it works"
           className="mb-10"
           sub="Most builds go from brief to live preview in 48–72 hours."
         >
-          Three steps. <span className="serif-accent text-primary">No invoices</span> in between.
+          Three steps.{" "}
+          <span className="serif-accent whitespace-nowrap text-primary">No invoices</span> in
+          between.
         </SectionIntro>
 
         <div className="grid gap-6 md:grid-cols-3">

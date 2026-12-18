@@ -112,8 +112,9 @@ export function Pricing() {
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Simple · Transparent · Unbeatable</Eyebrow>
           <SectionHeading className="mt-3">
-            How The <span className="serif-accent text-primary">Free Local Website</span> Offer
-            Works
+            How The{" "}
+            <span className="serif-accent whitespace-nowrap text-primary">Free Local Website</span>{" "}
+            Offer Works
           </SectionHeading>
           <p className="mt-4 text-[14.5px] leading-relaxed text-muted-foreground">
             We removed every barrier to getting a world-class web presence for your local business.

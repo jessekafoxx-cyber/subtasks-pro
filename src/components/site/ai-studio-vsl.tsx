@@ -49,7 +49,7 @@ export function AiStudioVslSection() {
 
         <SectionHeading className="mt-4 text-[clamp(1.9rem,4vw,3rem)]">
           Want to see what you get when you keep access to{" "}
-          <span className="serif-accent text-primary">AI Studio?</span>
+          <span className="serif-accent whitespace-nowrap text-primary">AI Studio?</span>
         </SectionHeading>
 
         <p className="mx-auto mt-4 max-w-2xl text-[14.5px] leading-relaxed text-muted-foreground sm:text-[16px]">
