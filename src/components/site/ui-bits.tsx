@@ -74,20 +74,26 @@ export function DarkCta({
   onClick,
   className,
   size = "md",
+  variant = "dark",
 }: {
   children: ReactNode;
   href?: string;
   onClick?: () => void;
   className?: string;
   size?: "md" | "lg";
+  variant?: "dark" | "glass";
 }) {
+  const glass = variant === "glass";
+
   const cls = cn(
-    "group inline-flex cursor-pointer rounded-full cta-ring-quiet transition-transform duration-300 hover:-translate-y-0.5",
+    "group inline-flex cursor-pointer rounded-full transition-transform duration-300 hover:-translate-y-0.5",
+    glass ? "cta-glass" : "cta-ring-quiet",
     className,
   );
 
   const inner = cn(
-    "flex w-full items-center justify-center gap-2 rounded-full cta-surface font-semibold tracking-[-0.01em] text-ink-foreground",
+    "flex w-full items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em]",
+    glass ? "cta-glass-surface text-ink" : "cta-surface text-ink-foreground",
     size === "lg" ? "h-[46px] px-5 text-[13px]" : "h-[38px] px-4 text-[12.5px]",
   );
 

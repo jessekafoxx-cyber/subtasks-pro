@@ -179,7 +179,7 @@ export function Hero() {
                 onClick={open}
                 className="w-full justify-between sm:w-auto sm:justify-start"
               />
-              <DarkCta size="lg" href="#pricing" className="w-full sm:w-auto">
+              <DarkCta size="lg" href="#pricing" variant="glass" className="w-full sm:w-auto">
                 See $50/mo Unlimited Plan
               </DarkCta>
             </div>
