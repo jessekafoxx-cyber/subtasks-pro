@@ -1,4 +1,4 @@
-import { Check, Sparkles, Star, Users } from "lucide-react";
+import { Check, Star, Users } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
 import { RotatingWord } from "./rotating-word";
@@ -139,34 +139,34 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-border/70 to-transparent"
       />
-
-      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-16 lg:pb-14">
+      <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-20 lg:pb-16">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column */}
           <div className="text-left lg:col-span-7">
-            <div className="rise-in inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/80 px-3 py-1.5 shadow-[0_8px_24px_-20px_oklch(0.55_0.2_262/0.6)] backdrop-blur-sm">
-              <Sparkles className="size-3.5 text-primary" strokeWidth={2.4} />
-              <span className="text-[11px] font-medium tracking-tight text-ink/70 sm:text-[11.5px]">
-                Built for local businesses
-              </span>
+            <div className="rise-in inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-3 py-1.5 shadow-[0_8px_24px_-20px_oklch(0.55_0.2_262/0.6)] backdrop-blur-sm">
+              <span className="pulse-dot size-1.5 rounded-full bg-signal" />
+              <span className="mono-label text-[9.5px] text-ink/70">Free custom website</span>
               <span className="h-3 w-px bg-border" />
-              <span className="text-[11px] font-semibold tracking-tight text-primary sm:text-[11.5px]">
-                $50/mo unlimited pages
-              </span>
+              <span className="mono-label text-[9.5px] text-primary">$50/mo unlimited</span>
             </div>
 
-            <h1 className="display-tight mt-6 text-[clamp(2.3rem,4.5vw,4rem)] text-balance text-ink">
-              <span className="block">We'll build your website</span>
+            <h1 className="display-tight mt-6 text-[clamp(2.7rem,5.4vw,4.7rem)] text-ink">
               <span className="block">
+                We'll build your website{" "}
                 <span className="serif-accent text-primary">for free.</span>
               </span>
+              <span className="mt-4 flex flex-col gap-1.5">
+                <span className="font-display text-[0.34em] font-semibold tracking-[-0.02em] text-ink/45">
+                  $50/mo for unlimited
+                </span>
+                <RotatingWord
+                  words={UNLIMITED_WORDS}
+                  stable
+                  className="self-start font-display text-[0.8em] font-extrabold tracking-[-0.045em]"
+                  wordClassName="serif-accent text-gradient-blue"
+                />
+              </span>
             </h1>
-
-            <p className="mt-4 flex flex-wrap items-baseline gap-x-2 font-display text-[clamp(1.05rem,1.85vw,1.5rem)] font-semibold leading-none tracking-[-0.025em] text-ink/55">
-              <span className="text-signal">$50/mo</span>
-              <span>for unlimited</span>
-              <RotatingWord words={UNLIMITED_WORDS} stable wordClassName="text-primary" />
-            </p>
 
             <p className="mt-5 max-w-[46ch] text-[14.5px] leading-relaxed text-muted-foreground text-pretty sm:text-[15.5px]">
               Your custom, conversion-ready website is designed, built and live in 48–72 hours at $0

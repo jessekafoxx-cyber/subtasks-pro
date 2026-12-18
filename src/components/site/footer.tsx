@@ -13,7 +13,8 @@ const LINKS = [
 
 export function Footer() {
   return (
-    <footer className="band-wash relative overflow-hidden border-t border-border">
+    <footer className="relative overflow-hidden">
+      <div aria-hidden className="mx-auto h-px w-full max-w-[1180px] bg-border/70" />
       <GiantWord className="-top-6">freelocal</GiantWord>
 
       <div className="relative mx-auto max-w-6xl px-5 py-12 sm:px-8">

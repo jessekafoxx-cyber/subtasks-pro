@@ -499,7 +499,7 @@ export function FayettevilleProof() {
   return (
     <section
       id="fayetteville"
-      className="band-wash relative scroll-mt-24 overflow-hidden border-t border-border px-5 py-16 sm:px-8 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden px-5 pb-16 sm:px-8 sm:pb-24"
     >
       <GiantWord className="-top-2">local proof</GiantWord>
 

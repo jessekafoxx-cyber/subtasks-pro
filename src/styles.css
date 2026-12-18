@@ -186,6 +186,11 @@
 
 @utility taffy-card {
   background-image:
+    radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, -12%),
+      oklch(0.55 0.2 262 / 0.1) 0%,
+      transparent 70%
+    ),
     radial-gradient(120% 90% at 6% -10%, oklch(0.945 0.035 272 / 0.5) 0%, transparent 58%),
     radial-gradient(104% 80% at 96% 0%, oklch(0.95 0.03 218 / 0.45) 0%, transparent 56%),
     linear-gradient(180deg, var(--card) 0%, var(--surface-2) 100%);
@@ -361,6 +366,11 @@
 
 @utility price-card {
   background-image:
+    radial-gradient(
+      300px circle at var(--mx, 50%) var(--my, -12%),
+      oklch(0.55 0.2 262 / 0.1) 0%,
+      transparent 70%
+    ),
     radial-gradient(120% 88% at 6% -12%, var(--tint-lavender) 0%, transparent 58%),
     radial-gradient(104% 78% at 96% 0%, var(--tint-sky) 0%, transparent 54%),
     linear-gradient(180deg, var(--card) 0%, var(--surface-2) 100%);
@@ -389,6 +399,11 @@
       oklch(1 0 0 / 0.74) 0%,
       oklch(0.965 0.028 252 / 0.6) 42%,
       oklch(0.9 0.055 268 / 0.62) 100%
+    ),
+    radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, -12%),
+      oklch(0.55 0.2 262 / 0.12) 0%,
+      transparent 70%
     ),
     radial-gradient(120% 90% at 8% -10%, oklch(0.93 0.06 268 / 0.55) 0%, transparent 58%),
     radial-gradient(100% 78% at 96% 4%, oklch(0.93 0.05 215 / 0.5) 0%, transparent 56%);

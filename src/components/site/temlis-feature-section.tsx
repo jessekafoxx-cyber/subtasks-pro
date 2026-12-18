@@ -178,7 +178,7 @@ export function TemlisFeatureSection() {
   return (
     <section
       id="built-to-convert"
-      className="relative scroll-mt-36 overflow-hidden px-5 pt-24 pb-16 sm:px-8 sm:pt-32 sm:pb-24"
+      className="relative scroll-mt-36 overflow-hidden px-5 pb-16 sm:px-8 sm:pb-24"
     >
       <GiantWord className="-top-2">convert</GiantWord>
 

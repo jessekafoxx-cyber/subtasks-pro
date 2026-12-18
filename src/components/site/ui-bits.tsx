@@ -176,6 +176,52 @@ export function StepPills({ className }: { className?: string }) {
   return <ArrowPills items={STEPS} align="center" className={className} />;
 }
 
+/* ---------------- page structure: rails + section rules ---------------- */
+
+/**
+ * Hairline rails that frame the content column for the whole page, the way
+ * undertone draws its rectangles. Purely decorative, sits behind every section.
+ */
+export function PageRails({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden
+      className={cn("pointer-events-none absolute inset-0 flex justify-center", className)}
+    >
+      <div className="h-full w-full max-w-[1180px] border-x border-border/60" />
+    </div>
+  );
+}
+
+/**
+ * A hairline divider with a small centered mono chip. Replaces the hard
+ * background cuts between sections so the page reads as one continuous canvas.
+ */
+export function SectionRule({ label, className }: { label?: string; className?: string }) {
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        "relative mx-auto w-full max-w-[1180px] pt-10 pb-8 sm:pt-14 sm:pb-10",
+        className,
+      )}
+    >
+      <div className="relative h-px w-full bg-border/70">
+        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+          {label ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-[3px] shadow-2xs">
+              <span className="size-1 rounded-full bg-primary/70" />
+              <span className="mono-label text-[9px] text-muted-foreground">{label}</span>
+            </span>
+          ) : (
+            <span className="block size-1.5 rounded-full border border-border bg-card" />
+          )}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 /* ---------------- section bits ---------------- */
 
 export function MonoLabel({ children, className }: { children: ReactNode; className?: string }) {

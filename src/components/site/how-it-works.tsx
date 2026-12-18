@@ -39,11 +39,8 @@ export function HowItWorks() {
   const hoveredValue = CHART_DAYS.find((d) => d.day === hoveredDay)?.value;
 
   return (
-    <section
-      id="how-it-works"
-      className="band-wash relative scroll-mt-24 overflow-hidden border-y border-border"
-    >
-      <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
+    <section id="how-it-works" className="relative scroll-mt-24 overflow-hidden">
+      <div className="relative mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
         <SectionIntro
           eyebrow="How it works"
           className="mb-10"

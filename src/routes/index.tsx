@@ -17,6 +17,8 @@ import { Pricing } from "@/components/site/pricing";
 import { SavingsCalculator } from "@/components/site/savings-calculator";
 import { TemlisFeatureSection } from "@/components/site/temlis-feature-section";
 import { TopBar } from "@/components/site/top-bar";
+import { PageRails, SectionRule } from "@/components/site/ui-bits";
+import { useCardSpotlight } from "@/hooks/use-card-spotlight";
 
 const TITLE = "Free Local Websites — We'll build your website for free";
 const DESCRIPTION =
@@ -37,50 +39,55 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  useCardSpotlight();
+
   return (
     <BuildFormProvider>
       <div className="min-h-screen bg-background">
         <TopBar />
         <Nav />
-        <main>
+        <main className="relative isolate overflow-hidden">
+          {/* One continuous canvas: soft washes that fade out instead of cutting */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+            <div className="absolute left-1/2 top-[14%] h-[760px] w-[1240px] -translate-x-1/2 rounded-full bg-lavender/45 blur-[150px]" />
+            <div className="absolute left-1/2 top-[44%] h-[820px] w-[1160px] -translate-x-1/2 rounded-full bg-blush/40 blur-[160px]" />
+            <div className="absolute left-1/2 top-[74%] h-[760px] w-[1240px] -translate-x-1/2 rounded-full bg-lavender/40 blur-[160px]" />
+          </div>
+
+          <PageRails />
+
           {/* 1. Hero */}
           <Hero />
 
-          {/* 2. How it works after hero */}
+          <SectionRule />
           <HowItWorks />
 
-          {/* 3. A site built to convert section */}
+          <SectionRule />
           <TemlisFeatureSection />
 
-          {/* 4. Built to bring in local customers section — hidden for now */}
-          {/* <ValueSection /> */}
-
-          {/* 4b. Fayetteville local proof bento grid */}
+          <SectionRule />
           <FayettevilleProof />
 
-          {/* 5. Pricing Table (2 boxes: $0 custom build + $50/mo unlimited) */}
+          <SectionRule />
           <Pricing />
 
-          {/* Savings calculator & comparison */}
+          <SectionRule />
           <SavingsCalculator />
           <Comparison />
 
-          {/* 6. Site Gallery beneath Pricing (like reference image: Preview sites you can have built for free) */}
+          <SectionRule />
           <PreviewSitesGallery />
-
-          {/* Perfect for you */}
           <PerfectFor />
 
-          {/* 7. New AI Studio VSL Walkthrough Section */}
+          <SectionRule />
           <AiStudioVslSection />
 
-          {/* 8. Still on the fence section below the new VSL section */}
+          <SectionRule />
           <Outcomes />
 
-          {/* 9. FAQ beneath still on the fence */}
+          <SectionRule />
           <Faq />
 
-          {/* 10. Final urgency callout */}
           <LastChance />
         </main>
         <Footer />

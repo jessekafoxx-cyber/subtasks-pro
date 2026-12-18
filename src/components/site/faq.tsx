@@ -55,10 +55,7 @@ const FAQS = [
 
 export function Faq() {
   return (
-    <section
-      id="faq"
-      className="band-wash-soft relative scroll-mt-24 overflow-hidden border-t border-border px-5 py-16 sm:px-8 sm:py-24"
-    >
+    <section id="faq" className="relative scroll-mt-24 overflow-hidden px-5 pb-16 sm:px-8 sm:pb-24">
       <GiantWord className="-top-2">answers</GiantWord>
 
       <div className="relative mx-auto max-w-3xl">

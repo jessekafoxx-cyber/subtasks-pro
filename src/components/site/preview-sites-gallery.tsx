@@ -402,10 +402,7 @@ export function PreviewSitesGallery() {
   const canCollapse = filteredTemplates.length > PAGE_SIZE && visibleCount > PAGE_SIZE;
 
   return (
-    <section
-      id="gallery"
-      className="band-wash-soft relative scroll-mt-24 overflow-hidden border-b border-border py-16 sm:py-24"
-    >
+    <section id="gallery" className="relative scroll-mt-24 overflow-hidden pb-16 sm:pb-24">
       <GiantWord className="-top-2">templates</GiantWord>
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
