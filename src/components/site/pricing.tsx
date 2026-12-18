@@ -365,6 +365,30 @@ export function Pricing() {
               </div>
             </div>
 
+            {/* Bonus: complimentary customization call for new subscribers */}
+            <div className="mt-5 rounded-2xl border border-primary/25 bg-primary/5 p-3.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
+                <Gift className="size-3" strokeWidth={2.6} />
+                Bonus for new subscribers
+              </span>
+              <p className="mt-2 text-[12px] font-semibold leading-snug text-ink">
+                A complimentary customization call, on us
+              </p>
+              <ul className="mt-2 space-y-1.5">
+                {BONUS_ITEMS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-[11.5px] leading-snug text-muted-foreground"
+                  >
+                    <span className="mt-0.5 grid size-3.5 shrink-0 place-items-center rounded-full bg-signal-soft text-signal">
+                      <Check className="size-2" strokeWidth={3.5} />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {/* Price block & CTA */}
             <div className="mt-auto pt-6">
               <div className="glass-chip mb-4 flex items-baseline justify-between rounded-2xl border border-border/60 px-4 py-3">
@@ -399,43 +423,24 @@ export function Pricing() {
           </div>
         </div>
 
-        {/* Bonus: complimentary customization call for new subscribers */}
+        {/* Upgrade upsell strip */}
         <div className="mx-auto mt-6 max-w-4xl">
-          <div className="price-card relative overflow-hidden rounded-[24px] border border-primary/25 p-6 sm:p-7">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-16 -top-20 size-52 rounded-full bg-primary/12 blur-3xl"
-            />
-            <div className="relative grid gap-5 sm:grid-cols-[1.15fr_1fr] sm:items-center">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                  <Gift className="size-3" strokeWidth={2.6} />
-                  Bonus for new subscribers
-                </span>
-                <h3 className="mt-3 font-display text-[20px] font-extrabold leading-snug tracking-tight text-ink sm:text-[22px]">
-                  A complimentary customization call, on us
-                </h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-                  Subscribe now and book a 1:1 call with the designer who built your site. Tell us
-                  what you want changed and we make the edits live with you on the call. No charge,
-                  no upsell.
-                </p>
-              </div>
-              <ul className="inner-panel space-y-2.5 rounded-2xl border border-border/80 p-4">
-                {BONUS_ITEMS.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-[12px] leading-snug text-ink"
-                  >
-                    <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-signal-soft text-signal">
-                      <Check className="size-2.5" strokeWidth={3} />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <a
+            href="/upgrade"
+            className="group flex items-center justify-between gap-4 rounded-[20px] border border-border bg-card px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/15 soft-card"
+          >
+            <span>
+              <span className="block text-[13px] font-semibold text-ink">
+                Want every lead followed up automatically?
+              </span>
+              <span className="mt-0.5 block text-[12px] text-muted-foreground">
+                Upgrade to CRM + Email + SMS + Automations for $97/mo →
+              </span>
+            </span>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-surface-2 text-ink transition-transform group-hover:translate-x-0.5">
+              <ArrowRight className="size-3.5" />
+            </span>
+          </a>
         </div>
       </div>
     </section>
