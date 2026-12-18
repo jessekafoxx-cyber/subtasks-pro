@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Check, X } from "lucide-react";
 
 import { Slider } from "@/components/ui/slider";
-import { SectionHeading } from "./ui-bits";
+import { Eyebrow, SectionHeading } from "./ui-bits";
 
 const money = (value: number) =>
   new Intl.NumberFormat("en-US", {
@@ -35,10 +35,10 @@ export function SavingsCalculator() {
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
-      <div className="overflow-hidden rounded-[26px] border border-border bg-card soft-card-lg">
+      <div className="overflow-hidden rounded-[26px] border border-border taffy-card soft-card-lg">
         <div className="grid gap-0 lg:grid-cols-[1fr_1.05fr]">
           <div className="border-b border-border p-6 sm:p-8 lg:border-b-0 lg:border-r">
-            <span className="mono-label text-[10px] text-primary">The math</span>
+            <Eyebrow>The math</Eyebrow>
             <SectionHeading className="mt-3 text-[clamp(1.7rem,3.2vw,2.4rem)]">
               See what you'd pay anywhere else
             </SectionHeading>

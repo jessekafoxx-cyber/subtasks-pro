@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 
-import { SectionHeading } from "./ui-bits";
+import { Eyebrow, SectionHeading } from "./ui-bits";
 
 const POINTS: { title: string; detail: string }[] = [
   {
@@ -38,9 +38,9 @@ const POINTS: { title: string; detail: string }[] = [
 export function PerfectFor() {
   return (
     <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
-      <div className="grid gap-8 rounded-[26px] border border-border bg-card p-7 soft-card sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div className="grid gap-8 rounded-[26px] border border-border taffy-card p-7 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
-          <span className="mono-label text-[10px] text-primary">Fit check</span>
+          <Eyebrow>Fit check</Eyebrow>
           <SectionHeading className="mt-3 text-[clamp(1.6rem,3vw,2.2rem)]">
             This is perfect for you if:
           </SectionHeading>

@@ -3,7 +3,7 @@ import { Sparkles, TrendingUp } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useBuildForm } from "./build-form";
-import { PrimaryCta, SectionHeading } from "./ui-bits";
+import { GiantWord, PrimaryCta, SectionIntro } from "./ui-bits";
 import {
   ASSETS,
   BoltIcon,
@@ -16,7 +16,7 @@ import {
 } from "./temlis-feature-section";
 
 const CARD =
-  "group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-24px_rgba(0,0,0,0.16)] transition-all hover:border-border/80 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)]";
+  "group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-border taffy-card taffy-card-hover p-6";
 
 const STEP_BADGE =
   "inline-flex items-center rounded-full bg-ink px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wider text-ink-foreground";
@@ -39,19 +39,20 @@ export function HowItWorks() {
   const hoveredValue = CHART_DAYS.find((d) => d.day === hoveredDay)?.value;
 
   return (
-    <section id="how-it-works" className="scroll-mt-24 border-y border-border bg-surface-2/60">
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
-        <div className="mb-10 text-center">
-          <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-primary">
-            How it works
-          </span>
-          <SectionHeading className="mx-auto mt-4 max-w-2xl text-3xl font-extrabold tracking-tight text-ink sm:text-4xl md:text-5xl">
-            Three steps. <span className="serif-accent text-primary">No invoices</span> in between.
-          </SectionHeading>
-          <p className="mx-auto mt-4 max-w-lg text-[14.5px] leading-relaxed text-muted-foreground">
-            Most builds go from brief to live preview in 48–72 hours.
-          </p>
-        </div>
+    <section
+      id="how-it-works"
+      className="band-wash relative scroll-mt-24 overflow-hidden border-y border-border"
+    >
+      <GiantWord className="-top-3">three steps</GiantWord>
+
+      <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
+        <SectionIntro
+          eyebrow="How it works"
+          className="mb-10"
+          sub="Most builds go from brief to live preview in 48–72 hours."
+        >
+          Three steps. <span className="serif-accent text-primary">No invoices</span> in between.
+        </SectionIntro>
 
         <div className="grid gap-6 md:grid-cols-3">
           {/* ==================== STEP 01 ==================== */}
@@ -88,13 +89,13 @@ export function HowItWorks() {
                         <img
                           src={card.img}
                           alt={`${card.title} — ${card.tag} website preview`}
-                          className="h-full w-full bg-white object-cover object-top"
+                          className="h-full w-full bg-card object-cover object-top"
                           loading="lazy"
                         />
                         {/* Soft fade so the cropped page bottom never looks cut off */}
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-surface-2 to-transparent" />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-surface-2 to-transparent" />
                         {isSelected && (
-                          <div className="absolute inset-x-1 bottom-1 rounded bg-ink/80 py-0.5 text-center text-[7px] font-bold text-white backdrop-blur-xs">
+                          <div className="absolute inset-x-1 bottom-1 rounded bg-ink/80 py-0.5 text-center text-[7px] font-bold text-ink-foreground backdrop-blur-xs">
                             ACTIVE
                           </div>
                         )}
@@ -131,14 +132,14 @@ export function HowItWorks() {
 
                 <div className="flex min-h-0 flex-1 items-center gap-2.5">
                   {/* Mini phone preview */}
-                  <div className="relative h-full w-16 shrink-0 overflow-hidden rounded-xl border border-ink/40 bg-white shadow-xs">
+                  <div className="relative h-full w-16 shrink-0 overflow-hidden rounded-xl border border-ink/40 bg-card shadow-xs">
                     <img
                       src={LOCAL_MOBILE.nails}
                       alt="Gel X Nails — local business website preview"
                       className="h-full w-full object-cover object-top"
                       loading="lazy"
                     />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white to-transparent" />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-linear-to-t from-card to-transparent" />
                   </div>
 
                   {/* AI prompt chat panel */}

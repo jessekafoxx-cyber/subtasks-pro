@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { SectionHeading } from "./ui-bits";
+import { Eyebrow, GiantWord, SectionHeading } from "./ui-bits";
 
 const FAQS = [
   {
@@ -55,29 +55,36 @@ const FAQS = [
 
 export function Faq() {
   return (
-    <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-5 pb-16 sm:px-8 sm:pb-24">
-      <div className="mb-8 text-center">
-        <span className="mono-label text-[10px] text-primary">FAQ</span>
-        <SectionHeading className="mt-3">Questions, answered properly.</SectionHeading>
-      </div>
+    <section
+      id="faq"
+      className="band-wash-soft relative scroll-mt-24 overflow-hidden border-t border-border px-5 py-16 sm:px-8 sm:py-24"
+    >
+      <GiantWord className="-top-2">answers</GiantWord>
 
-      <div className="rounded-[22px] border border-border bg-card px-5 soft-card sm:px-7">
-        <Accordion type="single" collapsible className="w-full">
-          {FAQS.map((faq, index) => (
-            <AccordionItem
-              key={faq.q}
-              value={`item-${index}`}
-              className="border-border/70 last:border-b-0"
-            >
-              <AccordionTrigger className="gap-4 py-4 font-display text-[14.5px] font-semibold tracking-tight text-ink hover:no-underline sm:text-[15.5px]">
-                {faq.q}
-              </AccordionTrigger>
-              <AccordionContent className="pb-4 pr-6 text-[13.5px] leading-relaxed text-muted-foreground">
-                {faq.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+      <div className="relative mx-auto max-w-3xl">
+        <div className="mb-8 text-center">
+          <Eyebrow>FAQ</Eyebrow>
+          <SectionHeading className="mt-3">Questions, answered properly.</SectionHeading>
+        </div>
+
+        <div className="rounded-[22px] border border-border taffy-card px-5 sm:px-7">
+          <Accordion type="single" collapsible className="w-full">
+            {FAQS.map((faq, index) => (
+              <AccordionItem
+                key={faq.q}
+                value={`item-${index}`}
+                className="border-border/70 last:border-b-0"
+              >
+                <AccordionTrigger className="gap-4 py-4 font-display text-[14.5px] font-semibold tracking-tight text-ink hover:no-underline sm:text-[15.5px]">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="pb-4 pr-6 text-[13.5px] leading-relaxed text-muted-foreground">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
       </div>
     </section>
   );

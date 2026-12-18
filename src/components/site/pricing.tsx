@@ -2,7 +2,7 @@ import { ArrowRight, Check, Gift, Plus, ShieldCheck, Sparkles } from "lucide-rea
 
 import { useBuildForm } from "./build-form";
 import { Marquee } from "./marquee";
-import { PrimaryCta, SectionHeading } from "./ui-bits";
+import { Eyebrow, GiantWord, PrimaryCta, SectionHeading } from "./ui-bits";
 
 const SITE_HEROES = [
   {
@@ -101,16 +101,16 @@ export function Pricing() {
   const { open } = useBuildForm();
 
   return (
-    <section id="pricing" className="pricing-wash scroll-mt-24 border-y border-border">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <section
+      id="pricing"
+      className="pricing-wash relative scroll-mt-24 overflow-hidden border-y border-border"
+    >
+      <GiantWord className="-top-3">pricing</GiantWord>
+
+      <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         {/* Section Header with clear offer context */}
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
-            <span className="size-1.5 rounded-full bg-primary" />
-            <span className="mono-label text-[10px] text-primary">
-              Simple · Transparent · Unbeatable
-            </span>
-          </div>
+          <Eyebrow>Simple · Transparent · Unbeatable</Eyebrow>
           <SectionHeading className="mt-3">
             How The <span className="serif-accent text-primary">Free Local Website</span> Offer
             Works

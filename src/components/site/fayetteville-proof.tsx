@@ -5,7 +5,7 @@ import { prefersReducedMotion, useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
 
 import { useBuildForm } from "./build-form";
-import { PrimaryCta, SectionHeading } from "./ui-bits";
+import { GiantWord, PrimaryCta, SectionIntro } from "./ui-bits";
 
 const SEARCH_QUERY = "plumber near me · Fayetteville, NC";
 const AI_PROMPT = "Add a page for my $99 spring tune-up special in Fayetteville";
@@ -84,11 +84,11 @@ function BentoCard({
         transitionDelay: `${index * 100}ms`,
       }}
     >
-      <div className="group flex h-full flex-col rounded-[22px] border border-border bg-card p-4 soft-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_50px_-26px_oklch(0.19_0.005_285/0.24)] sm:p-5">
+      <div className="group flex h-full flex-col rounded-[22px] border border-border taffy-card taffy-card-hover p-4 sm:p-5">
         <p className="mx-auto max-w-[36ch] text-center text-[12.5px] font-semibold leading-snug text-ink sm:text-[13px]">
           {text}
         </p>
-        <div className="mt-3.5 flex flex-1 flex-col justify-center rounded-2xl border border-border/70 bg-surface-2 p-3 sm:p-4">
+        <div className="mt-3.5 flex flex-1 flex-col justify-center rounded-2xl border border-border/70 taffy-panel p-3 sm:p-4">
           {children(inView)}
         </div>
       </div>
@@ -499,13 +499,15 @@ export function FayettevilleProof() {
   return (
     <section
       id="fayetteville"
-      className="scroll-mt-24 border-t border-border bg-secondary/60 px-5 py-16 sm:px-8 sm:py-24"
+      className="band-wash relative scroll-mt-24 overflow-hidden border-t border-border px-5 py-16 sm:px-8 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading className="mx-auto max-w-3xl text-center">
+      <GiantWord className="-top-2">local proof</GiantWord>
+
+      <div className="relative mx-auto max-w-6xl">
+        <SectionIntro eyebrow="Local proof · Fayetteville, NC" className="max-w-3xl">
           Here's why our <span className="serif-accent text-primary">Fayetteville</span> websites
           outperform the rest
-        </SectionHeading>
+        </SectionIntro>
 
         <div className="mt-10 grid gap-4 sm:gap-5 lg:grid-cols-5">
           <BentoCard

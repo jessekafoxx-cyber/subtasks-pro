@@ -1,6 +1,6 @@
 import { Check, Minus, X } from "lucide-react";
 
-import { SectionHeading } from "./ui-bits";
+import { Eyebrow, SectionHeading } from "./ui-bits";
 
 const CARDS = [
   {
@@ -57,7 +57,7 @@ export function Outcomes() {
   return (
     <section id="outcomes" className="scroll-mt-24 mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
       <div className="mb-8 max-w-xl">
-        <span className="mono-label text-[10px] text-primary">Decision time</span>
+        <Eyebrow>Decision time</Eyebrow>
         <SectionHeading className="mt-3">
           Still on the fence? Here's how it plays out.
         </SectionHeading>
@@ -67,7 +67,7 @@ export function Outcomes() {
         {CARDS.map((card) => (
           <div
             key={card.label}
-            className="flex flex-col rounded-[22px] border border-border bg-card p-6 soft-card"
+            className="flex flex-col rounded-[22px] border border-border taffy-card taffy-card-hover p-6"
           >
             <span
               className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${TONE[card.tone].chip}`}

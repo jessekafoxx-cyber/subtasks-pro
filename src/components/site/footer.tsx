@@ -1,4 +1,5 @@
 import { Logo } from "./logo";
+import { GiantWord } from "./ui-bits";
 
 const LINKS = [
   { label: "How it works", href: "#how-it-works" },
@@ -12,8 +13,10 @@ const LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface-2/60">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+    <footer className="band-wash relative overflow-hidden border-t border-border">
+      <GiantWord className="-top-6">freelocal</GiantWord>
+
+      <div className="relative mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-xs">
             <Logo size="lg" />

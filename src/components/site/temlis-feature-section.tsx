@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUp, Check, CheckCircle2, Clock, ShieldCheck, Sparkles, Star } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { SectionHeading } from "./ui-bits";
+import { GiantWord, SectionIntro } from "./ui-bits";
 
 /* Cloud-hosted image assets from temlis.com */
 export const ASSETS = {
@@ -178,28 +178,28 @@ export function TemlisFeatureSection() {
   return (
     <section
       id="built-to-convert"
-      className="relative scroll-mt-36 px-5 pt-24 pb-16 sm:px-8 sm:pt-32 sm:pb-24"
+      className="relative scroll-mt-36 overflow-hidden px-5 pt-24 pb-16 sm:px-8 sm:pt-32 sm:pb-24"
     >
+      <GiantWord className="-top-2">convert</GiantWord>
+
       {/* ============================================================== */}
       {/* PART 1: BENTO GRID (Conversion-Focused Landing Pages)           */}
       {/* ============================================================== */}
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-12 text-center">
-          <SectionHeading className="max-w-2xl mx-auto text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-ink">
-            A site built to <span className="serif-accent text-primary">convert.</span>
-            <br />
-            Without the agency invoice.
-          </SectionHeading>
-          <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-            Every section is written and designed to turn local visitors into enquiries — clear
-            offer, proof, objections handled, one obvious next step.
-          </p>
-        </div>
+      <div className="relative mx-auto max-w-6xl">
+        <SectionIntro
+          eyebrow="Built to convert"
+          className="mb-12"
+          sub="Every section is written and designed to turn local visitors into enquiries — clear offer, proof, objections handled, one obvious next step."
+        >
+          A site built to <span className="serif-accent text-primary">convert.</span>
+          <br />
+          Without the agency invoice.
+        </SectionIntro>
 
         {/* Bento Grid layout: 3 cards top, 2 cards bottom */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {/* ---------------- CARD 1: Sections Built to Convert ---------------- */}
-          <div className="reveal-up group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/25">
+          <div className="reveal-up group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border taffy-card taffy-card-hover p-6">
             {/* Visual Header / Mockup preview */}
             <div className="relative flex h-52 w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-border/70 panel-blue p-4">
               {/* Floating micro-badges */}
@@ -260,7 +260,7 @@ export function TemlisFeatureSection() {
           </div>
 
           {/* ---------------- CARD 2: Sticky Call to Action ---------------- */}
-          <div className="reveal-up group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/25">
+          <div className="reveal-up group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border taffy-card taffy-card-hover p-6">
             {/* Visual: Browser mockup with sticky CTA */}
             <div className="relative h-52 w-full overflow-hidden rounded-2xl border border-border/70 panel-blue">
               {/* Browser chrome */}
@@ -312,9 +312,9 @@ export function TemlisFeatureSection() {
           </div>
 
           {/* ---------------- CARD 3: No Coding Needed ---------------- */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_28px_-16px_rgba(0,0,0,0.12)] transition-all hover:border-border/80 hover:shadow-[0_20px_38px_-18px_rgba(0,0,0,0.18)]">
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border taffy-card taffy-card-hover p-6">
             {/* Visual: AI prompt box mockup */}
-            <div className="relative flex h-52 w-full flex-col justify-between rounded-2xl border border-border/70 bg-gradient-to-b from-surface-2 to-surface p-4">
+            <div className="relative flex h-52 w-full flex-col justify-between rounded-2xl border border-border/70 taffy-panel p-4">
               {/* Top notification pill */}
               <div className="flex items-center gap-2 self-start rounded-full border border-signal/25 bg-signal-soft px-3 py-1">
                 <CheckCircle2 className="size-3.5 text-signal" />
@@ -358,8 +358,8 @@ export function TemlisFeatureSection() {
           </div>
 
           {/* ---------------- CARD 4: Fast to Adapt (wide card) ---------------- */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_28px_-16px_rgba(0,0,0,0.12)] transition-all hover:border-border/80 hover:shadow-[0_20px_38px_-18px_rgba(0,0,0,0.18)] sm:col-span-2 lg:col-span-1">
-            <div className="relative flex h-52 w-full items-center justify-center gap-4 rounded-2xl border border-border/70 bg-gradient-to-b from-surface-2 to-surface px-4 py-3">
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border taffy-card taffy-card-hover p-6 sm:col-span-2 lg:col-span-1">
+            <div className="relative flex h-52 w-full items-center justify-center gap-4 rounded-2xl border border-border/70 taffy-panel px-4 py-3">
               {/* Mobile Phone Mockup */}
               <div className="relative h-44 w-28 shrink-0 overflow-hidden rounded-[18px] border-2 border-ink/80 bg-ink p-1 shadow-md transition-transform duration-300 group-hover:-translate-y-1">
                 <div className="h-full w-full overflow-hidden rounded-[14px] bg-card">
@@ -379,19 +379,19 @@ export function TemlisFeatureSection() {
                   <span className="text-[11.5px] font-semibold text-ink">Minutes, not days</span>
                 </div>
                 <div className="flex items-center gap-2 text-[12px] text-ink">
-                  <span className="grid size-4.5 place-items-center rounded-full bg-emerald-500/15 text-emerald-600">
+                  <span className="grid size-4.5 place-items-center rounded-full bg-signal-soft text-signal">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                   <span>New headline</span>
                 </div>
                 <div className="flex items-center gap-2 text-[12px] text-ink">
-                  <span className="grid size-4.5 place-items-center rounded-full bg-emerald-500/15 text-emerald-600">
+                  <span className="grid size-4.5 place-items-center rounded-full bg-signal-soft text-signal">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                   <span>New product photos</span>
                 </div>
                 <div className="flex items-center gap-2 text-[12px] text-ink">
-                  <span className="grid size-4.5 place-items-center rounded-full bg-emerald-500/15 text-emerald-600">
+                  <span className="grid size-4.5 place-items-center rounded-full bg-signal-soft text-signal">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                   <span>New offer</span>
@@ -410,8 +410,8 @@ export function TemlisFeatureSection() {
           </div>
 
           {/* ---------------- CARD 5: Mobile & Desktop (wide card) ---------------- */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_28px_-16px_rgba(0,0,0,0.12)] transition-all hover:border-border/80 hover:shadow-[0_20px_38px_-18px_rgba(0,0,0,0.18)] sm:col-span-2 lg:col-span-2">
-            <div className="relative flex h-52 w-full items-center justify-center overflow-hidden rounded-2xl border border-border/70 bg-surface-2 p-3">
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border taffy-card taffy-card-hover p-6 sm:col-span-2 lg:col-span-2">
+            <div className="relative flex h-52 w-full items-center justify-center overflow-hidden rounded-2xl border border-border/70 taffy-panel p-3">
               {/* Desktop Preview */}
               <div className="relative h-44 w-[65%] overflow-hidden rounded-xl border border-border/80 bg-card shadow-md transition-all duration-500 group-hover:scale-[1.01]">
                 {/* Browser top */}

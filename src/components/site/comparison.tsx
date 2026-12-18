@@ -1,6 +1,6 @@
 import { Check, Minus, X } from "lucide-react";
 
-import { SectionHeading } from "./ui-bits";
+import { Eyebrow, SectionHeading } from "./ui-bits";
 
 type Cell = { text: string; mark: "yes" | "no" | "partial" };
 
@@ -76,7 +76,7 @@ export function Comparison() {
     <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
       <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="mono-label text-[10px] text-primary">The comparison</span>
+          <Eyebrow>The comparison</Eyebrow>
           <SectionHeading className="mt-3 max-w-xl">
             Why business owners are switching.
           </SectionHeading>
@@ -86,7 +86,7 @@ export function Comparison() {
         </p>
       </div>
 
-      <div className="overflow-x-auto rounded-[22px] border border-border bg-card soft-card">
+      <div className="overflow-x-auto rounded-[22px] border border-border taffy-card">
         <table className="w-full min-w-[720px] border-collapse text-left">
           <thead>
             <tr className="border-b border-border">

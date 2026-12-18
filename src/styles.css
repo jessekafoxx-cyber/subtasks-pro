@@ -164,6 +164,60 @@
     linear-gradient(180deg, var(--background) 0%, var(--surface-2) 100%);
 }
 
+/* ---------- alternating band washes: the page's rhythm ---------- */
+
+/* stronger wash — used on the bands that frame a section change */
+@utility band-wash {
+  background-image:
+    radial-gradient(52% 46% at 6% -8%, var(--lavender) 0%, transparent 70%),
+    radial-gradient(48% 42% at 94% 0%, var(--blush) 0%, transparent 68%),
+    linear-gradient(180deg, var(--surface-2) 0%, var(--background) 100%);
+}
+
+/* quieter wash — same language, half the presence */
+@utility band-wash-soft {
+  background-image:
+    radial-gradient(46% 40% at 12% -4%, oklch(0.93 0.045 272 / 0.55) 0%, transparent 72%),
+    radial-gradient(44% 38% at 88% 2%, oklch(0.945 0.038 218 / 0.5) 0%, transparent 70%),
+    linear-gradient(180deg, var(--background) 0%, var(--surface-2) 100%);
+}
+
+/* ---------- taffy card: layered gradient surface used across every section ---------- */
+
+@utility taffy-card {
+  background-image:
+    radial-gradient(120% 90% at 6% -10%, oklch(0.945 0.035 272 / 0.5) 0%, transparent 58%),
+    radial-gradient(104% 80% at 96% 0%, oklch(0.95 0.03 218 / 0.45) 0%, transparent 56%),
+    linear-gradient(180deg, var(--card) 0%, var(--surface-2) 100%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.9),
+    0 1px 2px oklch(0.2 0.022 265 / 0.04),
+    0 22px 44px -32px oklch(0.2 0.022 265 / 0.28);
+}
+
+@utility taffy-card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.95),
+      0 1px 2px oklch(0.2 0.022 265 / 0.05),
+      0 30px 56px -30px oklch(0.5 0.19 264 / 0.35);
+  }
+}
+
+/* inner illustration panel that sits inside a taffy card */
+@utility taffy-panel {
+  background-image:
+    radial-gradient(110% 88% at 8% -6%, oklch(0.94 0.04 272 / 0.6) 0%, transparent 62%),
+    radial-gradient(96% 76% at 94% 4%, oklch(0.95 0.032 218 / 0.5) 0%, transparent 58%),
+    linear-gradient(180deg, var(--surface-2) 0%, var(--card) 100%);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.85);
+}
+
 /* gradient panel that holds bento illustrations */
 @utility panel-blue {
   background-image:

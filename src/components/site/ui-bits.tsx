@@ -196,7 +196,7 @@ export function SectionHeading({
   className,
 }: {
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
 }) {
   return (
     <h2
@@ -207,6 +207,55 @@ export function SectionHeading({
     >
       {children}
     </h2>
+  );
+}
+
+/* one shared intro block so every section opens the same way */
+export function SectionIntro({
+  eyebrow,
+  children,
+  sub,
+  align = "center",
+  className,
+}: {
+  eyebrow?: string;
+  children: ReactNode;
+  sub?: ReactNode;
+  align?: "center" | "left";
+  className?: string;
+}) {
+  const centered = align === "center";
+
+  return (
+    <div className={cn("max-w-2xl", centered ? "mx-auto text-center" : "text-left", className)}>
+      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+      <SectionHeading className={eyebrow ? "mt-4" : undefined}>{children}</SectionHeading>
+      {sub ? (
+        <p
+          className={cn(
+            "mt-4 text-[14.5px] leading-relaxed text-muted-foreground text-pretty sm:text-[15.5px]",
+            centered && "mx-auto",
+          )}
+        >
+          {sub}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/* oversized faint word behind a band — the taffy signature */
+export function GiantWord({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        "pointer-events-none absolute inset-x-0 top-0 hidden justify-center overflow-hidden opacity-70 lg:flex",
+        className,
+      )}
+    >
+      <span className="giant-word text-[clamp(4rem,10vw,9rem)]">{children}</span>
+    </div>
   );
 }
 

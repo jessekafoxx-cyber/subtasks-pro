@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
-import { CheckCircle2, Play, Sparkles, Zap } from "lucide-react";
+import { CheckCircle2, Play, Zap } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
-import { PrimaryCta, SectionHeading } from "./ui-bits";
+import { Eyebrow, PrimaryCta, SectionHeading } from "./ui-bits";
 
 const VSL_SRC =
   "https://files.leadconnectorhq.com/file/6b23d3b6bb6d5c71791c5e79/ai-studio-sales-video.mp4#t=0.1";
@@ -45,12 +45,7 @@ export function AiStudioVslSection() {
     >
       {/* Header */}
       <div className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/80 px-3.5 py-1.5 shadow-[0_8px_24px_-20px_oklch(0.5_0.222_293.5/0.6)] backdrop-blur-sm">
-          <Sparkles className="size-3.5 text-primary" strokeWidth={2.4} />
-          <span className="text-[11.5px] font-semibold tracking-tight text-ink/80 sm:text-[12px]">
-            AI Studio Walkthrough · 90 Seconds
-          </span>
-        </div>
+        <Eyebrow>AI Studio Walkthrough · 90 Seconds</Eyebrow>
 
         <SectionHeading className="mt-4 text-[clamp(1.9rem,4vw,3rem)]">
           Want to see what you get when you keep access to{" "}
@@ -125,10 +120,7 @@ export function AiStudioVslSection() {
       {/* Feature highlights grid below video */}
       <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-3">
         {HIGHLIGHTS.map((item) => (
-          <div
-            key={item.title}
-            className="rounded-[20px] border border-border bg-card p-5 soft-card"
-          >
+          <div key={item.title} className="rounded-[20px] border border-border taffy-card p-5">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="size-4 shrink-0 text-signal" />
               <h4 className="font-display text-[14px] font-semibold text-ink">{item.title}</h4>

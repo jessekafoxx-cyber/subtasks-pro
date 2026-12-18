@@ -5,7 +5,7 @@ import { ArrowRight, Check, ChevronDown, Globe, Search, Smartphone } from "lucid
 import { cn } from "@/lib/utils";
 
 import { useBuildForm } from "./build-form";
-import { PrimaryCta } from "./ui-bits";
+import { Eyebrow, GiantWord, PrimaryCta } from "./ui-bits";
 
 interface TemplateItem {
   id: string;
@@ -404,14 +404,14 @@ export function PreviewSitesGallery() {
   return (
     <section
       id="gallery"
-      className="scroll-mt-24 border-b border-border bg-background py-16 sm:py-24"
+      className="band-wash-soft relative scroll-mt-24 overflow-hidden border-b border-border py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <GiantWord className="-top-2">templates</GiantWord>
+
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.2em] text-primary sm:text-[12px]">
-            Built for contractors, clinics, salons and local pros
-          </p>
+          <Eyebrow>Built for contractors, clinics, salons and local pros</Eyebrow>
 
           <h2 className="display-tight mt-3 text-[clamp(2.1rem,4.6vw,3.6rem)] text-ink">
             Pick a Website.
@@ -433,7 +433,7 @@ export function PreviewSitesGallery() {
             return (
               <div
                 key={badge.title}
-                className="flex items-center gap-3.5 rounded-2xl border border-border/90 bg-card p-4 shadow-[0_4px_20px_-12px_rgba(0,0,0,0.06)] transition-all hover:border-primary/30"
+                className="flex items-center gap-3.5 rounded-2xl border border-border/90 taffy-card p-4 transition-all hover:border-primary/30"
               >
                 <div
                   className={cn(
@@ -493,7 +493,7 @@ export function PreviewSitesGallery() {
           {visibleTemplates.map((item) => (
             <div
               key={item.id}
-              className="group relative flex flex-col overflow-hidden rounded-[18px] border border-border bg-card soft-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.12)]"
+              className="group relative flex flex-col overflow-hidden rounded-[18px] border border-border taffy-card taffy-card-hover hover:border-primary/40"
             >
               {/* browser chrome */}
               <div className="flex items-center gap-1 border-b border-border/70 bg-surface-2 px-2.5 py-1.5">
@@ -515,7 +515,7 @@ export function PreviewSitesGallery() {
                   loading="lazy"
                   className="absolute inset-x-0 top-0 block h-auto w-full transition-transform duration-[9000ms] ease-linear group-hover:translate-y-[calc(-100%+300px)] sm:group-hover:translate-y-[calc(-100%+340px)]"
                 />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-card/70 to-transparent" />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-card/70 to-transparent" />
                 <span className="mono-label absolute bottom-2.5 left-2.5 rounded-full bg-ink/85 px-2 py-[3px] text-[8.5px] text-ink-foreground backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0">
                   {item.categoryTag}
                 </span>
