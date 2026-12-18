@@ -67,7 +67,7 @@ const FREE_SETUP = [
   {
     step: "02",
     title: "We design and build it by hand",
-    body: "Custom-coded for local conversion — not a generic template. You receive a live demo and video walkthrough in 48–72 hours.",
+    body: "Branded and custom-coded for local conversion. You receive a live demo and video walkthrough in 48–72 hours.",
   },
   {
     step: "03",
@@ -77,7 +77,7 @@ const FREE_SETUP = [
 ];
 
 const PART_ONE_FEATURES = [
-  "Custom modern design (never generic cookie-cutter templates)",
+  "Branded, customized design built around your business",
   "Mobile-responsive for local smartphone shoppers",
   "Local SEO structure & Google schema markup",
   "Click-to-call, lead capture forms & booking buttons",
@@ -113,7 +113,7 @@ export function Pricing() {
           </SectionHeading>
           <p className="mt-4 text-[14.5px] leading-relaxed text-muted-foreground">
             We removed every barrier to getting a world-class web presence for your local business.
-            First, we design and build your custom site for{" "}
+            First, we design and build your branded, customized site for{" "}
             <strong className="text-ink font-semibold">$0 upfront</strong>. Then, launch unlimited
             pages and request edits whenever you need for just{" "}
             <strong className="text-ink font-semibold">$50/month</strong>.
@@ -176,7 +176,7 @@ export function Pricing() {
             </div>
 
             <h3 className="mt-4 font-display text-[22px] font-extrabold leading-snug tracking-tight text-ink sm:text-[24px]">
-              Your Complete Custom Website Built 100% Free
+              Your Branded &amp; Customized Website Built 100% Free
             </h3>
 
             <p className="mt-2.5 text-[13px] leading-relaxed text-muted-foreground">
@@ -291,7 +291,7 @@ export function Pricing() {
             <p className="mt-4 flex items-start gap-2 rounded-xl border border-signal/25 bg-signal-soft px-3 py-2.5 text-[11.5px] leading-snug text-ink shadow-[inset_0_1px_0_oklch(1_0_0/0.65)]">
               <Sparkles className="mt-0.5 size-3.5 shrink-0 text-signal" strokeWidth={2.5} />
               <span>
-                <strong className="font-semibold">Free custom build included.</strong> Your primary
+                <strong className="font-semibold">Free branded build included.</strong> Your primary
                 site is designed and built by hand before you pay a single dollar.
               </span>
             </p>
