@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useBuildForm } from "./build-form";
@@ -46,9 +46,14 @@ export function Nav() {
           <button
             type="button"
             onClick={open}
-            className="cursor-pointer whitespace-nowrap rounded-full btn-dark px-3 py-2.5 text-[11.5px] font-semibold text-ink-foreground transition-all hover:-translate-y-px hover:btn-dark-hover sm:px-5 sm:text-[13px]"
+            className="group cursor-pointer whitespace-nowrap rounded-full cta-ring transition-transform hover:-translate-y-px"
           >
-            Claim Free Website
+            <span className="flex h-9 items-center gap-2 rounded-full cta-surface px-3.5 text-[11.5px] font-semibold text-ink-foreground sm:px-4 sm:text-[12.5px]">
+              Claim Free Website
+              <span className="hidden size-6 place-items-center rounded-full cta-arrow transition-transform group-hover:translate-x-0.5 sm:grid">
+                <ArrowRight className="size-3" strokeWidth={2.2} aria-hidden />
+              </span>
+            </span>
           </button>
           <button
             type="button"
