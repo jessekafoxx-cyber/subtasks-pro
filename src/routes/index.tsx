@@ -46,14 +46,7 @@ function Index() {
       <div className="min-h-screen bg-background">
         <TopBar />
         <Nav />
-        <main className="relative isolate overflow-hidden">
-          {/* One continuous canvas: soft washes that fade out instead of cutting */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute left-1/2 top-[14%] h-[760px] w-[1240px] -translate-x-1/2 rounded-full bg-lavender/45 blur-[150px]" />
-            <div className="absolute left-1/2 top-[44%] h-[820px] w-[1160px] -translate-x-1/2 rounded-full bg-blush/40 blur-[160px]" />
-            <div className="absolute left-1/2 top-[74%] h-[760px] w-[1240px] -translate-x-1/2 rounded-full bg-lavender/40 blur-[160px]" />
-          </div>
-
+        <main className="page-canvas relative isolate overflow-hidden">
           <PageRails />
 
           {/* 1. Hero */}

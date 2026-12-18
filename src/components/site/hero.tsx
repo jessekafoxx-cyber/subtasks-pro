@@ -1,4 +1,4 @@
-import { Check, Star, Users } from "lucide-react";
+import { Check, Star } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
 import { RotatingWord } from "./rotating-word";
@@ -79,7 +79,7 @@ const STATS = [
 
 function ClaudeLogo() {
   return (
-    <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-label="Claude" fill="#D97757">
+    <svg viewBox="0 0 24 24" className="size-5 shrink-0" aria-label="Claude" fill="#D97757">
       <path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v3.66l2.588-2.588a1.2 1.2 0 1 1 1.697 1.697L14.897 9.06h3.66a1.2 1.2 0 1 1 0 2.4h-3.66l2.588 2.588a1.2 1.2 0 1 1-1.697 1.697L13.2 13.158v3.66a1.2 1.2 0 1 1-2.4 0v-3.66l-2.588 2.588a1.2 1.2 0 1 1-1.697-1.697L9.103 11.46H5.443a1.2 1.2 0 1 1 0-2.4h3.66L6.515 6.471A1.2 1.2 0 0 1 8.212 4.774L10.8 7.362V3.7A1.2 1.2 0 0 1 12 2.5z" />
     </svg>
   );
@@ -89,7 +89,7 @@ function ChatGptLogo() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="size-6 shrink-0 text-ink"
+      className="size-5 shrink-0 text-ink"
       fill="currentColor"
       aria-label="ChatGPT"
     >
@@ -100,7 +100,7 @@ function ChatGptLogo() {
 
 function ViktorLogo() {
   return (
-    <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-label="Viktor" fill="none">
+    <svg viewBox="0 0 24 24" className="size-5 shrink-0" aria-label="Viktor" fill="none">
       <defs>
         <linearGradient
           id="viktorGradient"
@@ -122,55 +122,46 @@ function ViktorLogo() {
   );
 }
 
+const AI_TOOLS = [
+  { name: "Claude", by: "Anthropic", logo: <ClaudeLogo /> },
+  { name: "ChatGPT", by: "OpenAI", logo: <ChatGptLogo /> },
+  { name: "Viktor", by: "AI Platform", logo: <ViktorLogo /> },
+];
+
 export function Hero() {
   const { open } = useBuildForm();
 
   return (
-    <section id="top" className="hero-wash relative overflow-hidden">
-      {/* soft drifting haze blobs */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="drift-slow absolute -left-32 -top-40 size-[560px] rounded-full bg-lavender/80 blur-[120px]" />
-        <div className="drift-slow absolute -right-24 -top-24 size-[460px] rounded-full bg-blush/80 blur-[120px] [animation-delay:-7s]" />
-        <div className="absolute left-1/3 top-1/3 size-[420px] rounded-full bg-primary/10 blur-[130px]" />
-      </div>
-
-      {/* soft top rule so the hero type sits on its own plane */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-border/70 to-transparent"
-      />
-      <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-20 lg:pb-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <section id="top" className="relative">
+      <div className="relative mx-auto max-w-6xl px-5 pt-28 pb-14 sm:px-8 sm:pt-36 sm:pb-20">
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left column */}
           <div className="text-left lg:col-span-7">
-            <div className="rise-in inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-3 py-1.5 shadow-[0_8px_24px_-20px_oklch(0.55_0.2_262/0.6)] backdrop-blur-sm">
+            <div className="rise-in inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1.5 shadow-[0_8px_24px_-20px_oklch(0.55_0.2_262/0.6)] backdrop-blur-sm">
               <span className="pulse-dot size-1.5 rounded-full bg-signal" />
               <span className="mono-label text-[9.5px] text-ink/70">Free custom website</span>
               <span className="h-3 w-px bg-border" />
               <span className="mono-label text-[9.5px] text-primary">$50/mo unlimited</span>
             </div>
 
-            <h1 className="display-tight mt-6 text-[clamp(2.7rem,5.4vw,4.7rem)] text-ink">
-              <span className="block">
-                We'll build your website{" "}
-                <span className="serif-accent text-primary">for free.</span>
-              </span>
-              <span className="mt-4 flex flex-col gap-1.5">
-                <span className="font-display text-[0.34em] font-semibold tracking-[-0.02em] text-ink/45">
-                  $50/mo for unlimited
-                </span>
-                <RotatingWord
-                  words={UNLIMITED_WORDS}
-                  stable
-                  className="self-start font-display text-[0.8em] font-extrabold tracking-[-0.045em]"
-                  wordClassName="serif-accent text-gradient-blue"
-                />
-              </span>
+            <h1 className="display-tight mt-6 text-[clamp(2.4rem,4.5vw,3.9rem)] text-ink">
+              We&rsquo;ll build your website{" "}
+              <span className="serif-accent text-primary">for free.</span>
             </h1>
 
-            <p className="mt-5 max-w-[46ch] text-[14.5px] leading-relaxed text-muted-foreground text-pretty sm:text-[15.5px]">
-              Your custom, conversion-ready website is designed, built and live in 48–72 hours at $0
-              upfront. After that, every page your business needs is one sentence away.
+            <p className="mt-4 font-display text-[clamp(1.05rem,1.85vw,1.5rem)] font-semibold leading-none tracking-[-0.025em] text-ink/55">
+              Then <span className="text-signal">$50/mo</span> for unlimited{" "}
+              <RotatingWord
+                words={UNLIMITED_WORDS}
+                stable
+                wordClassName="serif-accent text-primary"
+              />
+            </p>
+
+            <p className="mt-5 max-w-[48ch] text-[14.5px] leading-relaxed text-muted-foreground text-pretty sm:text-[15.5px]">
+              We design and build a custom, conversion-ready site for your business and put it live
+              in 48&ndash;72 hours. You pay nothing to see it. Keep it for $50/mo and every page
+              after that is one sentence away.
             </p>
 
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
@@ -203,26 +194,9 @@ export function Hero() {
               ]}
             />
 
-            <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-border/60 pt-5 text-sm text-muted-foreground">
-              <div className="flex items-center gap-1.5">
-                <div className="flex items-center text-primary">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="size-3.5 fill-primary text-primary" />
-                  ))}
-                </div>
-                <span className="font-bold text-ink">5.0</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Users className="size-4 text-primary" />
-                <span className="text-[12.5px] font-medium text-ink/90">
-                  100% custom local designs
-                </span>
-              </div>
-            </div>
-
             {/* Compatible with */}
-            <div className="mt-8">
-              <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+            <div className="mt-8 border-t border-border/60 pt-6">
+              <div className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
                 <span>Compatible With</span>
                 <span className="h-px w-8 bg-border" />
                 <span className="text-[10px] font-medium tracking-normal text-muted-foreground/80 normal-case">
@@ -230,76 +204,41 @@ export function Hero() {
                 </span>
               </div>
 
-              <div className="mt-3.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <div
-                  title="Claude by Anthropic"
-                  className="group relative inline-flex h-12 items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
-                >
-                  <ClaudeLogo />
-                  <div className="flex flex-col text-left">
-                    <span className="text-[12.5px] font-bold leading-none text-ink">Claude</span>
-                    <span className="mt-0.5 text-[10px] text-muted-foreground">Anthropic</span>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {AI_TOOLS.map((tool) => (
+                  <div
+                    key={tool.name}
+                    title={`${tool.name} by ${tool.by}`}
+                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/80 px-3 shadow-2xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
+                  >
+                    {tool.logo}
+                    <div className="flex flex-col text-left">
+                      <span className="text-[12px] font-bold leading-none text-ink">
+                        {tool.name}
+                      </span>
+                      <span className="mt-0.5 text-[9.5px] leading-none text-muted-foreground">
+                        {tool.by}
+                      </span>
+                    </div>
                   </div>
-                </div>
-
-                <div
-                  title="ChatGPT by OpenAI"
-                  className="group relative inline-flex h-12 items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
-                >
-                  <ChatGptLogo />
-                  <div className="flex flex-col text-left">
-                    <span className="text-[12.5px] font-bold leading-none text-ink">ChatGPT</span>
-                    <span className="mt-0.5 text-[10px] text-muted-foreground">OpenAI</span>
-                  </div>
-                </div>
-
-                <div
-                  title="Viktor AI"
-                  className="group relative inline-flex h-12 items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
-                >
-                  <ViktorLogo />
-                  <div className="flex flex-col text-left">
-                    <span className="text-[12.5px] font-bold leading-none text-ink">Viktor</span>
-                    <span className="mt-0.5 text-[10px] text-muted-foreground">AI Platform</span>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
 
           {/* Right column: vertical scroll of real site designs */}
           <div className="relative lg:col-span-5">
-            {/* ambient glow behind the column */}
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-6 top-10 -z-10 h-[420px] rounded-[50%] bg-primary/18 blur-[90px]"
+              className="pointer-events-none absolute inset-x-4 top-16 -z-10 h-[380px] rounded-[50%] bg-primary/14 blur-[90px]"
             />
 
-            {/* floating tilted proof pills */}
-            <div className="pointer-events-none absolute -left-2 top-2 z-10 hidden rotate-[-6deg] lg:block">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/95 px-3 py-1.5 shadow-[0_10px_24px_-16px_oklch(0.2_0.022_265/0.5)] backdrop-blur-sm">
-                <span className="flex items-center">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="size-2.5 fill-primary text-primary" />
-                  ))}
-                </span>
-                <span className="text-[10.5px] font-semibold text-ink">5.0 from local owners</span>
-              </span>
-            </div>
-
-            <div className="pointer-events-none absolute -right-2 bottom-8 z-10 hidden rotate-[5deg] lg:block">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/95 px-3 py-1.5 shadow-[0_10px_24px_-16px_oklch(0.2_0.022_265/0.5)] backdrop-blur-sm">
-                <span className="pulse-dot size-1.5 rounded-full bg-signal" />
-                <span className="text-[10.5px] font-semibold text-ink">15 free builds left</span>
-              </span>
-            </div>
-
-            <div className="hero-fade-y relative mx-auto h-[540px] w-full max-w-[440px] overflow-hidden sm:h-[620px]">
-              <div className="marquee-vertical flex flex-col gap-5">
+            <div className="hero-fade-y relative mx-auto h-[480px] w-full max-w-[420px] overflow-hidden sm:h-[560px]">
+              <div className="marquee-vertical flex flex-col gap-4">
                 {[...HERO_MOCKUPS, ...HERO_MOCKUPS].map((item, idx) => (
                   <figure
                     key={`${item.id}-${idx}`}
-                    className="soft-card-lg group relative h-[236px] overflow-hidden rounded-[20px] bg-card transition-transform duration-500 hover:-translate-y-1 sm:h-[300px]"
+                    className="soft-card-lg group relative h-[214px] overflow-hidden rounded-[18px] bg-card transition-transform duration-500 hover:-translate-y-1 sm:h-[260px]"
                   >
                     <img
                       src={item.image}
@@ -307,8 +246,8 @@ export function Hero() {
                       loading={idx < 3 ? "eager" : "lazy"}
                       className="block h-full w-full object-cover object-top"
                     />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-card/95 via-card/40 to-transparent" />
-                    <figcaption className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-card/85 px-2.5 py-1 text-[10.5px] font-semibold text-ink backdrop-blur-sm">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-card/90 via-card/30 to-transparent" />
+                    <figcaption className="pointer-events-none absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-card/85 px-2.5 py-1 text-[10px] font-semibold text-ink backdrop-blur-sm">
                       <span className="size-1.5 rounded-full bg-signal" />
                       {item.name}
                     </figcaption>
@@ -316,13 +255,27 @@ export function Hero() {
                 ))}
               </div>
             </div>
+
+            {/* one quiet proof chip, tucked under the column */}
+            <div className="mt-4 flex justify-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/85 px-3 py-1.5 shadow-[0_10px_24px_-18px_oklch(0.2_0.022_265/0.5)] backdrop-blur-sm">
+                <span className="flex items-center">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="size-2.5 fill-primary text-primary" />
+                  ))}
+                </span>
+                <span className="text-[10.5px] font-semibold text-ink">
+                  Real sites, built for local owners
+                </span>
+              </span>
+            </div>
           </div>
         </div>
 
         {/* stat band */}
-        <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-border bg-border/70 soft-card sm:mt-12 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-border/70 bg-border/50 soft-card sm:mt-14 lg:grid-cols-4">
           {STATS.map((stat) => (
-            <div key={stat.value} className="bg-card/90 px-5 py-5 text-center backdrop-blur-sm">
+            <div key={stat.value} className="bg-card/70 px-5 py-5 text-center backdrop-blur-sm">
               <p className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-extrabold leading-none tracking-tight text-ink">
                 {stat.value}
               </p>

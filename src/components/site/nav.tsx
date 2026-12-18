@@ -18,13 +18,13 @@ export function Nav() {
 
   return (
     <div className="sticky top-3 z-40 px-4 sm:px-6">
-      <nav className="mx-auto flex max-w-6xl items-center gap-3">
-        <a href="#top" className="shrink-0 pl-1" aria-label="Free Local Websites home">
+      <nav className="mx-auto flex max-w-6xl items-center gap-2 rounded-full border border-border/80 bg-card/85 px-2 py-2 shadow-[0_18px_44px_-30px_oklch(0.2_0.022_265/0.55)] backdrop-blur-xl">
+        <a href="#top" className="shrink-0 pl-1.5" aria-label="Free Local Websites home">
           <Logo />
         </a>
 
-        {/* links pill — taffy style */}
-        <div className="mx-auto hidden items-center gap-0.5 rounded-full border border-border/80 bg-card/70 px-1.5 py-1.5 shadow-[0_10px_30px_-24px_oklch(0.2_0.022_265/0.45)] backdrop-blur-xl lg:flex">
+        {/* links — centered inside the same pill */}
+        <div className="mx-auto hidden items-center gap-0.5 lg:flex">
           {LINKS.map((link) => (
             <a
               key={link.label}
@@ -39,7 +39,7 @@ export function Nav() {
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <a
             href="/login"
-            className="hidden rounded-full border border-border bg-card/80 px-4 py-2 text-[13px] font-medium text-ink backdrop-blur-sm transition-colors hover:bg-secondary sm:inline-flex"
+            className="hidden rounded-full border border-border bg-card px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-secondary sm:inline-flex"
           >
             Login
           </a>

@@ -156,6 +156,23 @@
     linear-gradient(180deg, var(--hero-base) 0%, var(--background) 92%);
 }
 
+/*
+ * The page's single continuous canvas. Every section sits on this one layer, so
+ * there is no seam anywhere down the page — the washes are fixed-size blobs
+ * spread down the full height instead of per-section backgrounds.
+ */
+@utility page-canvas {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(1250px 780px at 6% 160px, var(--lavender) 0%, transparent 72%),
+    radial-gradient(1150px 720px at 94% 90px, var(--blush) 0%, transparent 70%),
+    radial-gradient(980px 560px at 4% 26%, oklch(0.93 0.045 272 / 0.5) 0%, transparent 74%),
+    radial-gradient(940px 540px at 96% 44%, oklch(0.945 0.038 218 / 0.46) 0%, transparent 72%),
+    radial-gradient(980px 560px at 8% 66%, oklch(0.93 0.045 272 / 0.42) 0%, transparent 74%),
+    radial-gradient(940px 540px at 94% 86%, oklch(0.945 0.038 218 / 0.4) 0%, transparent 72%),
+    radial-gradient(900px 520px at 50% 100%, oklch(0.93 0.045 272 / 0.32) 0%, transparent 74%);
+}
+
 /* soft multi-blob wash for mid-page bands */
 @utility haze-field {
   background-image:
@@ -547,19 +564,10 @@
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.2) 6%,
-    black 18%,
-    black 82%,
-    rgba(0, 0, 0, 0.2) 94%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.2) 6%,
-    black 18%,
-    black 82%,
-    rgba(0, 0, 0, 0.2) 94%,
+    rgba(0, 0, 0, 0.55) 5%,
+    black 15%,
+    black 62%,
+    rgba(0, 0, 0, 0.4) 84%,
     transparent 100%
   );
 }

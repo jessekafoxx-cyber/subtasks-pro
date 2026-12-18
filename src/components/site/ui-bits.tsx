@@ -194,30 +194,27 @@ export function PageRails({ className }: { className?: string }) {
 }
 
 /**
- * A hairline divider with a small centered mono chip. Replaces the hard
- * background cuts between sections so the page reads as one continuous canvas.
+ * Breathing room between sections. Deliberately draws no line: the page is one
+ * continuous canvas, so a full-width rule would read as a cut. Only a small
+ * centered marker keeps the rhythm.
  */
 export function SectionRule({ label, className }: { label?: string; className?: string }) {
   return (
     <div
       aria-hidden
       className={cn(
-        "relative mx-auto w-full max-w-[1180px] pt-10 pb-8 sm:pt-14 sm:pb-10",
+        "relative mx-auto flex w-full max-w-[1180px] items-center justify-center pt-8 pb-6 sm:pt-10 sm:pb-8",
         className,
       )}
     >
-      <div className="relative h-px w-full bg-border/70">
-        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          {label ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-[3px] shadow-2xs">
-              <span className="size-1 rounded-full bg-primary/70" />
-              <span className="mono-label text-[9px] text-muted-foreground">{label}</span>
-            </span>
-          ) : (
-            <span className="block size-1.5 rounded-full border border-border bg-card" />
-          )}
+      {label ? (
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/70 px-2.5 py-[3px] backdrop-blur-sm">
+          <span className="size-1 rounded-full bg-primary/70" />
+          <span className="mono-label text-[9px] text-muted-foreground">{label}</span>
         </span>
-      </div>
+      ) : (
+        <span className="block size-1.5 rounded-full border border-border/80 bg-card/80" />
+      )}
     </div>
   );
 }
