@@ -142,7 +142,7 @@ export function Pricing() {
               className="pointer-events-none absolute -right-14 -top-16 size-48 rounded-full bg-primary/12 blur-3xl"
             />
             {/* Scrolling strip of real site heroes across the top of the $0 card */}
-            <div className="-mx-7 -mt-7 mb-6 border-b border-border bg-surface-2/70 py-3 sm:-mx-8 sm:-mt-8">
+            <div className="fade-x -mx-7 -mt-7 mb-6 border-b border-border bg-surface-2/70 py-3 sm:-mx-8 sm:-mt-8">
               <Marquee
                 duration={46}
                 separator={false}
@@ -256,7 +256,7 @@ export function Pricing() {
           {/* ============================================================ */}
           {/* BOX 2: PART 2 · ONGOING POWER ($50/Month Membership) */}
           {/* ============================================================ */}
-          <div className="price-card-featured relative flex flex-col rounded-[28px] border-2 border-primary/35 p-7 sm:p-8">
+          <div className="price-card-glass relative flex flex-col rounded-[28px] border-2 border-primary/35 p-7 sm:p-8">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]"
@@ -363,7 +363,7 @@ export function Pricing() {
 
             {/* Price block & CTA */}
             <div className="mt-auto pt-6">
-              <div className="mb-4 flex items-baseline justify-between border-t border-border/80 pt-4">
+              <div className="glass-chip mb-4 flex items-baseline justify-between rounded-2xl border border-border/60 px-4 py-3">
                 <div>
                   <span className="text-[11px] font-medium text-muted-foreground">
                     Monthly Membership:
