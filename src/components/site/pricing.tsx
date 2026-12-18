@@ -205,7 +205,7 @@ export function Pricing() {
                 main="Claim Free Build Spot"
                 onClick={open}
                 size="lg"
-                className="w-full justify-between py-3"
+                className="w-full justify-between"
               />
               <p className="mt-2.5 text-center text-[11px] text-muted-foreground">
                 Limited to 15 builds/month · Live preview in 48–72 hours

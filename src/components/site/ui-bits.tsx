@@ -26,31 +26,33 @@ export function PrimaryCta({
       type={type}
       onClick={onClick}
       className={cn(
-        "group inline-flex cursor-pointer items-center gap-3.5 rounded-full text-left text-primary-foreground cta-blue transition-all duration-300 hover:-translate-y-0.5 hover:cta-blue-hover active:translate-y-0",
-        size === "lg" ? "h-16 pl-7 pr-2.5" : "h-[52px] pl-6 pr-2",
+        "group relative inline-flex cursor-pointer items-center gap-3 rounded-full text-left text-primary-foreground cta-blue transition-all duration-300 hover:-translate-y-0.5 hover:cta-blue-hover active:translate-y-0",
+        size === "lg" ? "h-[52px] pl-5 pr-2" : "h-11 pl-4 pr-1.5",
         className,
       )}
     >
       <span className="flex flex-col justify-center">
         <span
           className={cn(
-            "font-display font-bold leading-none tracking-tight",
-            size === "lg" ? "text-[16px] sm:text-[17px]" : "text-sm",
+            "font-display font-semibold leading-none tracking-[-0.012em]",
+            size === "lg" ? "text-[14.5px]" : "text-[13px]",
           )}
         >
           {main}
         </span>
         {sub ? (
-          <span className="mt-1 text-[11px] leading-none text-primary-foreground/75">{sub}</span>
+          <span className="mt-[3px] text-[10.5px] leading-none text-primary-foreground/70">
+            {sub}
+          </span>
         ) : null}
       </span>
       <span
         className={cn(
-          "ml-auto grid shrink-0 place-items-center rounded-full bg-card text-primary transition-transform duration-300 group-hover:translate-x-0.5",
-          size === "lg" ? "size-11" : "size-9",
+          "ml-auto grid shrink-0 place-items-center rounded-full bg-card text-primary shadow-[0_1px_2px_oklch(0.2_0.022_265/0.2)] transition-transform duration-300 group-hover:translate-x-0.5",
+          size === "lg" ? "size-9" : "size-8",
         )}
       >
-        <ArrowRight className={size === "lg" ? "size-4" : "size-3.5"} strokeWidth={2.5} />
+        <ArrowRight className={size === "lg" ? "size-4" : "size-3.5"} strokeWidth={2.6} />
       </span>
     </button>
   );
@@ -72,10 +74,10 @@ export function DarkCta({
   size?: "md" | "lg";
 }) {
   const cls = cn(
-    "group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full btn-dark text-ink-foreground transition-all duration-300 hover:-translate-y-0.5 hover:btn-dark-hover",
+    "group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full btn-dark text-ink-foreground transition-all duration-300 hover:-translate-y-0.5 hover:btn-dark-hover",
     size === "lg"
-      ? "h-16 px-7 text-[14.5px] font-semibold"
-      : "h-[52px] px-6 text-[13.5px] font-semibold",
+      ? "h-[52px] px-5 text-[13.5px] font-semibold tracking-[-0.01em]"
+      : "h-11 px-[18px] text-[13px] font-semibold tracking-[-0.01em]",
     className,
   );
 

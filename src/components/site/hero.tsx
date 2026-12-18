@@ -157,9 +157,9 @@ export function Hero() {
             <h1 className="display-tight mt-6 text-[clamp(2.1rem,4.1vw,3.75rem)] text-ink">
               <span className="block">
                 We'll build your website{" "}
-                <span className="serif-accent text-primary">for free.</span>
+                <span className="serif-accent whitespace-nowrap text-primary">for free.</span>
               </span>
-              <span className="mt-2 block">
+              <span className="mt-2.5 block whitespace-nowrap text-[clamp(1.4rem,3.35vw,3rem)] leading-[1.06]">
                 <span className="text-signal">$50/mo</span>{" "}
                 <span className="text-ink/55">for unlimited</span>{" "}
                 <RotatingWord words={UNLIMITED_WORDS} stable wordClassName="text-gradient-blue" />
