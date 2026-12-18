@@ -1,6 +1,4 @@
-import { ArrowRight, Check, Plus, ShieldCheck, Sparkles } from "lucide-react";
-
-import { cn } from "@/lib/utils";
+import { ArrowRight, Check, Gift, Plus, ShieldCheck, Sparkles } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
 import { Marquee } from "./marquee";
@@ -89,8 +87,14 @@ const PART_TWO_FEATURES = [
   "Unlimited content, image & copy changes on demand",
   "Ultra-fast enterprise cloud hosting & SSL included",
   "24/7 security monitoring & daily cloud backups",
-  "Inquiries & calls delivered straight to your email or CRM",
+  "New inquiries & calls delivered straight to your inbox",
   "No long-term contracts — cancel or pause anytime",
+];
+
+const BONUS_ITEMS = [
+  "30-minute 1:1 with the designer who built your site",
+  "We make your changes live with you on the call",
+  "Free when you subscribe this month",
 ];
 
 export function Pricing() {
@@ -134,7 +138,7 @@ export function Pricing() {
         {/* Two distinct offer cards */}
         <div className="mx-auto mt-12 grid max-w-4xl items-stretch gap-6 lg:grid-cols-2">
           {/* ============================================================ */}
-          {/* BOX 1: PART 1 · UPFRONT (The $0 Custom Build) */}
+          {/* BOX 1: THE FREE BRANDED BUILD */}
           {/* ============================================================ */}
           <div className="price-card relative flex flex-col overflow-hidden rounded-[28px] border border-border p-7 sm:p-8">
             <div
@@ -168,7 +172,7 @@ export function Pricing() {
 
             <div className="flex items-start justify-between gap-3">
               <span className="inline-flex items-center rounded-full bg-signal-soft px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-signal">
-                Part 1 · Upfront
+                Free Build
               </span>
               <span className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
                 Zero Risk
@@ -200,7 +204,7 @@ export function Pricing() {
               ))}
             </ul>
 
-            {/* How Part 1 Works breakdown */}
+            {/* How your free build works */}
             <div className="inner-panel mt-6 rounded-2xl border border-border/80 p-4">
               <span className="mono-label text-[9px] text-muted-foreground">
                 How your free build works
@@ -254,7 +258,7 @@ export function Pricing() {
           </div>
 
           {/* ============================================================ */}
-          {/* BOX 2: PART 2 · ONGOING POWER ($50/Month Membership) */}
+          {/* BOX 2: THE $50/MONTH UNLIMITED PLAN */}
           {/* ============================================================ */}
           <div className="price-card-glass relative flex flex-col rounded-[28px] border-2 border-primary/35 p-7 sm:p-8">
             <div
@@ -270,7 +274,7 @@ export function Pricing() {
 
             <div className="flex items-start justify-between gap-3">
               <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                Part 2 · Ongoing Power
+                Unlimited Plan
               </span>
               <span className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
                 All-Inclusive
@@ -287,7 +291,7 @@ export function Pricing() {
               maintained.
             </p>
 
-            {/* Sparkle callout reinforcing the $0 custom build inclusion */}
+            {/* Sparkle callout reinforcing the $0 branded build inclusion */}
             <p className="mt-4 flex items-start gap-2 rounded-xl border border-signal/25 bg-signal-soft px-3 py-2.5 text-[11.5px] leading-snug text-ink shadow-[inset_0_1px_0_oklch(1_0_0/0.65)]">
               <Sparkles className="mt-0.5 size-3.5 shrink-0 text-signal" strokeWidth={2.5} />
               <span>
@@ -395,26 +399,43 @@ export function Pricing() {
           </div>
         </div>
 
-        {/* Upgrade upsell strip */}
+        {/* Bonus: complimentary customization call for new subscribers */}
         <div className="mx-auto mt-6 max-w-4xl">
-          <a
-            href="/upgrade"
-            className={cn(
-              "group flex items-center justify-between gap-4 rounded-[20px] border border-border bg-card px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/15 soft-card",
-            )}
-          >
-            <span>
-              <span className="block text-[13px] font-semibold text-ink">
-                Want every lead followed up automatically?
-              </span>
-              <span className="mt-0.5 block text-[12px] text-muted-foreground">
-                Upgrade to CRM + Email + SMS + Automations for $97/mo →
-              </span>
-            </span>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-surface-2 text-ink transition-transform group-hover:translate-x-0.5">
-              <ArrowRight className="size-3.5" />
-            </span>
-          </a>
+          <div className="price-card relative overflow-hidden rounded-[24px] border border-primary/25 p-6 sm:p-7">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-16 -top-20 size-52 rounded-full bg-primary/12 blur-3xl"
+            />
+            <div className="relative grid gap-5 sm:grid-cols-[1.15fr_1fr] sm:items-center">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
+                  <Gift className="size-3" strokeWidth={2.6} />
+                  Bonus for new subscribers
+                </span>
+                <h3 className="mt-3 font-display text-[20px] font-extrabold leading-snug tracking-tight text-ink sm:text-[22px]">
+                  A complimentary customization call, on us
+                </h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                  Subscribe now and book a 1:1 call with the designer who built your site. Tell us
+                  what you want changed and we make the edits live with you on the call. No charge,
+                  no upsell.
+                </p>
+              </div>
+              <ul className="inner-panel space-y-2.5 rounded-2xl border border-border/80 p-4">
+                {BONUS_ITEMS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-[12px] leading-snug text-ink"
+                  >
+                    <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-signal-soft text-signal">
+                      <Check className="size-2.5" strokeWidth={3} />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
