@@ -1,9 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 
-import { BuildFormProvider, useBuildForm } from "@/components/site/build-form";
 import { Logo } from "@/components/site/logo";
 import { PrimaryCta } from "@/components/site/ui-bits";
+import { PLANS, selectPlan } from "@/lib/plans";
 
 export const Route = createFileRoute("/upgrade")({
   head: () => ({
@@ -37,8 +37,7 @@ const INCLUDED = [
 
 function UpgradePage() {
   return (
-    <BuildFormProvider>
-      <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
         <div className="hero-wash">
           <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
             <Link
@@ -105,18 +104,20 @@ function UpgradePage() {
             <ArrowRight className="size-3.5" />
           </Link>
         </div>
-      </div>
-    </BuildFormProvider>
+    </div>
   );
 }
 
 function UpgradeCta({ full = false }: { full?: boolean }) {
-  const { open } = useBuildForm();
+  const navigate = useNavigate();
   return (
     <PrimaryCta
-      main="Claim My Free Build"
-      sub="Add the growth layer after you see the site"
-      onClick={open}
+      main="Add the growth layer"
+      sub="$97/mo · on top of the Unlimited Plan"
+      onClick={() => {
+        selectPlan(PLANS.grow);
+        navigate({ to: "/checkout" });
+      }}
       size="lg"
       className={full ? "mt-7 w-full justify-between" : "mt-8"}
     />

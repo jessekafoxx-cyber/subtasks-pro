@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { Check, Loader2, Upload } from "lucide-react";
 
 import {
@@ -8,20 +9,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  GOALS,
+  INDUSTRIES,
+  STYLES,
+  saveClaimDraft,
+  submitFreeBuildRequest,
+  type FreeBuildPayload,
+} from "@/lib/lead-capture";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
-
-export type FreeBuildPayload = {
-  name: string;
-  email: string;
-  phone: string;
-  business: string;
-  industry: string;
-  sells: string;
-  goal: "leads" | "bookings" | "sales";
-  style: string;
-  logoFile: File | null;
-};
 
 type BuildFormContextValue = {
   open: () => void;
@@ -33,24 +30,6 @@ export function useBuildForm() {
   return useContext(BuildFormContext);
 }
 
-const INDUSTRIES = [
-  "Coaching",
-  "Home services",
-  "Health & wellness",
-  "Beauty",
-  "Real estate",
-  "Professional services",
-  "E-commerce",
-  "Other",
-];
-
-const STYLES = ["Clean & minimal", "Bold & modern", "Warm & editorial", "Premium & dark"];
-
-const GOALS: { value: FreeBuildPayload["goal"]; label: string; hint: string }[] = [
-  { value: "leads", label: "Leads", hint: "Get enquiries" },
-  { value: "bookings", label: "Bookings", hint: "Fill the calendar" },
-  { value: "sales", label: "Sales", hint: "Sell an offer" },
-];
 
 const EMPTY: FreeBuildPayload = {
   name: "",
@@ -91,6 +70,7 @@ const inputClass =
   "w-full rounded-xl border border-border bg-surface-2 px-3.5 py-2.5 text-[14px] text-ink outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary/50 focus:bg-card focus:ring-4 focus:ring-primary/10";
 
 export function BuildFormProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [values, setValues] = useState<FreeBuildPayload>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -124,7 +104,15 @@ export function BuildFormProvider({ children }: { children: ReactNode }) {
     setStatus("sending");
     try {
       await submitFreeBuildRequest(values);
+      saveClaimDraft({
+        name: values.name,
+        email: values.email,
+        phone: values.phone,
+        business: values.business,
+      });
       setStatus("done");
+      setIsOpen(false);
+      navigate({ to: "/onboarding" });
     } catch {
       setStatus("idle");
       setErrors({ form: "Something went wrong. Please try again." });
@@ -333,148 +321,3 @@ export function BuildFormProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/* ---------------- CRM lead capture ---------------- */
-
-const TRACKING_ENDPOINT = "https://backend.leadconnectorhq.com/external-tracking/events";
-const TRACKING_ID = "tk_493de58bb3554d41974364c796d2d66c";
-const LOCATION_ID = "eB71LEePpSCx92AwPucK";
-const PROJECT_ID = "1797476885073986380";
-const FORM_ID = "free-build-request";
-const FORM_NAME = "Free Build Request";
-
-type StandardTrackingFieldKey = string;
-type RegisteredCustomFieldId = string;
-type TrackingCustomField = { value?: unknown; label: string };
-type TrackingFileField = { file?: File | undefined; label: string };
-type TrackingImageDataField = { dataUrl?: string; label: string };
-
-const postTrackingEvent = (
-  trackingPayload: Record<string, unknown> & {
-    formData: Record<StandardTrackingFieldKey, unknown>;
-    formLabels: Record<StandardTrackingFieldKey, string>;
-  },
-  options: {
-    customFields?: Record<RegisteredCustomFieldId, TrackingCustomField>;
-    fileFields?: Record<RegisteredCustomFieldId, TrackingFileField>;
-    imageDataFields?: Record<RegisteredCustomFieldId, TrackingImageDataField>;
-  } = {},
-) => {
-  const { customFields = {}, fileFields = {}, imageDataFields = {} } = options;
-  const eventPayload = {
-    ...trackingPayload,
-    formData: { ...trackingPayload.formData },
-    formLabels: { ...trackingPayload.formLabels },
-  };
-  const body = new FormData();
-
-  for (const [key, field] of Object.entries(customFields)) {
-    if (field.value === undefined) continue;
-    eventPayload.formData[key] = field.value;
-    eventPayload.formLabels[key] = field.label;
-  }
-
-  for (const [key, field] of Object.entries(imageDataFields)) {
-    const dataUrl = field.dataUrl;
-    if (!dataUrl) continue;
-    if (!dataUrl.startsWith("data:image/")) {
-      throw new Error("Image data field must be a data:image/* base64 string");
-    }
-    eventPayload.formData[key] = dataUrl;
-    eventPayload.formLabels[key] = field.label;
-  }
-
-  for (const [key, field] of Object.entries(fileFields)) {
-    const file = field.file;
-    if (!file) continue;
-    if (file.size > 50 * 1024 * 1024) {
-      throw new Error("File must be 50 MB or smaller");
-    }
-    eventPayload.formData[key] = {
-      filename: file.name,
-      size: file.size,
-      type: file.type || "application/octet-stream",
-    };
-    eventPayload.formLabels[key] = field.label;
-    body.append(key, file, file.name);
-  }
-
-  for (const key of Object.keys(eventPayload.formData)) {
-    eventPayload.formLabels[key] ||= key;
-  }
-
-  body.append("event", JSON.stringify(eventPayload));
-
-  return fetch(TRACKING_ENDPOINT, {
-    method: "POST",
-    headers: {
-      version: "2021-07-28",
-    },
-    body,
-  });
-};
-
-// Reuse the published site's analytics session (set by /__vibe/analytics.js) so the
-// submission joins the visit's page views; fall back to a fresh id when it is absent
-// or unreadable (document.cookie throws in a sandboxed iframe).
-const getTrackingSessionId = () => {
-  try {
-    const sid = document.cookie.match(/(?:^|;\s*)__vibe_sid=([0-9a-f-]{36})(?:;|$)/)?.[1];
-    if (sid) return sid;
-  } catch {}
-  return crypto.randomUUID();
-};
-
-async function submitFreeBuildRequest(payload: FreeBuildPayload) {
-  const [firstName, ...rest] = payload.name.trim().split(/\s+/);
-  const goalLabel = GOALS.find((goal) => goal.value === payload.goal)?.label ?? payload.goal;
-
-  const trackingPayload = {
-    type: "external_form_submission",
-    timestamp: Date.now(),
-    formId: FORM_ID,
-    formData: {
-      first_name: firstName ?? "",
-      last_name: rest.join(" "),
-      email: payload.email.trim(),
-      phone: payload.phone.trim(),
-      organization: payload.business.trim(),
-    },
-    formLabels: {
-      first_name: "First name",
-      last_name: "Last name",
-      email: "Email",
-      phone: "Phone",
-      organization: "Business name",
-    },
-    url: window.location.href,
-    title: document.title,
-    path: window.location.pathname,
-    userAgent: navigator.userAgent,
-    trackingId: TRACKING_ID,
-    locationId: LOCATION_ID,
-    projectId: PROJECT_ID,
-    sessionId: getTrackingSessionId(),
-    properties: {
-      deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
-      source: "ai_studio",
-      projectId: PROJECT_ID,
-      formName: FORM_NAME,
-      tags: ["free-build-request"],
-    },
-  };
-
-  const response = await postTrackingEvent(trackingPayload, {
-    customFields: {
-      QYThLONCGrmZ4cMoZy3d: { value: payload.industry, label: "Industry" },
-      QxsCoSNnVLnLoCjzYU1a: { value: payload.sells.trim(), label: "What do you sell" },
-      gKwis49CU3bsp38gGVaN: { value: goalLabel, label: "Main goal" },
-      HzASPtptWt5jdAYiVdOC: { value: payload.style, label: "Style preference" },
-    },
-    fileFields: {
-      y7ZBEDqGn369yV71r8G4: { file: payload.logoFile ?? undefined, label: "Logo" },
-    },
-  });
-
-  if (!response.ok) throw new Error("Tracking request failed");
-  return { ok: true };
-}

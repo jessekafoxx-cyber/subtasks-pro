@@ -1,6 +1,7 @@
+import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check, Gift, Plus, ShieldCheck, Sparkles } from "lucide-react";
 
-import { useBuildForm } from "./build-form";
+import { PLANS, selectPlan } from "@/lib/plans";
 import { Marquee } from "./marquee";
 import { Eyebrow, GiantWord, PrimaryCta, SectionHeading } from "./ui-bits";
 
@@ -98,7 +99,17 @@ const BONUS_ITEMS = [
 ];
 
 export function Pricing() {
-  const { open } = useBuildForm();
+  const navigate = useNavigate();
+
+  const claimFree = () => {
+    selectPlan(PLANS.starter);
+    navigate({ to: "/checkout" });
+  };
+
+  const startPro = () => {
+    selectPlan(PLANS.pro);
+    navigate({ to: "/checkout" });
+  };
 
   return (
     <section id="pricing" className="relative scroll-mt-24 overflow-hidden">
@@ -245,7 +256,7 @@ export function Pricing() {
 
               <PrimaryCta
                 main="Claim Free Build Spot"
-                onClick={open}
+                onClick={claimFree}
                 size="lg"
                 className="w-full justify-between"
               />
@@ -408,7 +419,7 @@ export function Pricing() {
 
               <button
                 type="button"
-                onClick={open}
+                onClick={startPro}
                 className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-ink py-3.5 text-sm font-semibold text-ink-foreground transition-all hover:-translate-y-0.5 hover:opacity-90"
               >
                 <span>Get Unlimited Plan Access</span>
