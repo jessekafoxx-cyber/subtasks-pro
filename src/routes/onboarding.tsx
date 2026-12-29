@@ -88,8 +88,10 @@ function OnboardingPage() {
   const [values, setValues] = useState<FreeBuildPayload>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  // Someone arriving straight from the claim step already sent a brief, so they
+  // land on the confirmation and can open the form only if they want to add more.
+  const [showForm, setShowForm] = useState(true);
 
-  // Pick up whatever they already told us on the claim step.
   useEffect(() => {
     const draft = readClaimDraft();
     if (!draft) return;
@@ -100,6 +102,7 @@ function OnboardingPage() {
       phone: draft.phone || prev.phone,
       business: draft.business || prev.business,
     }));
+    if (draft.name || draft.email) setShowForm(false);
   }, []);
 
   const set = <K extends keyof FreeBuildPayload>(key: K, next: FreeBuildPayload[K]) => {
@@ -111,7 +114,8 @@ function OnboardingPage() {
     event.preventDefault();
     const nextErrors: Record<string, string> = {};
     if (!values.name.trim()) nextErrors["name"] = "Please add your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) nextErrors["email"] = "Add a valid email.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
+      nextErrors["email"] = "Add a valid email.";
     if (values.phone.replace(/\D/g, "").length < 7)
       nextErrors["phone"] = "Add a reachable phone number.";
     if (!values.business.trim()) nextErrors["business"] = "What's the business called?";
@@ -165,7 +169,7 @@ function OnboardingPage() {
       </div>
 
       <div className="mx-auto max-w-3xl px-5 pb-20 sm:px-8">
-        {status === "done" ? (
+        {status === "done" || !showForm ? (
           <div className="rounded-[26px] border-2 border-signal/35 bg-card p-7 soft-card-lg sm:p-8">
             <span className="inline-flex items-center gap-2 rounded-full bg-signal-soft px-3 py-1">
               <Check className="size-3 text-signal" strokeWidth={3} />
@@ -194,9 +198,20 @@ function OnboardingPage() {
                 </li>
               ))}
             </ol>
+            <button
+              type="button"
+              onClick={() => {
+                setStatus("idle");
+                setShowForm(true);
+              }}
+              className="mt-6 flex w-full cursor-pointer items-center justify-between rounded-2xl border border-border bg-surface-2 px-5 py-4 text-[13px] font-medium text-ink transition-colors hover:bg-secondary"
+            >
+              Add more detail to my brief
+              <ArrowRight className="size-3.5" />
+            </button>
             <Link
               to="/"
-              className="mt-6 flex items-center justify-between rounded-2xl border border-border bg-card px-5 py-4 text-[13px] font-medium text-ink transition-colors hover:bg-secondary"
+              className="mt-3 flex items-center justify-between rounded-2xl border border-border bg-card px-5 py-4 text-[13px] font-medium text-ink transition-colors hover:bg-secondary"
             >
               Back to the site
               <ArrowRight className="size-3.5" />

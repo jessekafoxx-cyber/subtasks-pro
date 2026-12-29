@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check, Gift, Plus, ShieldCheck, Sparkles } from "lucide-react";
 
 import { PLANS, selectPlan } from "@/lib/plans";
+import { useBuildForm } from "./build-form";
 import { Marquee } from "./marquee";
 import { Eyebrow, GiantWord, PrimaryCta, SectionHeading } from "./ui-bits";
 
@@ -100,11 +101,7 @@ const BONUS_ITEMS = [
 
 export function Pricing() {
   const navigate = useNavigate();
-
-  const claimFree = () => {
-    selectPlan(PLANS.starter);
-    navigate({ to: "/checkout" });
-  };
+  const { open } = useBuildForm();
 
   const startPro = () => {
     selectPlan(PLANS.pro);
@@ -256,7 +253,7 @@ export function Pricing() {
 
               <PrimaryCta
                 main="Claim Free Build Spot"
-                onClick={claimFree}
+                onClick={open}
                 size="lg"
                 className="w-full justify-between"
               />

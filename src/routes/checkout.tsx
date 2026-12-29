@@ -68,8 +68,8 @@ function CheckoutPage() {
             Claim your <span className="serif-accent text-primary">spot.</span>
           </h1>
           <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">
-            One step, then we start building. Nothing renews without you, and you can cancel or pause
-            any time.
+            One step, then we start building. Nothing renews without you, and you can cancel or
+            pause any time.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-1.5">
             <Eyebrow>No contracts</Eyebrow>

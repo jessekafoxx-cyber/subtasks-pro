@@ -30,7 +30,6 @@ export function useBuildForm() {
   return useContext(BuildFormContext);
 }
 
-
 const EMPTY: FreeBuildPayload = {
   name: "",
   email: "",
@@ -320,4 +319,3 @@ export function BuildFormProvider({ children }: { children: ReactNode }) {
     </BuildFormContext.Provider>
   );
 }
-
