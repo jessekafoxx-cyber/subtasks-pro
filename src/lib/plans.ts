@@ -56,3 +56,17 @@ export function selectPlan(plan: Plan) {
     /* storage refused — checkout shows its own empty state */
   }
 }
+
+/** The plan handed to checkout, used to route people after payment. */
+export function readSelectedPlan(): Plan | null {
+  try {
+    const raw = localStorage.getItem(CHECKOUT_SELECTION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { items?: { priceId?: string }[] };
+    const priceId = parsed.items?.[0]?.priceId;
+    if (!priceId) return null;
+    return Object.values(PLANS).find((plan) => plan.priceId === priceId) ?? null;
+  } catch {
+    return null;
+  }
+}

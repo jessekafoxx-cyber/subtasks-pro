@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 import { PaymentCheckoutBlock, type CheckoutOrder } from "@/integrations/payments";
 import { Logo } from "@/components/site/logo";
 import { Eyebrow } from "@/components/site/ui-bits";
+import { readSelectedPlan } from "@/lib/plans";
 
 const TITLE = "Secure checkout — Free Local Websites";
 const DESCRIPTION =
@@ -23,31 +24,22 @@ export const Route = createFileRoute("/checkout")({
   component: CheckoutPage,
 });
 
-/** A paid plan books a workshop call; a $0 build goes straight to onboarding. */
+/**
+ * A paid plan books the customization workshop; a $0 free build goes straight
+ * to the onboarding brief. Order totals decide, with the plan handed to
+ * checkout as a fallback for $0-today subscriptions.
+ */
 function isPaidOrder(order: CheckoutOrder) {
-  return order.totals.totalDueToday > 0 || order.lines.some((line) => line.unitAmount > 0);
+  if (order.totals.totalDueToday > 0) return true;
+  if (order.lines.some((line) => line.unitAmount > 0)) return true;
+  return (readSelectedPlan()?.amount ?? 0) > 0;
 }
-
-const NEXT_STEPS = [
-  {
-    title: "Free build",
-    body: "You land on your onboarding form, we start the build, and a live preview is with you in 48–72 hours.",
-    to: "/onboarding",
-    label: "Onboarding form",
-  },
-  {
-    title: "Paid plan",
-    body: "You land on your welcome page and book the customization workshop with the designer building your site.",
-    to: "/welcome",
-    label: "Book your call",
-  },
-];
 
 function CheckoutPage() {
   const navigate = useNavigate();
 
   const handleSuccess = (order: CheckoutOrder) => {
-    navigate({ to: isPaidOrder(order) ? "/welcome" : "/onboarding" });
+    navigate({ to: isPaidOrder(order) ? "/welcome" : "/onboarding", replace: true });
   };
 
   return (
@@ -84,30 +76,6 @@ function CheckoutPage() {
       <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
         <div className="rounded-[26px] border border-border bg-card p-5 soft-card-lg sm:p-7">
           <PaymentCheckoutBlock onSuccess={handleSuccess} />
-        </div>
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {NEXT_STEPS.map((step) => (
-            <Link
-              key={step.title}
-              to={step.to}
-              className="group flex items-start justify-between gap-4 rounded-[20px] border border-border bg-card px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/15 soft-card"
-            >
-              <span>
-                <span className="mono-label text-[9px] text-muted-foreground">{step.title}</span>
-                <span className="mt-1.5 block text-[12.5px] leading-snug text-muted-foreground">
-                  {step.body}
-                </span>
-                <span className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-ink">
-                  <Check className="size-3 text-signal" strokeWidth={3} />
-                  {step.label}
-                </span>
-              </span>
-              <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-surface-2 text-ink transition-transform group-hover:translate-x-0.5">
-                <ArrowRight className="size-3.5" />
-              </span>
-            </Link>
-          ))}
         </div>
       </div>
     </div>
