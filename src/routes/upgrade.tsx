@@ -3,12 +3,12 @@ import { ArrowLeft, ArrowRight, Check, CreditCard } from "lucide-react";
 
 import { Logo } from "@/components/site/logo";
 import { ToolkitBento } from "@/components/site/toolkit-bento";
-import { Eyebrow, PrimaryCta } from "@/components/site/ui-bits";
+import { PrimaryCta } from "@/components/site/ui-bits";
 import { PLANS, selectPlan } from "@/lib/plans";
 
-const TITLE = "Local AI toolkit — Free Local Websites";
+const TITLE = "Upgrade CRM, email and SMS for $97/mo — Free Local Websites";
 const DESCRIPTION =
-  "Add the local AI toolkit for $97/mo: AI agents for reviews and follow-up, CRM, email, SMS, calendar, payments and automations — one platform instead of six subscriptions.";
+  "Add CRM, pipelines, email marketing, SMS and automations for $97/mo on top of your Unlimited Plan. One login, one bill, no extra software.";
 
 export const Route = createFileRoute("/upgrade")({
   head: () => ({
@@ -25,12 +25,12 @@ export const Route = createFileRoute("/upgrade")({
 });
 
 const INCLUDED = [
-  "AI agents for reviews, follow-up and after-hours replies",
-  "CRM with every lead, call and booking in one place",
-  "Email marketing and SMS campaigns from the same inbox",
-  "Calendar with reminders, deposits and no-show recovery",
-  "Payments, invoices and payment links on your own site",
-  "Automations across all of it, set up with you on a call",
+  "CRM with every lead, call, text and booking on one record",
+  "Pipelines so nothing stalls after you send the quote",
+  "Email marketing and campaigns from the same inbox",
+  "SMS, reminders and missed-call text-back",
+  "Automations for follow-up, review requests and rebooking",
+  "AI agents that answer customers and protect your reputation",
 ];
 
 const REPLACES = [
@@ -38,9 +38,11 @@ const REPLACES = [
   "email platform",
   "SMS app",
   "CRM",
-  "scheduler",
-  "invoicing tool",
+  "automation tool",
+  "pipeline spreadsheet",
 ];
+
+const CHIPS = ["CRM", "Pipelines", "Email", "SMS", "Automations", "AI agents"];
 
 function UpgradePage() {
   return (
@@ -58,17 +60,27 @@ function UpgradePage() {
             <span className="mono-label text-[9px] text-muted-foreground">Growth add-on</span>
           </div>
           <h1 className="display-tight mt-8 max-w-2xl text-[clamp(2rem,5vw,3.1rem)] text-balance text-ink">
-            Your site brings them in.{" "}
-            <span className="serif-accent text-primary">This brings them back.</span>
+            Upgrade your CRM, email and SMS for just{" "}
+            <span className="serif-accent text-primary">$97/mo.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-[14.5px] leading-relaxed text-muted-foreground">
-            The growth layer adds a full set of local AI tools on top of your Unlimited Plan: agents
-            that protect your reputation and answer customers, plus CRM, email, SMS, calendar and
-            payments in one login. It's the kind of stack you'd normally buy as a premium plan on a
-            separate platform — except it already knows your website and your customers.
+            Your site brings people in. This is the layer that follows up: CRM and pipelines, email
+            marketing, SMS and automations, plus AI agents that answer customers and protect your
+            reputation. All of it in the same login as your website, on one bill.
+          </p>
+          <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">
+            Page building, AI Studio and taking payments are already included in your Unlimited
+            Plan, so nothing here is duplicated. This is purely the follow-up and marketing stack.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-1.5">
-            <Eyebrow>AI agents · CRM · Email · SMS · Payments</Eyebrow>
+            {CHIPS.map((chip) => (
+              <span
+                key={chip}
+                className="rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-ink/80"
+              >
+                {chip}
+              </span>
+            ))}
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5">
               <Check className="size-3 text-signal" strokeWidth={3} />
               <span className="mono-label text-[10px] text-ink/70">
@@ -86,7 +98,7 @@ function UpgradePage() {
             id="toolkit-heading"
             className="display-tight text-[clamp(1.5rem,3vw,2rem)] text-balance text-ink"
           >
-            Six tools you stop paying for separately.
+            What you get access to.
           </h2>
           <p className="mt-2 max-w-xl text-[13.5px] leading-relaxed text-muted-foreground">
             Every piece runs off the same customer record, so a review request knows what they
@@ -173,7 +185,7 @@ function UpgradeCta({ full = false }: { full?: boolean }) {
   return (
     <PrimaryCta
       main="Add the growth layer"
-      sub="$97/mo · on top of the Unlimited Plan"
+      sub="$97/mo · CRM, email, SMS and automations"
       onClick={() => {
         selectPlan(PLANS.grow);
         navigate({ to: "/checkout" });

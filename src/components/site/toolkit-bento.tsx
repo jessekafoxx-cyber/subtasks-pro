@@ -2,14 +2,15 @@ import type { ReactNode } from "react";
 import {
   ArrowRight,
   Bot,
-  CalendarDays,
   Check,
   CreditCard,
+  GitBranch,
   Inbox,
   Mail,
   MessageSquare,
   Phone,
   Star,
+  Zap,
 } from "lucide-react";
 
 import { useInView } from "@/hooks/use-in-view";
@@ -89,48 +90,84 @@ function Chip({
 
 /* ---------------- illustrations ---------------- */
 
-function ReviewsArt() {
+function PipelinesArt() {
+  const columns = [
+    { name: "New", cards: [{ value: "$0", won: false }], count: 3 },
+    { name: "Quoted", cards: [{ value: "$1.2k", won: false }], count: 2 },
+    { name: "Won", cards: [{ value: "$840", won: true }], count: 1 },
+  ];
+
   return (
-    <div className="space-y-2">
-      <div className="rounded-xl border border-border bg-card px-2.5 py-2 shadow-2xs">
-        <div className="flex items-center justify-between gap-2">
-          <span className="flex items-center gap-0.5">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <Star key={i} className="size-2.5 fill-signal text-signal" aria-hidden />
+    <div className="grid grid-cols-3 gap-1.5">
+      {columns.map((column) => (
+        <div key={column.name} className="rounded-lg border border-border/70 bg-card/70 p-1.5">
+          <div className="flex items-center justify-between gap-1">
+            <span className="mono-label text-[6.5px] text-muted-foreground">{column.name}</span>
+            <span className="text-[7.5px] font-bold text-ink">{column.count}</span>
+          </div>
+          <div className="mt-1 space-y-1">
+            {column.cards.map((card, i) => (
+              <div
+                key={i}
+                className={cn(
+                  "rounded-[5px] border px-1 py-1",
+                  card.won ? "border-signal/30 bg-signal-soft/70" : "border-border bg-card",
+                )}
+              >
+                <span className="block h-1 w-4/5 rounded-full bg-border" />
+                <span className="mt-0.5 block h-1 w-1/2 rounded-full bg-border/70" />
+                <span
+                  className={cn(
+                    "mt-1 block text-[6.5px] font-bold",
+                    card.won ? "text-signal" : "text-muted-foreground",
+                  )}
+                >
+                  {card.value}
+                </span>
+              </div>
             ))}
-          </span>
-          <Chip tone="signal">Replied by AI</Chip>
+          </div>
         </div>
-        <p className="mt-1 text-[9.5px] leading-snug text-ink">
-          “Fitted the same day and turned up when they said.”
-        </p>
-      </div>
-      <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-2.5 py-2 shadow-2xs">
-        <span className="font-display text-[16px] font-extrabold leading-none text-ink">4.9</span>
-        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-          <span className="block h-full w-[92%] rounded-full bg-signal" />
-        </span>
-        <span className="mono-label text-[7.5px] text-muted-foreground">38 new</span>
-      </div>
+      ))}
     </div>
   );
 }
 
-function AgentsArt() {
+function AutomationsArt() {
+  const steps = [
+    { label: "Trigger", value: "New form lead", tone: "primary" as const },
+    { label: "Wait", value: "5 minutes", tone: "neutral" as const },
+    { label: "Send", value: "Text + email", tone: "neutral" as const },
+    { label: "If no reply", value: "Task for you", tone: "signal" as const },
+  ];
+
   return (
-    <div className="space-y-1.5">
-      <p className="max-w-[86%] rounded-2xl rounded-bl-md border border-border bg-card px-2.5 py-1.5 text-[9.5px] leading-snug text-ink">
-        Do you cover emergency callouts tonight?
-      </p>
-      <p className="ml-auto max-w-[90%] rounded-2xl rounded-br-md bg-primary px-2.5 py-1.5 text-[9.5px] leading-snug text-primary-foreground">
-        Yes. I can get someone to you at 7pm. Shall I book it?
-      </p>
-      <div className="flex items-center gap-1.5 pt-0.5">
-        <Chip tone="signal" icon={Check}>
-          Booked · 7:00pm
-        </Chip>
-        <span className="mono-label text-[7.5px] text-muted-foreground">answered in 4s</span>
-      </div>
+    <div className="space-y-1">
+      {steps.map((step, i) => (
+        <div key={step.label}>
+          <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-2 py-1.5">
+            <span
+              className={cn(
+                "grid size-4 shrink-0 place-items-center rounded-[5px]",
+                step.tone === "primary" && "bg-primary/10 text-primary",
+                step.tone === "signal" && "bg-signal-soft text-signal",
+                step.tone === "neutral" && "bg-muted text-muted-foreground",
+              )}
+            >
+              <Zap className="size-2" strokeWidth={2.8} aria-hidden />
+            </span>
+            <span className="mono-label shrink-0 text-[6.5px] text-muted-foreground">
+              {step.label}
+            </span>
+            <span className="min-w-0 flex-1 truncate text-right text-[9px] font-medium text-ink">
+              {step.value}
+            </span>
+          </div>
+          {i < steps.length - 1 ? (
+            <span className="mx-auto block h-1.5 w-px bg-border" aria-hidden />
+          ) : null}
+        </div>
+      ))}
     </div>
   );
 }
@@ -179,67 +216,50 @@ function SmsArt() {
   );
 }
 
-function CrmArt() {
-  const columns = [
-    { name: "New", count: 2, won: false },
-    { name: "Quoted", count: 2, won: false },
-    { name: "Won", count: 1, won: true },
-  ];
-
+function ReviewsArt() {
   return (
-    <div className="grid grid-cols-3 gap-1.5">
-      {columns.map((column) => (
-        <div key={column.name} className="rounded-lg border border-border/70 bg-card/70 p-1.5">
-          <div className="flex items-center justify-between gap-1">
-            <span className="mono-label text-[6.5px] text-muted-foreground">{column.name}</span>
-            <span className="text-[7.5px] font-bold text-ink">{column.count}</span>
-          </div>
-          <div className="mt-1 space-y-1">
-            {Array.from({ length: column.count }).map((_, i) => (
-              <div
-                key={i}
-                className={cn(
-                  "rounded-[5px] border px-1 py-1",
-                  column.won ? "border-signal/30 bg-signal-soft/70" : "border-border bg-card",
-                )}
-              >
-                <span className="block h-1 w-4/5 rounded-full bg-border" />
-                <span className="mt-0.5 block h-1 w-1/2 rounded-full bg-border/70" />
-              </div>
+    <div className="space-y-2">
+      <div className="rounded-xl border border-border bg-card px-2.5 py-2 shadow-2xs">
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex items-center gap-0.5">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Star key={i} className="size-2.5 fill-signal text-signal" aria-hidden />
             ))}
-          </div>
+          </span>
+          <Chip tone="signal">Replied by AI</Chip>
         </div>
-      ))}
+        <p className="mt-1 text-[9.5px] leading-snug text-ink">
+          “Fitted the same day and turned up when they said.”
+        </p>
+      </div>
+      <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-2.5 py-2 shadow-2xs">
+        <span className="font-display text-[16px] font-extrabold leading-none text-ink">4.9</span>
+        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+          <span className="block h-full w-[92%] rounded-full bg-signal" />
+        </span>
+        <span className="mono-label text-[7.5px] text-muted-foreground">38 new</span>
+      </div>
     </div>
   );
 }
 
-function CalendarArt() {
+function AgentsArt() {
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
-      <div className="flex-1 rounded-xl border border-border bg-card p-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="mono-label text-[7.5px] text-muted-foreground">This week</span>
-          <span className="text-[8px] font-semibold text-ink">4 booked</span>
-        </div>
-        <div className="mt-2 grid grid-cols-7 gap-1">
-          {Array.from({ length: 21 }).map((_, i) => (
-            <span
-              key={i}
-              className={cn(
-                "h-4 rounded-[4px]",
-                [3, 8, 11, 17].includes(i) ? "bg-primary/80" : "bg-muted",
-              )}
-            />
-          ))}
-        </div>
+    <div className="grid gap-2 sm:grid-cols-[1.15fr_0.85fr] sm:items-center">
+      <div className="space-y-1.5">
+        <p className="max-w-[86%] rounded-2xl rounded-bl-md border border-border bg-card px-2.5 py-1.5 text-[9.5px] leading-snug text-ink">
+          Do you cover emergency callouts tonight?
+        </p>
+        <p className="ml-auto max-w-[90%] rounded-2xl rounded-br-md bg-primary px-2.5 py-1.5 text-[9.5px] leading-snug text-primary-foreground">
+          Yes. I can get someone to you at 7pm. Shall I book it?
+        </p>
       </div>
-      <div className="flex flex-col justify-center gap-1.5 sm:w-[34%]">
-        <Chip tone="signal" icon={CreditCard}>
-          Deposit paid · $50
+      <div className="flex flex-col gap-1.5">
+        <Chip tone="signal" icon={Check}>
+          Booked · 7:00pm
         </Chip>
-        <Chip>Invoice #1042 paid</Chip>
-        <Chip>No-show recovered</Chip>
+        <Chip>Answered in 4s</Chip>
+        <Chip>Lead added to pipeline</Chip>
       </div>
     </div>
   );
@@ -253,23 +273,23 @@ export function ToolkitBento() {
       <BentoCard
         index={0}
         className="sm:col-span-1 lg:col-span-3"
-        icon={Star}
-        kicker="Reputation"
-        label="Reputation AI agent"
-        body="Asks every customer for a review after the job, replies in your voice, and flags anything under four stars before it goes public."
+        icon={Inbox}
+        kicker="CRM"
+        label="CRM and pipelines"
+        body="Every form, call, text and booking lands on one customer record, then moves through a pipeline you can actually read: new, quoted, won."
       >
-        <ReviewsArt />
+        <PipelinesArt />
       </BentoCard>
 
       <BentoCard
         index={1}
         className="sm:col-span-1 lg:col-span-3"
-        icon={Bot}
-        kicker="AI agents"
-        label="AI agents that answer"
-        body="Trained on your services, prices and hours. They answer questions, qualify the lead and book the appointment while you're on a job."
+        icon={Zap}
+        kicker="Automations"
+        label="Automations that run themselves"
+        body="Set a trigger once and it follows up for you: instant reply, reminder before the appointment, review ask after the job, rebooking nudge a month later."
       >
-        <AgentsArt />
+        <AutomationsArt />
       </BentoCard>
 
       <BentoCard
@@ -288,7 +308,7 @@ export function ToolkitBento() {
         className="sm:col-span-1 lg:col-span-2"
         icon={MessageSquare}
         kicker="SMS"
-        label="SMS, reminders and automations"
+        label="SMS and reminders"
         body="Text reminders that cut no-shows, review requests, rebooking nudges and missed-call text-back, all on triggers you set once."
       >
         <SmsArt />
@@ -297,23 +317,23 @@ export function ToolkitBento() {
       <BentoCard
         index={4}
         className="sm:col-span-2 lg:col-span-2"
-        icon={Inbox}
-        kicker="CRM"
-        label="CRM pipeline and unified inbox"
-        body="Every form, call, text and booking lands in one thread with the customer's history attached, so nothing gets lost in your phone."
+        icon={Star}
+        kicker="Reputation"
+        label="Reputation AI agent"
+        body="Asks every customer for a review after the job, replies in your voice, and flags anything under four stars before it goes public."
       >
-        <CrmArt />
+        <ReviewsArt />
       </BentoCard>
 
       <BentoCard
         index={5}
         className="sm:col-span-2 lg:col-span-6"
-        icon={CalendarDays}
-        kicker="Calendar & payments"
-        label="Calendar, payments and invoices"
-        body="Real availability, deposits at booking, online payment links and invoices that mark themselves paid."
+        icon={Bot}
+        kicker="AI agents"
+        label="AI agents that answer, qualify and book"
+        body="Trained on your services, prices and hours. They reply to the first message in seconds, answer the usual questions, and drop a booked appointment straight into your pipeline while you're on a job."
       >
-        <CalendarArt />
+        <AgentsArt />
       </BentoCard>
     </div>
   );
