@@ -216,3 +216,52 @@ export async function submitFreeBuildRequest(
   if (!response.ok) throw new Error("Tracking request failed");
   return { ok: true };
 }
+
+/* ---------------- free training registration ---------------- */
+
+export type TrainingRegistration = {
+  name: string;
+  email: string;
+  phone: string;
+};
+
+/** Saves a training attendee as a contact, tagged "free-training". */
+export async function submitTrainingRegistration(payload: TrainingRegistration) {
+  const [firstName, ...rest] = payload.name.trim().split(/\s+/);
+
+  const response = await postTrackingEvent({
+    type: "external_form_submission",
+    timestamp: Date.now(),
+    formId: "free-training-registration",
+    formData: {
+      first_name: firstName ?? "",
+      last_name: rest.join(" "),
+      email: payload.email.trim(),
+      phone: payload.phone.trim(),
+    },
+    formLabels: {
+      first_name: "First name",
+      last_name: "Last name",
+      email: "Email",
+      phone: "Phone",
+    },
+    url: window.location.href,
+    title: document.title,
+    path: window.location.pathname,
+    userAgent: navigator.userAgent,
+    trackingId: TRACKING_ID,
+    locationId: LOCATION_ID,
+    projectId: PROJECT_ID,
+    sessionId: getTrackingSessionId(),
+    properties: {
+      deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
+      source: "ai_studio",
+      projectId: PROJECT_ID,
+      formName: "Free Training Registration",
+      tags: ["free-training"],
+    },
+  });
+
+  if (!response.ok) throw new Error("Tracking request failed");
+  return { ok: true };
+}
