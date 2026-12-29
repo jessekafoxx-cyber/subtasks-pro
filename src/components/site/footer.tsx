@@ -1,3 +1,4 @@
+import { useSession } from "@/hooks/use-session";
 import { Logo } from "./logo";
 import { GiantWord } from "./ui-bits";
 
@@ -13,6 +14,12 @@ const LINKS = [
 ];
 
 export function Footer() {
+  const { session, ready } = useSession();
+  const signedIn = ready && Boolean(session);
+  const links = LINKS.map((link) =>
+    link.href === "/login" && signedIn ? { label: "My account", href: "/account" } : link,
+  );
+
   return (
     <footer className="relative overflow-hidden">
       <div aria-hidden className="mx-auto h-px w-full max-w-[1180px] bg-border/70" />
@@ -35,7 +42,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2.5 sm:gap-x-14">
-            {LINKS.map((link) => (
+            {links.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
