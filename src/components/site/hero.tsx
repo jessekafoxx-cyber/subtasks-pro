@@ -1,4 +1,4 @@
-import { Check, Star } from "lucide-react";
+import { Check, Lock, Star } from "lucide-react";
 
 import { useBuildForm } from "./build-form";
 import { RotatingWord } from "./rotating-word";
@@ -193,6 +193,19 @@ export function Hero() {
                 },
               ]}
             />
+
+            {/* early-pricing lock note */}
+            <p className="mt-3 flex items-start gap-1.5 text-[11.5px] leading-snug text-muted-foreground">
+              <Lock
+                className="mt-px size-3 shrink-0 text-primary/70"
+                strokeWidth={2.4}
+                aria-hidden
+              />
+              <span>
+                <strong className="font-semibold text-ink">$50/mo is locked in</strong> for our
+                first 100 customers. It goes up to $100/mo after that.
+              </span>
+            </p>
 
             {/* Compatible with */}
             <div className="mt-8 border-t border-border/60 pt-6">
