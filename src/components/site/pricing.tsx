@@ -250,7 +250,7 @@ export function Pricing() {
                 className="w-full justify-between"
               />
               <p className="mt-2.5 text-center text-[11px] text-muted-foreground">
-                Limited to 15 builds/month · Live preview in 48–72 hours
+                Limited to 99 builds/month · Live preview in 48–72 hours
               </p>
             </div>
           </div>

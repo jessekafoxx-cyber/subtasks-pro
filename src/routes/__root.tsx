@@ -99,6 +99,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      {
+        rel: "icon",
+        type: "image/png",
+        href: "https://vibe.filesafe.space/1797476885073986380/attachments/42d832e9-eef5-4a3e-b9d2-563d3d571bc7.png",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "https://vibe.filesafe.space/1797476885073986380/attachments/42d832e9-eef5-4a3e-b9d2-563d3d571bc7.png",
+      },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

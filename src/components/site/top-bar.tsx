@@ -13,7 +13,7 @@ export function TopBar() {
     <div className="relative z-50 bg-ink text-ink-foreground">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-1.5 py-2.5 pl-4 pr-10 sm:flex-row sm:justify-center sm:gap-3 sm:px-6">
         <p className="text-center text-[12px] leading-snug sm:text-[13px]">
-          <span className="font-semibold">Only 15 free website builds left this month.</span>{" "}
+          <span className="font-semibold">Only 99 free builds left this month.</span>{" "}
           <button
             type="button"
             onClick={open}

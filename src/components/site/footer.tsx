@@ -15,7 +15,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden">
       <div aria-hidden className="mx-auto h-px w-full max-w-[1180px] bg-border/70" />
-      <GiantWord className="-top-6">freelocal</GiantWord>
+      <GiantWord className="-top-6">free local</GiantWord>
 
       <div className="relative mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">

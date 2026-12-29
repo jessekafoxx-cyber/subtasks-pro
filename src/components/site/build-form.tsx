@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { Logo } from "./logo";
 
 export type FreeBuildPayload = {
   name: string;
@@ -136,8 +137,11 @@ export function BuildFormProvider({ children }: { children: ReactNode }) {
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-h-[92vh] w-[calc(100vw-2rem)] max-w-xl overflow-y-auto rounded-3xl border-border bg-card p-0">
           <div className="border-b border-border px-6 py-5">
-            <DialogHeader className="space-y-1.5 text-left">
-              <span className="mono-label text-[10px] text-primary">Free build request</span>
+            <div className="mb-3 flex items-center justify-between">
+              <Logo size="sm" />
+              <span className="mono-label text-[9.5px] text-primary">Free build request</span>
+            </div>
+            <DialogHeader className="space-y-1 text-left">
               <DialogTitle className="display-tight text-2xl text-ink">
                 {status === "done" ? "Request received." : "Claim your free build."}
               </DialogTitle>
