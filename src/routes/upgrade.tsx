@@ -1,18 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Bot,
-  CalendarDays,
-  Check,
-  CreditCard,
-  Inbox,
-  Mail,
-  MessageSquare,
-  Star,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CreditCard } from "lucide-react";
 
 import { Logo } from "@/components/site/logo";
+import { ToolkitBento } from "@/components/site/toolkit-bento";
 import { Eyebrow, PrimaryCta } from "@/components/site/ui-bits";
 import { PLANS, selectPlan } from "@/lib/plans";
 
@@ -33,39 +23,6 @@ export const Route = createFileRoute("/upgrade")({
   }),
   component: UpgradePage,
 });
-
-const TOOLKIT = [
-  {
-    icon: Star,
-    label: "Reputation AI agent",
-    body: "Asks every customer for a review after the job, replies in your voice, and flags anything under four stars before it goes public.",
-  },
-  {
-    icon: Bot,
-    label: "AI agents that answer",
-    body: "Trained on your services, prices and hours. They answer questions, qualify the lead and book the appointment while you're on a job.",
-  },
-  {
-    icon: Mail,
-    label: "Email marketing",
-    body: "Campaigns, newsletters and follow-up sequences for past customers, seasonal offers and the people who nearly booked.",
-  },
-  {
-    icon: MessageSquare,
-    label: "SMS, reminders and automations",
-    body: "Text reminders that cut no-shows, review requests, rebooking nudges and missed-call text-back — all on triggers you set once.",
-  },
-  {
-    icon: Inbox,
-    label: "CRM pipeline and unified inbox",
-    body: "Every form, call, text and booking lands in one thread with the customer's history attached, so nothing gets lost in your phone.",
-  },
-  {
-    icon: CalendarDays,
-    label: "Calendar, payments and invoices",
-    body: "Real availability, deposits at booking, online payment links and invoices that mark themselves paid.",
-  },
-];
 
 const INCLUDED = [
   "AI agents for reviews, follow-up and after-hours replies",
@@ -123,7 +80,7 @@ function UpgradePage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-3xl px-5 pb-20 sm:px-8">
+      <div className="mx-auto max-w-4xl px-5 pb-20 sm:px-8">
         <section aria-labelledby="toolkit-heading">
           <h2
             id="toolkit-heading"
@@ -136,22 +93,7 @@ function UpgradePage() {
             booked and a reminder knows what they paid.
           </p>
 
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {TOOLKIT.map((tool) => (
-              <li
-                key={tool.label}
-                className="rounded-2xl border border-border bg-card p-5 soft-card transition-colors hover:bg-surface-2"
-              >
-                <span className="grid size-8 place-items-center rounded-xl border border-border bg-surface-2 text-primary">
-                  <tool.icon className="size-4" strokeWidth={2} aria-hidden />
-                </span>
-                <p className="mt-3 text-[13.5px] font-semibold text-ink">{tool.label}</p>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
-                  {tool.body}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <ToolkitBento />
         </section>
 
         <section className="mt-8 rounded-2xl border border-border bg-surface-2 p-5 sm:p-6">
@@ -172,7 +114,7 @@ function UpgradePage() {
           </p>
         </section>
 
-        <div className="mt-8 rounded-[26px] border-2 border-primary/35 bg-card p-7 soft-card-lg sm:p-8">
+        <div className="mx-auto mt-8 max-w-3xl rounded-[26px] border-2 border-primary/35 bg-card p-7 soft-card-lg sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
               <span className="mono-label text-[9px] text-muted-foreground">Growth plan</span>
